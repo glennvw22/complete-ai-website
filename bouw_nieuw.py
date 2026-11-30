@@ -5,7 +5,7 @@ Kop, voet en onderdelen staan hier één keer. Draaien, in de map site/:
     python3 bouw-nieuw.py
 
 Schrijft: index.html, oplossingen.html, werkwijze.html, resultaten.html,
-scan.html, voorbeeld.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
+scan.html, voorbeeld.html, kantoorbarometer.html, partners.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
 bouw-paginas.py gebouwd en gebruiken dezelfde kop en voet (zie KOP en VOET).
 
 Regels uit de kluis die hier gelden:
@@ -698,10 +698,15 @@ def resultatenpagina():
   <h3>Wanneer volgen de cijfers?</h3>
   <p>Wij zetten hier pas gemeten resultaten neer als het bedrijf na dertig dagen zelf zijn eigen getallen heeft ingevuld. Tot dan staat hier alleen wat er gebouwd is. Een percentage verzinnen wij niet.</p>
 </div></div></section>"""
+    barometerverwijzing = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
+  <span class="n-ico">{ic('zoek')}</span>
+  <h3>Hoeveel installatiebedrijven zoeken kantoorpersoneel?</h3>
+  <p>Elke maand lezen wij de eigen websites van installatiebedrijven. De cijfers staan in de <a href="kantoorbarometer.html">Kantoorbarometer installatiebranche</a>.</p>
+</div></div></section>"""
     inhoud = (paginakop("Resultaten", "Wat wij voor vakbedrijven bouwden",
                         "Twee bedrijven, twee soorten werk. Hieronder staat wat er voor hen is ingericht. De namen laten wij weg: het zijn hun gegevens. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
               + f'<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-raster n-twee">{a}{b}</div></div></section>'
-              + eerlijk + oproep("Wat bouwen wij voor u?"))
+              + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
     pagina("resultaten.html", "Resultaten: wat wij voor vakbedrijven bouwden | Complete AI",
            "Wat Complete AI bouwde voor een installatiebedrijf en een metaalbedrijf: offertes, facturen, portaal en telefonist, zonder dat iemand hoeft over te typen.",
            "resultaten.html", inhoud)
@@ -832,6 +837,189 @@ def voorbeeldpagina():
            "voorbeeld.html", inhoud, form_extra=FORM_PORTAAL)
 
 
+# ═════════════════════════ KANTOORBAROMETER ═════════════════════════
+
+BAROMETER_ACTIE = "https://portaal.complete-ai.nl/api/barometer/aanmelden"
+
+
+def nl(n):
+    """2829 wordt 2.829 (Nederlandse punt als duizendtalscheiding)."""
+    return f"{n:,}".replace(",", ".")
+
+
+# Cijfers van de editie november 2026, letterlijk uit barometer/2026-11.json (leadgenerator/).
+# De bijbehorende controle staat in de oplevering: elk getal hieronder is met dat bestand vergeleken.
+BAROMETER = {
+    "editie": "november 2026",
+    "peildatum": "30 november 2026",
+    "bedrijven_met_vacature": 331,
+    "bedrijven_bevestigd": 2829,
+    "aandeel_tekst": "11,7 procent",
+    "websites_gelezen": 4466,
+    "websites_bevestigd": 2893,
+    "tekst_noemt_digitalisering": 4,
+    "tekst_noemer": 386,
+    # (naam, uitleg, bedrijven, vacatures)
+    "soorten": [
+        ("Werkvoorbereiding", "Werkvoorbereider, ook gecombineerd met tekenaar of BIM", 232, 291),
+        ("Calculatie en offertes", "Calculator, inkoper, technisch commercieel", 114, 132),
+        ("Administratie", "Administratief of financieel medewerker, contractbeheer, binnendienst, projectassistent", 74, 86),
+        ("Planning en coördinatie", "Planner, servicecoördinator", 56, 59),
+        ("Telefoon en klantcontact", "Receptie, servicedesk, klantenservice", 16, 19),
+    ],
+    # (provincie, bedrijven met kantoorvacature, gelezen bedrijven), van veel naar weinig vacatures
+    "provincies": [
+        ("Noord-Brabant", 64, 471), ("Zuid-Holland", 56, 558), ("Noord-Holland", 42, 408),
+        ("Gelderland", 41, 423), ("Utrecht", 41, 245), ("Overijssel", 29, 205), ("Limburg", 16, 143),
+    ],
+}
+
+
+def barometerpagina():
+    b = BAROMETER
+    m, n = b["bedrijven_met_vacature"], b["bedrijven_bevestigd"]
+
+    hoofd = f"""<section class="n-sec n-sec-kort" id="hoofdcijfer"><div class="n-wrap">
+  <div class="n-groot">
+    <div class="n-getal n-glans">{b["aandeel_tekst"]}</div>
+    <p class="n-eenheid">Bij <strong>{nl(m)} van de {nl(n)}</strong> installatiebedrijven staat op de eigen website een vacature voor kantoorwerk open ({b["aandeel_tekst"]}).</p>
+  </div>
+</div></section>"""
+
+    rijen = "".join(
+        f"""<div class="n-balk-rij" role="listitem">
+      <div class="n-balk-kop"><b>{naam}</b><span>{nl(bed)} bedrijven · {nl(vac)} vacatures</span></div>
+      <div class="n-balkje" aria-hidden="true"><i style="width:{bed / m * 100:.1f}%"></i></div>
+      <small>{uitleg}</small>
+    </div>""" for naam, uitleg, bed, vac in b["soorten"])
+    soorten = f"""<section class="n-sec" id="soorten"><div class="n-wrap">
+{sectiekop("Soorten kantoorwerk", "Welk kantoorwerk bedrijven zoeken", f"Het aantal bedrijven met minstens één vacature in die soort, uit de {nl(m)} bedrijven met een kantoorvacature. Een bedrijf dat twee soorten zoekt, telt bij beide soorten mee.")}
+<div class="n-uitslag"><div class="n-kaart" role="list" aria-label="Bedrijven met een vacature, per soort kantoorwerk">{rijen}</div></div>
+</div></section>"""
+
+    niet = f"""<section class="n-sec n-sec-kort" id="niet-in-vacatures"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
+  <span class="n-ico">{ic('oog')}</span>
+  <h2 style="font-size:1.4rem;letter-spacing:-.03em">Wat er niet in de vacatures staat</h2>
+  <p>Van de {nl(b["tekst_noemer"])} vacatures met een eigen tekst noemen er {b["tekst_noemt_digitalisering"]} dat het werk wordt gedigitaliseerd of dat er een nieuw systeem komt. Welk werk software kan overnemen, leest u bij onze <a href="oplossingen.html">oplossingen</a>.</p>
+</div></div></section>"""
+
+    prov = "".join(f"<tr><th scope=\"row\">{p}</th><td>{nl(v)}</td><td>{nl(g)}</td></tr>" for p, v, g in b["provincies"])
+    provincies = f"""<section class="n-sec" id="provincies"><div class="n-wrap">
+{sectiekop("Per provincie", "Kantoorvacatures per provincie", "Het aantal bedrijven met een kantoorvacature, van het aantal gelezen bedrijven.")}
+<div class="n-tabelwrap"><table class="n-tabel" aria-label="Bedrijven met een kantoorvacature en gelezen bedrijven, per provincie">
+  <thead><tr><th scope="col">Provincie</th><th scope="col">Met kantoorvacature</th><th scope="col">Gelezen bedrijven</th></tr></thead>
+  <tbody>{prov}</tbody>
+</table></div>
+<p class="n-tabelnoot" style="margin-inline:auto;text-align:center">De aantallen zijn te klein om provincies met elkaar te vergelijken. Provincies waarvan minder dan honderd websites zijn gelezen, staan er niet in.</p>
+</div></section>"""
+
+    geteld = f"""<section class="n-sec" id="hoe-geteld"><div class="n-wrap n-tekst-blok">
+{sectiekop("Methode", "Hoe er geteld is")}
+<div class="n-lopend">
+  <p>Complete AI las de eigen websites van bedrijven uit het handelsregister en uit het register van installateurs met een gascertificaat. Dat gebeurde op {b["peildatum"]}. Van de {nl(b["websites_gelezen"])} gelezen websites zijn er {nl(b["websites_bevestigd"])} van een bevestigd installatiebedrijf. Een bedrijf telt als installatiebedrijf als een register dat bevestigt of als de titel van de website installatiewerk noemt. Websites die bij dezelfde organisatie horen, zijn samengevoegd. Samen zijn dat {nl(n)} bedrijven.</p>
+  <p>Van elke website lazen wij de startpagina en, als die er is, de pagina met vacatures. Wij houden ons aan de aanwijzingen die een website geeft aan zoekprogramma's en omzeilen geen beveiliging. Alleen vacatures op de eigen website zijn geteld. Of een functie kantoorwerk is, volgt uit de titel van de vacature.</p>
+</div>
+</div></section>"""
+
+    voorbehoud = [
+        "Alleen vacatures op de eigen website van het bedrijf zijn geteld. Vacatures die alleen op LinkedIn, Indeed, vakborden of bij een uitzendbureau staan, zijn niet gezien. Het cijfer is dus een ondergrens en niet het aandeel bedrijven dat kantoorpersoneel zoekt.",
+        "De lijst is geen steekproef en niet de hele branche. Zij bestaat bijna alleen uit bv's en nv's. Eenmanszaken en vof's ontbreken bijna.",
+        "Bij een deel van de websites vonden wij geen pagina met vacatures. Dat betekent niet zeker dat er geen vacature staat.",
+        "De soort functie volgt uit woorden in de titel en is niet door een mens nagekeken. Een titel als binnendienst telt als administratie.",
+        "De tekstcijfers komen alleen uit het begin van de vacaturetekst en alleen uit vacatures met een eigen tekst.",
+        "Per provincie zijn de verschillen klein ten opzichte van de onzekerheid. Gebruik de provincies niet als ranglijst.",
+    ]
+    niet_zeggen = f"""<section class="n-sec n-sec-kort" id="voorbehouden"><div class="n-wrap">
+{sectiekop("Voorbehouden", "Wat deze cijfers niet zeggen")}
+<div class="n-kaart" style="max-width:860px;margin-inline:auto">{lijst(voorbehoud)}</div>
+</div></section>"""
+
+    redacties = f"""<section class="n-sec n-sec-kort" id="redacties"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto">
+  <span class="n-ico">{ic('doc')}</span>
+  <h2 style="font-size:1.4rem;letter-spacing:-.03em">Voor redacties</h2>
+  <p>De cijfers mogen worden overgenomen met de bronvermelding &ldquo;Kantoorbarometer, Complete AI&rdquo;. Voor vragen kunt u bellen naar <a href="tel:{TEL_LINK}">{TEL}</a> of mailen naar <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+</div></div></section>"""
+
+    aanmelden = f"""<section class="n-sec" id="aanmelden"><div class="n-wrap"><div class="n-voorbeeld">
+{sectiekop("Elke maand", "Ontvang de barometer elke maand")}
+<div class="n-formkaart">
+<p class="n-stand goed" id="aangemeld" role="status" hidden>Dank u. U krijgt een mail om uw aanmelding te bevestigen.</p>
+<form class="n-form" id="barometerformulier" method="post" action="{BAROMETER_ACTIE}">
+  <div class="n-honing" aria-hidden="true"><label>Laat dit veld leeg<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+  <label>E-mailadres<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <button class="n-knop n-knop-vol" type="submit">Ontvang de barometer</button>
+  <p class="n-klein">Wij gebruiken uw e-mailadres alleen om u elke maand de barometer te sturen, nadat u uw aanmelding heeft bevestigd. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+</form>
+</div>
+</div></div></section>"""
+
+    verwijzing = """<section class="n-sec"><div class="n-wrap"><div class="n-oproep">
+  <div class="n-streep"></div>
+  <h2>Benieuwd wat software van dit werk kan overnemen?</h2>
+  <p>Vul de naam van uw bedrijf in en bekijk een werkend voorbeeld met offertes, planning, werkbonnen en facturen.</p>
+  <div class="n-acties"><a class="n-knop n-knop-vol" href="voorbeeld.html">Bekijk een voorbeeld op naam van uw bedrijf</a></div>
+</div></div></section>"""
+
+    inhoud = (paginakop(f"Editie {b['editie']}", "Kantoorbarometer installatiebranche",
+                        f"Elke maand lezen wij de eigen websites van installatiebedrijven en tellen wij hoeveel vacatures voor kantoorwerk er openstaan. Deze editie heeft peildatum {b['peildatum']}.")
+              + hoofd + soorten + niet + provincies + geteld + niet_zeggen + redacties + aanmelden + verwijzing)
+    pagina("kantoorbarometer.html", "Kantoorbarometer installatiebranche | Complete AI",
+           "Bij 331 van de 2.829 installatiebedrijven staat een vacature voor kantoorwerk open. De cijfers van november 2026 per soort werk en provincie, met methode.",
+           "", inhoud, form_extra=FORM_PORTAAL)
+
+
+# ═════════════════════════ PARTNERS ═════════════════════════
+
+def partnerspagina():
+    wat = [
+        ("mail", "Aanvragen direct opgevolgd", "Een aanvraag per mail, formulier of telefoon wordt direct vastgelegd en opgevolgd. Er valt niets tussendoor."),
+        ("doc", "Offerte", "De aanvraag wordt een offerte met de eigen prijzen van het bedrijf, die met één klik de deur uit kan."),
+        ("agenda", "Planning", "Klussen staan in de agenda, zodat duidelijk is wie waar naartoe gaat."),
+        ("klok", "Werkbon", "Wie erop uit gaat, heeft per klus een werkbon met alles wat nodig is."),
+        ("factuur", "Factuur", "Van werkbon naar factuur, met controle op de regels en een herinnering voor wie nog niet betaalde."),
+        ("tel", "Een telefonist die opneemt", 'Als niemand kan opnemen, neemt onze <a href="ai-telefonist.html">AI-telefonist</a> de telefoon aan.'),
+    ]
+    wat_kop = sectiekop("Wat wij doen", "Alles wat er gebeurt na de aanvraag",
+                        'Een vakbedrijf krijgt een aanvraag binnen. Daarna begint het werk dat tijd kost. Dat nemen wij uit handen, in onze eigen <a href="klantenapp.html">klantenapp</a>.')
+    wat_kaarten = "".join(kaart(i_, t, x) for i_, t, x in wat)
+    wat_sec = f"""<section class="n-sec" id="wat-wij-doen"><div class="n-wrap">
+{wat_kop}
+<div class="n-raster n-drie">{wat_kaarten}</div>
+</div></section>"""
+
+    heeft = lijst([
+        "Een aanvraag blijft niet liggen. Hij wordt direct opgevolgd.",
+        "Offerte, planning, werkbon en factuur sluiten op elkaar aan, zodat niemand dezelfde gegevens twee keer overtypt.",
+        "De telefoon wordt opgenomen als niemand kan opnemen.",
+        "De ondernemer houdt zelf de controle: hij kijkt na en keurt goed.",
+    ])
+    klant = f"""<section class="n-sec n-sec-kort" id="voor-uw-klant"><div class="n-wrap">
+{sectiekop("Voor uw klant", "Wat het vakbedrijf eraan heeft")}
+<div class="n-kaart" style="max-width:860px;margin-inline:auto">{heeft}</div>
+</div></section>"""
+
+    stappen = [
+        ("01", "U neemt contact op", "Per telefoon, per mail of met het formulier op onze site."),
+        ("02", "Een kwartier, online of aan de telefoon", "Wij vertellen wat wij doen. U vertelt welke vakbedrijven u bijstaat en waar zij tijd verliezen."),
+        ("03", "U bepaalt zelf het vervolg", "Past het bij uw klanten, dan kijken wij samen hoe u het hun voorlegt. Past het niet, dan weet u dat na een kwartier."),
+    ]
+    zo = f"""<section class="n-sec" id="kennismaking"><div class="n-wrap">
+{sectiekop("Kennismaking", "Zo gaat een kennismaking")}
+<div class="n-raster n-drie">{"".join(f'<div class="n-kaart"><span class="n-nr">{n}</span><h3>{t}</h3><p>{x}</p></div>' for n, t, x in stappen)}</div>
+</div></section>"""
+
+    inhoud = (paginakop("Voor partners", "Samenwerken met Complete AI",
+                        "Bent u bureau, boekhouder of coach en staat u vakbedrijven bij? Dan ziet u waar hun tijd blijft liggen. Hieronder leest u wat wij voor die bedrijven doen.",
+                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a></div>')
+              + wat_sec + klant + zo
+              + oproep("Zullen we kennismaken?",
+                       f'Plan een kwartier via het <a href="index.html#contact">formulier</a>, bel <a href="tel:{TEL_LINK}">{TEL}</a> of mail <a href="mailto:{MAIL}">{MAIL}</a>.',
+                       extra_knop=False))
+    pagina("partners.html", "Samenwerken met Complete AI | Voor partners",
+           "Staat u vakbedrijven bij als bureau, boekhouder of coach? Zo neemt Complete AI het werk na de aanvraag over: offerte, planning, werkbon, factuur en telefoon.",
+           "", inhoud)
+
+
 # ═════════════════ JURIDISCHE PAGINA'S EN OUDE PAGINA'S IN DE NIEUWE KOP EN VOET ═════════════════
 
 JURIDISCH = ["privacy.html", "voorwaarden.html", "gegevens-verwijderen.html"]
@@ -896,7 +1084,7 @@ def anker_inhoud():
 
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
-    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina()
+    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina()
     for j in JURIDISCH:
         juridisch(j)
     for h in ("klantenapp.html", "pakketten.html"):

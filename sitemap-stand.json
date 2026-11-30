@@ -32,7 +32,7 @@
   "lastmod": "2026-11-11"
  },
  "privacy.html": {
-  "afdruk": "9833ea44f05f",
+  "afdruk": "28595e54c583",
   "lastmod": "2026-11-30"
  },
  "voorwaarden.html": {
@@ -88,8 +88,8 @@
   "lastmod": "2026-11-12"
  },
  "resultaten.html": {
-  "afdruk": "fea4ec513a32",
-  "lastmod": "2026-11-20"
+  "afdruk": "ae2e409316f9",
+  "lastmod": "2026-11-30"
  },
  "scan.html": {
   "afdruk": "dc721ea97635",
@@ -113,6 +113,14 @@
  },
  "voorbeeld.html": {
   "afdruk": "97fbfb8a7ff5",
+  "lastmod": "2026-11-30"
+ },
+ "kantoorbarometer.html": {
+  "afdruk": "044165891ddb",
+  "lastmod": "2026-11-30"
+ },
+ "partners.html": {
+  "afdruk": "eb6ab3cd997d",
   "lastmod": "2026-11-30"
  }
 }

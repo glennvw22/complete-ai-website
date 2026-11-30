@@ -358,6 +358,21 @@ a.n-kaart{text-decoration:none}
 .n-tekst th,.n-tekst td{text-align:left;padding:.75rem .95rem;border-bottom:1px solid var(--lijn);vertical-align:top;color:var(--inkt-zacht)}
 .n-tekst th{font-family:var(--mono);background:var(--vlak);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
 
+/* ── kantoorbarometer: tabel en lopende tekst binnen de nieuwe pagina's ── */
+.n-tabelwrap{max-width:860px;margin-inline:auto;overflow-x:auto;background:var(--vlak);border:1px solid var(--lijn);border-radius:var(--r)}
+.n-tabel{width:100%;border-collapse:collapse;font-size:1rem}
+.n-tabel th,.n-tabel td{text-align:left;padding:.85rem 1.1rem;border-bottom:1px solid var(--lijn);color:var(--inkt-zacht)}
+.n-tabel tbody tr:last-child th,.n-tabel tbody tr:last-child td{border-bottom:0}
+.n-tabel thead th{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--inkt-dim)}
+.n-tabel tbody th{font-weight:600;color:var(--inkt)}
+.n-tabel td{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.n-tabel th,.n-tabel td{padding:.7rem .6rem;font-size:.95rem}.n-tabel thead th{font-size:.78rem;letter-spacing:.02em}}
+.n-lopend{max-width:760px;margin-inline:auto}
+.n-lopend p{color:var(--inkt-zacht);margin-top:1rem;font-size:1.05rem}
+.n-lopend p:first-child{margin-top:0}
+.n-lopend a,.n-formkaart .n-klein a,.n-kaart p a{color:var(--blauw-hel);text-decoration:underline;text-underline-offset:3px}
+.n-formkaart .n-stand{margin-bottom:1.2rem}
+
 /* ═════════════ tablet en telefoon ═════════════ */
 @media (max-width:1100px){
   .n-menu,.n-balk>.n-wrap>.n-knop{display:none}

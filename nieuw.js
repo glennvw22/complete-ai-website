@@ -42,6 +42,13 @@
     addEventListener('resize', function(){ if (open && innerWidth > 1100) zet(false); });
   }
 
+  /* ── terugkeer van de aanmelding voor de Kantoorbarometer: de bedankzin verschijnt na ?aangemeld=1 ── */
+  var aangemeld = document.getElementById('aangemeld');
+  if (aangemeld && /[?&]aangemeld=1(&|$)/.test(location.search)) {
+    aangemeld.hidden = false;
+    aangemeld.scrollIntoView({block:'center'});
+  }
+
   /* ── formulieren verzenden ──
      Twee onafhankelijke routes, zoals op de vorige site: Telegram voor het
      seintje, e-mail voor het archief. Eén die aankomt is genoeg. */
