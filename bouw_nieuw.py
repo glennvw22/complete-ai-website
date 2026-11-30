@@ -800,7 +800,7 @@ def voorbeeldpagina():
     stappen = [
         ("01", "U vult uw bedrijfsnaam in", "Meer hoeft niet. De plaats en het soort werk zijn voor de herkenning, u kunt ze ook leeg laten."),
         ("02", "U kijkt vrij rond in het voorbeeld", "De gegevens erin zijn verzonnen. U kunt overal op klikken en niets raakt uw eigen administratie."),
-        ("03", "U kiest zelf een vervolg", "Wilt u het met uw eigen offertes en prijzen zien, dan kiest u zelf een moment voor een gratis demo van twintig minuten."),
+        ("03", "U kiest zelf een vervolg", "Wilt u het met uw eigen offertes en prijzen zien, dan kiest u zelf een moment voor een gratis demo van een half uur."),
     ]
     zo = f"""<section class="n-sec" id="zo-werkt-het"><div class="n-wrap">
 {sectiekop("Zo werkt het", "Drie korte stappen")}
