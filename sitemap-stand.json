@@ -1,7 +1,7 @@
 {
  "index.html": {
-  "afdruk": "2df79df3d6b1",
-  "lastmod": "2026-11-12"
+  "afdruk": "5d83971670cc",
+  "lastmod": "2026-11-30"
  },
  "websites.html": {
   "afdruk": "29cea80ef28c",
@@ -32,8 +32,8 @@
   "lastmod": "2026-11-11"
  },
  "privacy.html": {
-  "afdruk": "1ededfb5fbf1",
-  "lastmod": "2026-11-20"
+  "afdruk": "9833ea44f05f",
+  "lastmod": "2026-11-30"
  },
  "voorwaarden.html": {
   "afdruk": "7bcb322da045",
@@ -72,16 +72,16 @@
   "lastmod": "2026-11-20"
  },
  "klantenapp.html": {
-  "afdruk": "fd5ebda08772",
-  "lastmod": "2026-10-26"
+  "afdruk": "3d3c0fc06159",
+  "lastmod": "2026-11-30"
  },
  "whatsapp-automatisering.html": {
   "afdruk": "168427031bf7",
   "lastmod": "2026-11-11"
  },
  "oplossingen.html": {
-  "afdruk": "5341974371c4",
-  "lastmod": "2026-11-12"
+  "afdruk": "dea87418af89",
+  "lastmod": "2026-11-30"
  },
  "werkwijze.html": {
   "afdruk": "1f2fcfb69203",
@@ -110,5 +110,9 @@
  "whatsapp-business-automatisch-antwoorden.html": {
   "afdruk": "0184183daa29",
   "lastmod": "2026-11-20"
+ },
+ "voorbeeld.html": {
+  "afdruk": "2d3bcb1337de",
+  "lastmod": "2026-11-30"
  }
 }

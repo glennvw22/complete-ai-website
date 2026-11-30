@@ -407,7 +407,10 @@
       el('label', null, ['Wat voor bedrijf is het?', el('select', {name:'branche'}, ['Installatiebedrijf', 'Metaal of lasbedrijf', 'Bouw of klusbedrijf', 'Garagebedrijf', 'Anders'].map(function(o){ return el('option', {tekst:o}); }))]),
       el('label', null, ['Welk programma gebruikt u nu voor offertes en facturen? (optioneel)', el('input', {type:'text', name:'programma', autocomplete:'off'})]),
       el('label', null, ['Wilt u nog iets kwijt? (optioneel)', el('textarea', {name:'bericht'})]),
-      el('button', {type:'submit', class:'n-knop n-knop-vol', tekst:'Bespreek mijn uitslag'}),
+      el('div', {class:'n-acties', style:'margin-top:0'}, [
+        el('button', {type:'submit', class:'n-knop n-knop-vol', tekst:'Bespreek mijn uitslag'}),
+        el('a', {class:'n-knop n-knop-lijn', href:'voorbeeld.html', tekst:'Bekijk direct een voorbeeld op naam van uw bedrijf'})
+      ]),
       el('p', {class:'n-stand', role:'status', hidden:''}),
       el('p', {class:'n-klein', tekst:'Wij bellen u binnen één werkdag. Uw gegevens gebruiken wij alleen om contact op te nemen en uw uitslag toe te lichten.'})
     ]);

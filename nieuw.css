@@ -232,7 +232,10 @@ a.n-kaart{text-decoration:none}
 .n-form input:focus,.n-form select:focus,.n-form textarea:focus{outline:none;border-color:var(--blauw-hel)}
 .n-rij{display:flex;gap:16px;flex-wrap:wrap}
 .n-rij>label{flex:1 1 200px;min-width:0}
-.n-honing{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.n-honing{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+.n-voorbeeld{max-width:640px;margin-inline:auto}
+.n-vraagregel{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(28px,4vw,44px);text-align:center}
+.n-vraagregel p{font-family:var(--f);font-size:1.2rem;font-weight:600;color:var(--inkt)}
 .n-stand{padding:.9rem 1.1rem;border-radius:var(--r-s);font-size:.95rem;border:1px solid var(--lijn-op)}
 .n-stand.goed{border-color:rgba(43,217,160,.5);color:var(--goed)}
 .n-stand.mis{border-color:rgba(255,107,107,.5);color:var(--fout)}

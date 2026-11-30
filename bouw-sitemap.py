@@ -20,7 +20,7 @@ MAP = Path(__file__).resolve().parent
 STAND = MAP / "sitemap-stand.json"
 
 PAGINAS = [
-    "index.html", "oplossingen.html", "werkwijze.html", "resultaten.html", "scan.html", "over-ons.html", "pakketten.html", "websites.html", "automatisering.html", "ai-telefonist.html", "whatsapp-automatisering.html",
+    "index.html", "oplossingen.html", "werkwijze.html", "resultaten.html", "scan.html", "voorbeeld.html", "over-ons.html", "pakketten.html", "websites.html", "automatisering.html", "ai-telefonist.html", "whatsapp-automatisering.html",
     "bedrijfsprocessen-automatiseren-voorbeelden.html",
     "wat-is-workflow-automatisering.html", "ai-agent-voor-uw-bedrijf.html", "wat-kost-automatisering.html",
     "gemiste-oproepen-berekenen.html", "gidsen.html",

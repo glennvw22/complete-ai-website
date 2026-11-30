@@ -5,7 +5,7 @@ Kop, voet en onderdelen staan hier één keer. Draaien, in de map site/:
     python3 bouw-nieuw.py
 
 Schrijft: index.html, oplossingen.html, werkwijze.html, resultaten.html,
-scan.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
+scan.html, voorbeeld.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
 bouw-paginas.py gebouwd en gebruiken dezelfde kop en voet (zie KOP en VOET).
 
 Regels uit de kluis die hier gelden:
@@ -109,6 +109,7 @@ LADE = [("oplossingen.html", "Oplossingen", "Wat wij automatiseren"),
         ("werkwijze.html", "Werkwijze", "Van kennismaking tot live"),
         ("resultaten.html", "Resultaten", "Wat wij voor vakbedrijven bouwden"),
         ("scan.html", "Tijdverlies-scan", "Gratis, direct een uitslag"),
+        ("voorbeeld.html", "Voorbeeld op naam", "Een werkende app met uw bedrijfsnaam"),
         ("ai-telefonist.html", "AI-telefonist", "Neemt op wanneer u dat niet kunt"),
         ("whatsapp-automatisering.html", "WhatsApp", "Berichten die zichzelf afhandelen"),
         ("websites.html", "Websites", "Live in één tot twee weken"),
@@ -162,6 +163,7 @@ VOET = f"""<footer class="n-voet">
           <li><a href="werkwijze.html">Werkwijze</a></li>
           <li><a href="resultaten.html">Resultaten</a></li>
           <li><a href="scan.html">Tijdverlies-scan</a></li>
+          <li><a href="voorbeeld.html">Voorbeeld op naam</a></li>
           <li><a href="over-ons.html">Over ons</a></li>
           <li><a href="gidsen.html">Gidsen en tools</a></li>
         </ul>
@@ -190,13 +192,17 @@ VOET = f"""<footer class="n-voet">
   </div>
 </footer>"""
 
+# Het formulier op voorbeeld.html post rechtstreeks naar het dashboard. Alleen die pagina mag dat (FORM_PORTAAL),
+# alle andere pagina's houden de smalle regel.
+FORM_PORTAAL = "https://portaal.complete-ai.nl"
 CSP = ("default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; "
        "script-src 'self'; form-action 'self' https://formsubmit.co; "
        "connect-src 'self' https://formsubmit.co https://complete-ai-production.up.railway.app; "
        "base-uri 'self'; object-src 'none'")
 
 
-def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=None, og_titel=None, robots="index, follow"):
+def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=None, og_titel=None, robots="index, follow", form_extra=""):
+    csp = CSP.replace("form-action 'self' https://formsubmit.co;", "form-action 'self' https://formsubmit.co" + (" " + form_extra if form_extra else "") + ";")
     pad = "" if bestand == "index.html" else bestand
     url = f"{DOMEIN}/{pad}"
     sch = ""
@@ -216,7 +222,7 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#06070C">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
@@ -405,6 +411,7 @@ def startpagina():
     <p class="n-lead">Complete AI bouwt automatisering voor bedrijven: assistenten die offertes klaarzetten, de administratie bijwerken en de telefoon en WhatsApp opvangen. U controleert. Wij zorgen dat het draait.</p>
     <div class="n-acties">
       <a class="n-knop n-knop-vol" href="#contact">Plan een kennismaking</a>
+      <a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a>
       <a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a>
     </div>
     <ul class="n-vink">
@@ -605,7 +612,7 @@ def oplossingenpagina():
 
     inhoud = (paginakop("Oplossingen", "Oplossingen voor het werk dat elke week terugkomt",
                         "Kies één onderdeel of laat ons het geheel overzien. Alles werkt bovenop uw huidige systemen en u houdt de controle.",
-                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>')
+                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>')
               + blokken + bijzonder + oproep("Waar begint u het liefst?",
               "Wij kijken samen waar het meeste tijd verloren gaat en beginnen daar. Ook als dat betekent dat u maar één onderdeel afneemt."))
     pagina("oplossingen.html", "Oplossingen voor vakbedrijven | Complete AI",
@@ -762,6 +769,69 @@ def scanpagina():
            "scan.html", intro, extra_js="scan")
 
 
+# ═════════════════════════ VOORBEELD OP NAAM ═════════════════════════
+
+VOORBEELD_ACTIE = "https://portaal.complete-ai.nl/api/voorbeeld/start"
+
+
+def voorbeeldpagina():
+    """Openbare functie 'Voorbeeld op naam'. Het formulier is gewoon HTML en post zonder JavaScript naar het
+    dashboard. Het heeft bewust GEEN data-verzend: nieuw.js koppelt alleen form[data-verzend] aan de
+    verzendroutes van het contactformulier, en dit formulier moet rechtstreeks naar het dashboard."""
+    werk = [("cv-warmtepomp", "Cv en warmtepompen"), ("airco", "Airco en ventilatie"), ("elektra", "Elektra"),
+            ("zon-laadpaal", "Zonnepanelen en laadpalen"), ("loodgieter", "Loodgieter en sanitair"), ("anders", "Iets anders")]
+    opties = "".join(f'<option value="{w}">{n}</option>' for w, n in werk)
+    vorm = f"""<form class="n-form" id="voorbeeldformulier" method="post" action="{VOORBEELD_ACTIE}">
+  <div class="n-honing" aria-hidden="true"><label>Laat dit veld leeg<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+  <label>Bedrijfsnaam<input type="text" name="bedrijf" autocomplete="organization" required minlength="2" maxlength="60"></label>
+  <div class="n-rij">
+    <label>Plaats (optioneel)<input type="text" name="plaats" autocomplete="address-level2" maxlength="60"></label>
+    <label>Land<select name="land"><option value="nl">Nederland</option><option value="be">België</option></select></label>
+  </div>
+  <label>Wat doet u vooral?<select name="werksoort">{opties}</select></label>
+  <button class="n-knop n-knop-vol" type="submit">Maak mijn voorbeeld</button>
+  <p class="n-klein">Wij zien dat een voorbeeld is geopend. Verder leggen wij niets vast, tot u zelf iets invult. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+</form>"""
+
+    formulier = f"""<section class="n-sec n-sec-kort" id="formulier"><div class="n-wrap"><div class="n-voorbeeld">
+  <div class="n-formkaart">{vorm}</div>
+</div></div></section>"""
+
+    stappen = [
+        ("01", "U vult uw bedrijfsnaam in", "Meer hoeft niet. De plaats en het soort werk zijn voor de herkenning, u kunt ze ook leeg laten."),
+        ("02", "U kijkt vrij rond in het voorbeeld", "De gegevens erin zijn verzonnen. U kunt overal op klikken en niets raakt uw eigen administratie."),
+        ("03", "U kiest zelf een vervolg", "Wilt u het met uw eigen offertes en prijzen zien, dan kiest u zelf een moment voor een gratis demo van twintig minuten."),
+    ]
+    zo = f"""<section class="n-sec" id="zo-werkt-het"><div class="n-wrap">
+{sectiekop("Zo werkt het", "Drie korte stappen")}
+<div class="n-raster n-drie">{"".join(f'<div class="n-kaart"><span class="n-nr">{n}</span><h3>{t}</h3><p>{x}</p></div>' for n, t, x in stappen)}</div>
+</div></section>"""
+
+    delen = [
+        ("doc", "Offertes en calculatie", "Een aanvraag wordt een offerte, met uren en materiaal per regel."),
+        ("agenda", "Planning en werkbonnen", "Klussen in de agenda en een werkbon per klus voor wie erop uit gaat."),
+        ("factuur", "Facturen en herinneringen", "Van werkbon naar factuur, met een herinnering voor wie nog niet betaalde."),
+        ("chat", "Storingen en klantcontact", "Een melding en alle berichten van een klant bij elkaar."),
+        ("klok", "Uren", "Uren per klus, zodat u achteraf ziet waar de tijd naartoe ging."),
+    ]
+    onderdelen = f"""<section class="n-sec" id="onderdelen"><div class="n-wrap">
+{sectiekop("Wat u ziet", "Onderdelen uit verschillende hoeken van uw bedrijf", "Het voorbeeld laat zien hoe het werk eromheen loopt. U kiest zelf waar u het eerst naar kijkt.")}
+<div class="n-raster n-drie">{"".join(kaart(i, t, x) for i, t, x in delen)}</div>
+<div class="n-vraagregel">
+  <p>Wat kost u nu de meeste tijd?</p>
+  <a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a>
+</div>
+</div></section>"""
+
+    inhoud = (paginakop("Voorbeeld op naam", "Bekijk de app op naam van uw eigen bedrijf",
+                        "Vul uw bedrijfsnaam in. Tien tellen later staat er een werkend voorbeeld voor u klaar, met offertes, planning, werkbonnen en facturen. U hoeft niets te installeren en geen gegevens achter te laten.")
+              + formulier + zo + onderdelen
+              + oproep("Liever eerst even praten?", "Wij lopen samen met u door hoe uw werk nu loopt en waar tijd verloren gaat. Daarna weet u of automatisering iets is voor uw bedrijf.", extra_knop=False))
+    pagina("voorbeeld.html", "Bekijk de app op naam van uw bedrijf | Complete AI",
+           "Vul uw bedrijfsnaam in en bekijk direct een werkend voorbeeld van de app voor vakbedrijven, met offertes, planning, werkbonnen en facturen.",
+           "voorbeeld.html", inhoud, form_extra=FORM_PORTAAL)
+
+
 # ═════════════════ JURIDISCHE PAGINA'S EN OUDE PAGINA'S IN DE NIEUWE KOP EN VOET ═════════════════
 
 JURIDISCH = ["privacy.html", "voorwaarden.html", "gegevens-verwijderen.html"]
@@ -826,7 +896,7 @@ def anker_inhoud():
 
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
-    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina()
+    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina()
     for j in JURIDISCH:
         juridisch(j)
     for h in ("klantenapp.html", "pakketten.html"):
