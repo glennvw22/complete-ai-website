@@ -264,6 +264,92 @@ def test_kvk_dedupe_op_naam():
              "bij meerdere treffers wint de juiste naam, ook al klopt het adres niet")
 
 
+def test_kvk_betaald_slot():
+    """Hard slot (1-12-2026): betaalde KVK-opvragingen gaan nooit het netwerk
+    op zonder KVK_BETAALD_TOEGESTAAN=ja; Zoeken altijd wel. Zonder netwerk:
+    urlopen is vervangen door een nep die de aanroepen bijhoudt."""
+    import os
+    import urllib.request
+
+    aangeroepen: list[str] = []
+
+    class NepAntwoord:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"resultaten": []}'
+
+    def nep_urlopen(verzoek, timeout=None):
+        aangeroepen.append(verzoek.full_url)
+        return NepAntwoord()
+
+    echt_urlopen = urllib.request.urlopen
+    oude_waarde = os.environ.pop("KVK_BETAALD_TOEGESTAAN", None)
+    urllib.request.urlopen = nep_urlopen
+    try:
+        betaald = [
+            f"{kvk_mod.BASIS}/v1/basisprofielen/12345678",
+            f"{kvk_mod.BASIS}/v1/basisprofielen/12345678/vestigingen",
+            f"{kvk_mod.BASIS}/v1/vestigingsprofielen/000012345678",
+            f"{kvk_mod.BASIS}/v1/naamgevingen/kvknummer/12345678",
+        ]
+        client = kvk_mod.KvkClient(sleutel="test-sleutel", pauze_s=0)
+
+        for waarde in (None, "", "nee", "JA", "true", "1"):
+            if waarde is None:
+                os.environ.pop("KVK_BETAALD_TOEGESTAAN", None)
+            else:
+                os.environ["KVK_BETAALD_TOEGESTAAN"] = waarde
+            for url in betaald:
+                data, fout = client._get(url, {})
+                bevestig(data is None and fout == kvk_mod.BETAALD_GEWEIGERD,
+                         f"dicht bij waarde {waarde!r}: {url.split('/api/')[1]}")
+        bevestig(not aangeroepen, "geen enkel netwerkverzoek bij een dicht slot")
+
+        # Via de publieke methoden: geen crash, gedraagt zich als niet beschikbaar.
+        os.environ.pop("KVK_BETAALD_TOEGESTAAN", None)
+        res = kvk_mod.KvkResultaat(kvk_nummer="12345678", gevonden=True)
+        client.verrijk_met_basisprofiel(res)
+        bevestig("geweigerd" in res.fout and res.bron == "",
+                 "verrijk_met_basisprofiel slaat netjes over met Nederlandse melding")
+        bevestig(not aangeroepen, "nog steeds geen netwerkverzoek na verrijken")
+
+        # Standaard van zoek() is de gratis stap alleen.
+        client.zoek("Voorbeeld Bedrijf", "Teststad")
+        bevestig(bool(aangeroepen) and all("/zoeken" in u for u in aangeroepen),
+                 "zoek() zonder argument vraagt alleen Zoeken op")
+        aangeroepen.clear()
+
+        # Zoeken blijft altijd open, ook zonder variabele.
+        data, fout = client._get(kvk_mod.ZOEKEN, {"naam": "Voorbeeld"})
+        bevestig(fout == "" and data == {"resultaten": []} and len(aangeroepen) == 1,
+                 "Zoeken werkt zonder variabele")
+        bevestig(not kvk_mod.is_betaalde_opvraging(kvk_mod.ZOEKEN + "?naam=basisprofielen"),
+                 "een zoekterm met het woord basisprofielen is geen betaalde opvraging")
+
+        # Open met precies 'ja'.
+        os.environ["KVK_BETAALD_TOEGESTAAN"] = "ja"
+        aangeroepen.clear()
+        data, fout = client._get(betaald[0], {})
+        bevestig(fout == "" and len(aangeroepen) == 1 and aangeroepen[0] == betaald[0],
+                 "met KVK_BETAALD_TOEGESTAAN=ja gaat de opvraging door")
+    finally:
+        urllib.request.urlopen = echt_urlopen
+        if oude_waarde is None:
+            os.environ.pop("KVK_BETAALD_TOEGESTAAN", None)
+        else:
+            os.environ["KVK_BETAALD_TOEGESTAAN"] = oude_waarde
+
+    # run.py: budget staat standaard op 0.
+    import inspect
+    bevestig('"--kvk-budget", type=int, default=0' in inspect.getsource(run_mod),
+             "run.py: --kvk-budget staat standaard op 0")
+
+
 def test_filiaal_en_leeftijd():
     """Regressietest voor de wijziging van 18-9-2026 (aanleiding: Boerenbond
     Roosendaal kreeg score 100 terwijl het een filiaal van een keten met 70+
@@ -996,6 +1082,7 @@ if __name__ == "__main__":
     test_element_parsing()
     test_kvk_antwoord_lezen()
     test_kvk_dedupe_op_naam()
+    test_kvk_betaald_slot()
     test_filiaal_en_leeftijd()
     test_ketens()
     test_landelijke_spreiding()

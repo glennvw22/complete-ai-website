@@ -32,6 +32,26 @@ BASIS = "https://api.kvk.nl/api"
 ZOEKEN = f"{BASIS}/v2/zoeken"
 BASISPROFIEL = f"{BASIS}/v1/basisprofielen"
 
+# HARD SLOT op betaalde KVK-opvragingen (Glenn, 1-12-2026, na een hoge
+# rekening). Zoeken is gratis; Basisprofiel, Vestigingsprofiel en Naamgeving
+# kosten per bevraging. Standaard is alles wat betaald is dicht; alleen de
+# omgevingsvariabele KVK_BETAALD_TOEGESTAAN=ja zet het open. Het slot zit in
+# KvkClient._get, de enige plek waar een KVK-adres het netwerk op gaat.
+BETAALD_PADDELEN = ("basisprofielen", "vestigingsprofielen", "naamgevingen")
+BETAALD_GEWEIGERD = ("Betaalde KVK-opvraging geweigerd: Glenn heeft dit op "
+                     "1-12-2026 uitgezet. Zoeken is gratis en werkt nog.")
+
+
+def is_betaalde_opvraging(url: str) -> bool:
+    """True als dit adres een betaalde KVK-opvraging is (ook
+    /basisprofielen/<nr>/vestigingen). Zoeken is nooit betaald."""
+    pad = urllib.parse.urlsplit(url).path.lower()
+    return any(deel in BETAALD_PADDELEN for deel in pad.split("/"))
+
+
+def betaald_toegestaan() -> bool:
+    return os.environ.get("KVK_BETAALD_TOEGESTAAN", "") == "ja"
+
 # Rechtsvormen die als rechtspersoon gelden: die mag je koud bellen.
 RECHTSPERSOON_SPOREN = (
     "besloten vennootschap", "naamloze vennootschap", "stichting",
@@ -141,6 +161,9 @@ class KvkClient:
 
     # -- laag niveau ------------------------------------------------------
     def _get(self, url: str, params: dict) -> tuple[dict | None, str]:
+        # Slot eerst: vóór de sleutelcheck en vóór elk netwerkverzoek.
+        if is_betaalde_opvraging(url) and not betaald_toegestaan():
+            return None, BETAALD_GEWEIGERD
         if not self.beschikbaar:
             return None, "geen API-sleutel"
         volledig = f"{url}?{urllib.parse.urlencode(params)}" if params else url
@@ -228,12 +251,13 @@ class KvkClient:
 
     # -- verrijking -------------------------------------------------------
     def zoek(self, naam: str, plaats: str = "",
-             met_basisprofiel: bool = True) -> KvkResultaat:
+             met_basisprofiel: bool = False) -> KvkResultaat:
         """Zoek een bedrijf op naam en plaats.
 
-        De Zoeken API is gratis, het Basisprofiel kost per bevraging. Met
-        `met_basisprofiel=False` doe je alleen de gratis stap; die geeft het
-        KVK-nummer en het type inschrijving, genoeg voor een eerste schifting.
+        De Zoeken API is gratis, het Basisprofiel kost per bevraging. De
+        standaard is sinds 1-12-2026 `met_basisprofiel=False`: alleen de
+        gratis stap, die het KVK-nummer en het type inschrijving geeft. Ook met
+        True gaat er niets betaalds weg zolang het slot in _get dicht is.
         """
         cachesleutel = f"{naam}|{plaats}|{met_basisprofiel}".lower()
         if cachesleutel in self._cache:

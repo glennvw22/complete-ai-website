@@ -497,9 +497,12 @@ def main() -> int:
     # shortlist te dekken: ruwweg aantal * 1.6 aan kandidaten die de gratis
     # filters doorstaan. 150 is een eerste inschatting bij aantal=50, geen
     # gemeten getal - bijstellen na de eerste --geen-post testrun.
-    ontleder.add_argument("--kvk-budget", type=int, default=150,
+    ontleder.add_argument("--kvk-budget", type=int, default=0,
                           help="maximaal aantal BETAALDE KVK-basisprofielen "
-                               "(ca. 2 cent per stuk; de gratis zoekstap telt hier niet in mee)")
+                               "(ca. 2 cent per stuk; de gratis zoekstap telt hier niet in mee). "
+                               "Standaard 0: Glenn zette betaalde KVK-opvragingen op "
+                               "1-12-2026 uit; ook met een budget blijft het slot in "
+                               "kvk.py dicht tot KVK_BETAALD_TOEGESTAAN=ja")
     ontleder.add_argument("--min-website", type=int, default=30,
                           help="minimaal aantal leads met geen/slechte website")
     ontleder.add_argument("--min-telefonist", type=int, default=10)
