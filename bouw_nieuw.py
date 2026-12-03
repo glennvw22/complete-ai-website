@@ -23,6 +23,56 @@ TEL = "+31 6 24 56 96 86"
 TEL_LINK = "+31624569686"
 MAIL = "glenn@complete-ai.nl"
 
+# Bedrijfsgegevens (naam, adres, KvK, btw-identificatienummer) staan nergens met de hand in deze bestanden. Ze komen uit bedrijf.json, dat
+# gereedschap/bedrijf-ophalen.mjs schrijft uit Instellingen → Bedrijfsgegevens van het dashboard en het KvK-register (3-12-2026).
+with open(os.path.join(HIER, "bedrijf.json"), encoding="utf-8") as _f:
+    BEDRIJF = json.load(_f)
+KVK = BEDRIJF["kvk"]
+BTW_ID = BEDRIJF["btw_id"]
+_A = BEDRIJF["adres"]
+ADRES_REGEL = f'{_A["straat"]} {_A["huisnummer"]}, {_A["postcode"]} {_A["plaats"]}'
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
+
+
+def datum_nl(iso):
+    """'2026-11-30' wordt '30 november 2026'."""
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MAANDEN[m - 1]} {j}"
+
+
+def paginadata():
+    """Echte publicatiedatums per pagina (paginadata.json, uit de eerste commit van het bestand) en wijzigingsdatums (sitemap-stand.json,
+    die alleen verandert als de inhoud echt verandert). Nooit een verzonnen of automatisch vernieuwde datum."""
+    uit = {}
+    try:
+        with open(os.path.join(HIER, "paginadata.json"), encoding="utf-8") as f:
+            pub = json.load(f)
+    except OSError:
+        pub = {}
+    try:
+        with open(os.path.join(HIER, "sitemap-stand.json"), encoding="utf-8") as f:
+            stand = json.load(f)
+    except OSError:
+        stand = {}
+    for naam, rij in pub.items():
+        uit[naam] = {"gepubliceerd": rij["gepubliceerd"], "gewijzigd": (stand.get(naam) or {}).get("lastmod") or rij["gepubliceerd"]}
+    return uit
+
+
+PAGINADATA = paginadata()
+
+
+def datumregel(bestand, voorvoegsel=""):
+    """Zichtbare regel 'Gepubliceerd ... · Bijgewerkt ...' met <time>. Leeg als er voor deze pagina geen echte datum is."""
+    d = PAGINADATA.get(bestand)
+    if not d:
+        return ""
+    g, w = d["gepubliceerd"], d["gewijzigd"]
+    deel = [f'Gepubliceerd <time datetime="{g}">{datum_nl(g)}</time>']
+    if w != g:
+        deel.append(f'Bijgewerkt <time datetime="{w}">{datum_nl(w)}</time>')
+    return voorvoegsel + " · ".join(deel)
+
 
 def stempel(bestand):
     with open(os.path.join(HIER, bestand), "rb") as f:
@@ -140,6 +190,15 @@ def kop(actief=""):
 </header>"""
 
 
+def _profiellabel(url):
+    return "Facebook" if "facebook.com" in url else "LinkedIn" if "linkedin.com" in url else "Instagram" if "instagram.com" in url else None
+
+
+# Eigen profielen, alleen als ze echt bestaan (bedrijf.json → profielen). Dezelfde lijst voedt sameAs in de structuurdata.
+PROFIELLINKS = "".join(
+    f'\n      <a href="{html.escape(u, quote=True)}" rel="me noopener" target="_blank">{_profiellabel(u)}</a>'
+    for u in BEDRIJF.get("profielen", []) if _profiellabel(u))
+
 VOET = f"""<footer class="n-voet">
   <div class="n-wrap">
     <div class="n-voetraster">
@@ -166,7 +225,25 @@ VOET = f"""<footer class="n-voet">
           <li><a href="scan.html">Tijdverlies-scan</a></li>
           <li><a href="voorbeeld.html">Voorbeeld op naam</a></li>
           <li><a href="over-ons.html">Over ons</a></li>
+          <li><a href="kantoorbarometer.html">Kantoorbarometer</a></li>
           <li><a href="gidsen.html">Gidsen en tools</a></li>
+          <li><a href="partners.html">Voor partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="n-voetkop">Kennis</p>
+        <ul>
+          <li><a href="wat-kost-automatisering.html">Wat kost automatisering</a></li>
+          <li><a href="offertes-automatiseren.html">Offertes automatiseren</a></li>
+          <li><a href="facturen-automatisch-versturen.html">Facturen automatisch versturen</a></li>
+          <li><a href="whatsapp-business-automatisch-antwoorden.html">WhatsApp Business: automatisch antwoorden</a></li>
+          <li><a href="wat-is-workflow-automatisering.html">Wat is workflow-automatisering</a></li>
+          <li><a href="bedrijfsprocessen-automatiseren-voorbeelden.html">Processen automatiseren</a></li>
+          <li><a href="ai-voor-uw-bedrijf.html">AI voor uw bedrijf</a></li>
+          <li><a href="ai-agent-voor-uw-bedrijf.html">AI-agent voor uw bedrijf</a></li>
+          <li><a href="ai-voor-bouw-en-installatie.html">AI voor bouw en installatie</a></li>
+          <li><a href="ai-voor-garagebedrijven.html">AI voor garagebedrijven</a></li>
+          <li><a href="gemiste-oproepen-berekenen.html">Rekentool: gemiste oproepen</a></li>
         </ul>
       </div>
       <div>
@@ -182,10 +259,10 @@ VOET = f"""<footer class="n-voet">
     </div>
     <div class="n-slot">
       <span>&copy; <span id="jaar">2026</span> Complete AI</span>
-      <span>Spits 12, 4617 GP Bergen op Zoom</span>
-      <span>KvK 98445235</span>
-      <span>btw-id NL005331991B91</span>
-      <span>Nederland &amp; Vlaanderen</span>
+      <span>{ADRES_REGEL}</span>
+      <span>KvK {KVK}</span>
+      <span>btw-id {BTW_ID}</span>
+      <span>Nederland &amp; Vlaanderen</span>{PROFIELLINKS}
       <a href="privacy.html">Privacyverklaring</a>
       <a href="voorwaarden.html">Algemene voorwaarden</a>
       <a href="gegevens-verwijderen.html">Gegevens verwijderen</a>
@@ -386,14 +463,30 @@ def faq_schema():
         for q, a in VRAGEN]}
 
 
+PERSOON_ID = f"{DOMEIN}/over-ons.html#glenn-van-wijngaarden"
+
+# Volledige beschrijving van de oprichter staat op over-ons.html; alle andere pagina's verwijzen met dezelfde @id.
+PERSOON = {
+    "@type": "Person", "@id": PERSOON_ID, "name": "Glenn van Wijngaarden", "jobTitle": "Oprichter",
+    "url": f"{DOMEIN}/over-ons.html", "image": f"{DOMEIN}/glenn-van-wijngaarden-oprichter-complete-ai-880.jpg",
+    "worksFor": {"@id": f"{DOMEIN}/#organisatie"}}
+
 ORGANISATIE = {
     "@type": ["Organization", "ProfessionalService"], "@id": f"{DOMEIN}/#organisatie",
-    "name": "Complete AI", "url": f"{DOMEIN}/", "logo": f"{DOMEIN}/favicon-512.png",
+    "name": "Complete AI", "legalName": BEDRIJF["officiele_naam"], "url": f"{DOMEIN}/", "logo": f"{DOMEIN}/favicon-512.png",
     "image": f"{DOMEIN}/og-complete-ai.jpg", "email": MAIL, "telephone": TEL_LINK,
-    "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "98445235"},
-    "founder": {"@type": "Person", "name": "Glenn van Wijngaarden"},
+    "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": KVK},
+    "vatID": BTW_ID,
+    "foundingDate": BEDRIJF["ingeschreven_sinds"],
+    "address": {"@type": "PostalAddress", "streetAddress": f'{_A["straat"]} {_A["huisnummer"]}', "postalCode": _A["postcode"],
+                "addressLocality": _A["plaats"], "addressCountry": _A["land"]},
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": MAIL, "telephone": TEL_LINK,
+                     "areaServed": ["NL", "BE"], "availableLanguage": "nl"},
+    "founder": {"@id": PERSOON_ID},
     "areaServed": [{"@type": "Country", "name": "Nederland"}, {"@type": "Country", "name": "België"}],
     "description": "Automatisering van administratie en klantcontact, een AI-telefonist en websites voor bedrijven in Nederland en Vlaanderen."}
+if BEDRIJF.get("profielen"):
+    ORGANISATIE["sameAs"] = BEDRIJF["profielen"]
 
 
 # ═════════════════════════ STARTPAGINA ═════════════════════════
@@ -563,6 +656,7 @@ def startpagina():
     inhoud = hero + probleem + over + oplossingen + werkwijze + resultaat + cases + scan + contactblok() + vragenblok("Antwoord op de vragen die u nu heeft") + langs
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
+        PERSOON,
         {"@type": "WebSite", "@id": f"{DOMEIN}/#website", "url": f"{DOMEIN}/", "name": "Complete AI", "inLanguage": "nl-NL", "publisher": {"@id": f"{DOMEIN}/#organisatie"}},
         faq_schema()]}
     pagina("index.html", "Automatisering voor bedrijven en AI-telefonist | Complete AI",
@@ -769,10 +863,28 @@ def overonspagina():
 {kaart("klok", "Eerlijk over wat kan", "Past automatiseren nu niet bij u, dan zeggen wij dat. En wat het systeem niet kan, staat er altijd bij.")}
 </div>
 </div></section>"""
+    ingeschreven = datum_nl(BEDRIJF["ingeschreven_sinds"])
+    rijen = [
+        ("Naam waaronder wij werken", "Complete AI"),
+        ("Ingeschreven als", f'{html.escape(BEDRIJF["officiele_naam"])} ({BEDRIJF["rechtsvorm"].lower()})'),
+        ("In het handelsregister sinds", ingeschreven),
+        ("KvK-nummer", KVK),
+        ("Btw-identificatienummer", BTW_ID),
+        ("Werkgebied", "Nederland en Vlaanderen"),
+        ("Oprichter", "Glenn van Wijngaarden"),
+        ("Bereikbaar", f'<a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL_LINK}">{TEL}</a>'),
+    ]
+    tabel = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rijen)
+    gegevens = f"""<section class="n-sec n-sec-kort" id="bedrijfsgegevens"><div class="n-wrap">
+{sectiekop("Bedrijfsgegevens", "Wie Complete AI is, volgens het handelsregister", "Complete AI is de naam waaronder Complete van Wijngaarden zaken doet. Deze gegevens komen uit onze eigen administratie en uit het handelsregister van de Kamer van Koophandel.")}
+<div class="n-tabelwrap"><table class="n-tabel" aria-label="Bedrijfsgegevens van Complete AI">
+  <tbody>{tabel}</tbody>
+</table></div>
+</div></section>"""
     inhoud = (paginakop("Over ons", "Eén vast aanspreekpunt voor uw automatisering",
                         "Geen wisselende gezichten en geen doorverwijzingen. Wie met u kennismaakt, bouwt ook mee.")
-              + vast + waarden + oproep())
-    schema = {"@context": "https://schema.org", "@graph": [ORGANISATIE]}
+              + vast + gegevens + waarden + oproep())
+    schema = {"@context": "https://schema.org", "@graph": [ORGANISATIE, PERSOON]}
     pagina("over-ons.html", "Over Complete AI | Eén vast aanspreekpunt",
            "Complete AI automatiseert administratie en klantcontact van bedrijven in Nederland en Vlaanderen. U spreekt altijd met dezelfde persoon.",
            "over-ons.html", inhoud, schema=schema)
@@ -887,6 +999,8 @@ def nl(n):
 # De bijbehorende controle staat in de oplevering: elk getal hieronder is met dat bestand vergeleken.
 BAROMETER = {
     "editie": "november 2026",
+    "jaarmaand": "2026-11",
+    "peildatum_iso": "2026-11-30",
     "peildatum": "30 november 2026",
     "bedrijven_met_vacature": 331,
     "bedrijven_bevestigd": 2829,
@@ -911,9 +1025,27 @@ BAROMETER = {
 }
 
 
+def barometer_csv(b):
+    """Dezelfde cijfers als op de pagina, als csv (komma, UTF-8). Eén tabel met een kolom 'onderdeel'; elk getal komt letterlijk uit BAROMETER."""
+    def q(s):
+        return '"' + str(s).replace('"', '""') + '"'
+    # Drie getalkolommen, leeg waar een getal niet bestaat: bedrijven met een kantoorvacature, vacatures (alleen per soort), gelezen of bevestigde bedrijven.
+    regels = ["onderdeel,naam,bedrijven_met_kantoorvacature,vacatures,bedrijven_in_groep"]
+    regels.append(",".join(["totaal", q("Installatiebedrijven in de telling"), str(b["bedrijven_met_vacature"]), "", str(b["bedrijven_bevestigd"])]))
+    for naam, _uitleg, bed, vac in b["soorten"]:
+        regels.append(",".join(["soort_kantoorwerk", q(naam), str(bed), str(vac), ""]))
+    for prov, v, g in b["provincies"]:
+        regels.append(",".join(["provincie", q(prov), str(v), "", str(g)]))
+    naam = f'kantoorbarometer-{b["jaarmaand"]}.csv'
+    with open(os.path.join(HIER, naam), "w", encoding="utf-8", newline="") as f:
+        f.write("\n".join(regels) + "\n")
+    return naam
+
+
 def barometerpagina():
     b = BAROMETER
     m, n = b["bedrijven_met_vacature"], b["bedrijven_bevestigd"]
+    csv_naam = barometer_csv(b)
 
     hoofd = f"""<section class="n-sec n-sec-kort" id="hoofdcijfer"><div class="n-wrap">
   <div class="n-groot">
@@ -970,10 +1102,15 @@ def barometerpagina():
 <div class="n-kaart" style="max-width:860px;margin-inline:auto">{lijst(voorbehoud)}</div>
 </div></section>"""
 
+    citaat = f'Kantoorbarometer installatiebranche, editie {b["editie"]} (peildatum {b["peildatum"]}). Complete AI, {DOMEIN}/kantoorbarometer.html'
     redacties = f"""<section class="n-sec n-sec-kort" id="redacties"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto">
   <span class="n-ico">{ic('doc')}</span>
-  <h2 style="font-size:1.4rem;letter-spacing:-.03em">Voor redacties</h2>
+  <h2 style="font-size:1.4rem;letter-spacing:-.03em">Voor redacties en onderzoekers</h2>
   <p>De cijfers mogen worden overgenomen met de bronvermelding &ldquo;Kantoorbarometer, Complete AI&rdquo;. Voor vragen kunt u bellen naar <a href="tel:{TEL_LINK}">{TEL}</a> of mailen naar <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+  <h3 style="font-size:1.05rem;margin-top:1rem">Citeer als</h3>
+  <p id="citeer-als"><code>{html.escape(citaat)}</code></p>
+  <h3 style="font-size:1.05rem;margin-top:1rem">Download de cijfers</h3>
+  <p><a href="{csv_naam}" download>Editie {b["editie"]} als csv-bestand</a>. Het bestand bevat de tabellen van deze pagina: het totaal, de soorten kantoorwerk en de provincies.</p>
 </div></div></section>"""
 
     aanmelden = f"""<section class="n-sec" id="aanmelden"><div class="n-wrap"><div class="n-voorbeeld">
@@ -996,12 +1133,37 @@ def barometerpagina():
   <div class="n-acties"><a class="n-knop n-knop-vol" href="voorbeeld.html">Bekijk een voorbeeld op naam van uw bedrijf</a></div>
 </div></div></section>"""
 
+    dr = datumregel("kantoorbarometer.html")
+    datum_html = f'<p class="n-klein" style="margin-top:1rem">Door Glenn van Wijngaarden, oprichter van Complete AI · {dr}</p>' if dr else ""
+    d = PAGINADATA.get("kantoorbarometer.html")
+    schema = None
+    if d:
+        schema = {"@context": "https://schema.org", "@graph": [{
+            "@type": "Dataset", "@id": f"{DOMEIN}/kantoorbarometer.html#dataset",
+            "name": f"Kantoorbarometer installatiebranche, editie {b['editie']}",
+            "description": (f"Aantal installatiebedrijven in Nederland met een vacature voor kantoorwerk op de eigen website, per soort kantoorwerk en per provincie. "
+                            f"Peildatum {b['peildatum']}: {b['bedrijven_met_vacature']} van de {b['bedrijven_bevestigd']} bevestigde installatiebedrijven ({b['aandeel_tekst']}). "
+                            "Het is een ondergrens, want alleen vacatures op de eigen website zijn geteld."),
+            "url": f"{DOMEIN}/kantoorbarometer.html",
+            "creator": {"@type": "Organization", "name": "Complete AI", "url": f"{DOMEIN}/"},
+            "publisher": {"@type": "Organization", "name": "Complete AI", "url": f"{DOMEIN}/"},
+            "datePublished": d["gepubliceerd"], "dateModified": d["gewijzigd"],
+            "temporalCoverage": b["peildatum_iso"],
+            "spatialCoverage": {"@type": "Country", "name": "Nederland"},
+            "inLanguage": "nl-NL", "isAccessibleForFree": True,
+            "keywords": ["installatiebranche", "vacatures", "kantoorwerk", "werkvoorbereiding", "calculatie", "administratie"],
+            "variableMeasured": ["Bedrijven met een kantoorvacature op de eigen website", "Vacatures per soort kantoorwerk", "Bedrijven met een kantoorvacature per provincie"],
+            "measurementTechnique": ("Complete AI las de eigen websites van bedrijven uit het handelsregister en uit het register van installateurs met een gascertificaat, "
+                                     "en telde de vacatures voor kantoorwerk op de eigen website. De volledige methode en de voorbehouden staan op de pagina."),
+            "citation": citaat,
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{DOMEIN}/{csv_naam}"}]}]}
     inhoud = (paginakop(f"Editie {b['editie']}", "Kantoorbarometer installatiebranche",
-                        f"Elke maand lezen wij de eigen websites van installatiebedrijven en tellen wij hoeveel vacatures voor kantoorwerk er openstaan. Deze editie heeft peildatum {b['peildatum']}.")
+                        f"Elke maand lezen wij de eigen websites van installatiebedrijven en tellen wij hoeveel vacatures voor kantoorwerk er openstaan. Deze editie heeft peildatum {b['peildatum']}.",
+                        datum_html)
               + hoofd + soorten + niet + provincies + geteld + niet_zeggen + redacties + aanmelden + verwijzing)
     pagina("kantoorbarometer.html", "Kantoorbarometer installatiebranche | Complete AI",
            "Bij 331 van de 2.829 installatiebedrijven staat een vacature voor kantoorwerk open. De cijfers van november 2026 per soort werk en provincie, met methode.",
-           "", inhoud, form_extra=FORM_PORTAAL)
+           "", inhoud, form_extra=FORM_PORTAAL, schema=schema)
 
 
 # ═════════════════════════ PARTNERS ═════════════════════════

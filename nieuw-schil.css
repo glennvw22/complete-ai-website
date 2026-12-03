@@ -67,9 +67,9 @@
 
 /* ── voet ── */
 .n-voet{border-top:1px solid var(--lijn);padding-block:56px 36px;margin-top:0}
-.n-voetraster{display:flex;flex-wrap:wrap;gap:36px 48px;justify-content:space-between}
-.n-voetraster>div{flex:1 1 180px;min-width:0}
-.n-voetraster>div:first-child{flex:1.6 1 280px}
+.n-voetraster{display:flex;flex-wrap:wrap;gap:36px 40px;justify-content:space-between}
+.n-voetraster>div{flex:1 1 150px;min-width:0}
+.n-voetraster>div:first-child{flex:1.4 1 240px}
 .n-voetkop{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--inkt-dim);margin-bottom:1rem}
 .n-voetraster li{margin-bottom:.55rem}
 .n-voetraster li a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}

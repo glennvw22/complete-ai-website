@@ -1,0 +1,27 @@
+{
+  "_uitleg": "Wordt geschreven door gereedschap/bedrijf-ophalen.mjs. Niet met de hand aanpassen: de generators lezen hieruit, en het btw-id komt uit het dashboard.",
+  "gelezen_op": "2026-12-03",
+  "bron_dashboard": "Instellingen → Bedrijfsgegevens van het dashboard",
+  "bron_register": "KvK-handelsregister (basisprofiel)",
+  "merknaam": "Complete AI",
+  "dashboard_handelsnaam": "Complete van Wijngaarden (Complete AI)",
+  "officiele_naam": "Complete van Wijngaarden",
+  "handelsnamen_in_register": [
+    "Complete van Wijngaarden"
+  ],
+  "rechtsvorm": "Eenmanszaak",
+  "kvk": "98445235",
+  "btw_id": "NL005331991B91",
+  "ingeschreven_sinds": "2025-10-01",
+  "adres": {
+    "straat": "Spits",
+    "huisnummer": "12",
+    "postcode": "4617 GP",
+    "plaats": "Bergen op Zoom",
+    "land": "NL"
+  },
+  "hoofdactiviteit_sbi": "Activiteiten op het gebied van computerconsultancy en beheer van computerfaciliteiten",
+  "profielen": [
+    "https://www.facebook.com/profile.php?id=61594268344644"
+  ]
+}

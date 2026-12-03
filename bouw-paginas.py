@@ -6,6 +6,7 @@ elke pagina identiek zijn. Inhoud per pagina staat onderaan in PAGINAS.
 Draaien met:  python3 bouw-paginas.py
 """
 import json, html, os, hashlib, re
+from html import unescape as html_unescape
 
 
 def stempel(bestand):
@@ -157,20 +158,27 @@ def kop_html(actief):
 VOET = nieuw.VOET
 
 
+def datums_schema(bestand):
+    """datePublished en dateModified, alleen met de echte datums uit paginadata.json en sitemap-stand.json (zie bouw_nieuw.paginadata)."""
+    d = nieuw.PAGINADATA.get(bestand)
+    return {"datePublished": d["gepubliceerd"], "dateModified": d["gewijzigd"]} if d else {}
+
+
 def schema(p):
     hoofd = ({"@type": "Article",
               "@id": f"{DOMEIN}/{p['bestand']}#case",
               "headline": p["dienst"],
               "description": p["omschrijving"],
-              "author": ({"@type": "Person", "name": "Glenn van Wijngaarden",
-                          "jobTitle": "Oprichter",
+              "author": ({"@type": "Person", "@id": nieuw.PERSOON_ID, "name": "Glenn van Wijngaarden",
+                          "jobTitle": "Oprichter", "url": f"{DOMEIN}/over-ons.html",
                           "worksFor": {"@id": f"{DOMEIN}/#organisatie"}}
                          if p.get("soort") == "gids" else
                          {"@type": "Organization", "@id": f"{DOMEIN}/#organisatie", "name": "Complete AI"}),
               "publisher": {"@type": "Organization", "@id": f"{DOMEIN}/#organisatie", "name": "Complete AI"},
               "inLanguage": "nl-NL",
               "image": f"{DOMEIN}/og-complete-ai.jpg",
-              "url": f"{DOMEIN}/{p['bestand']}"}
+              "url": f"{DOMEIN}/{p['bestand']}",
+              **datums_schema(p['bestand'])}
              if p.get("soort") in ("case", "gids") else
              {"@type": "Service",
               "@id": f"{DOMEIN}/{p['bestand']}#dienst",
@@ -205,7 +213,9 @@ def schema(p):
 
 
 def byline_html(p):
-    return '<p class="byline">Door <b>Glenn van Wijngaarden</b>, oprichter van Complete AI</p>'
+    dr = nieuw.datumregel(p["bestand"]) if p.get("soort") in ("case", "gids") else ""
+    extra = f" · {dr}" if dr else ""
+    return f'<p class="byline">Door <b>Glenn van Wijngaarden</b>, oprichter van Complete AI{extra}</p>'
 
 
 def vragen_html(vragen):
@@ -321,7 +331,27 @@ def klap(p):
     return SECTIE_RE.sub(om, inhoud)
 
 
+def woorden_in_main(doc):
+    """Aantal woorden in de zichtbare tekst van <main> van een gebouwde pagina (dus inclusief kop, inleiding, vragen en slot)."""
+    m = re.search(r"<main[^>]*>(.*?)</main>", doc, re.S)
+    tekst = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", m.group(1) if m else doc, flags=re.S)
+    return len(re.findall(r"\w+", html_unescape(re.sub(r"<[^>]+>", " ", tekst))))
+
+
+def leestijd(doc):
+    """'Leestijd ongeveer N minuten': het aantal woorden gedeeld door 200 (gangbare leessnelheid voor Nederlandse tekst), op hele minuten, minstens 1."""
+    return f"Leestijd ongeveer {max(1, round(woorden_in_main(doc) / 200))} minuten"
+
+
 def bouw(p):
+    """Bouwt de pagina. Staat er 'Leestijd' in levertijd, dan wordt het getal berekend uit de gebouwde pagina zelf (twee keer renderen)."""
+    if re.match(r"Leestijd", p.get("levertijd", "")):
+        p = dict(p, levertijd="Leestijd ongeveer 0 minuten")
+        p["levertijd"] = leestijd(_render(p))
+    return _render(p)
+
+
+def _render(p):
     return f"""<!doctype html>
 <html lang="nl">
 <head>

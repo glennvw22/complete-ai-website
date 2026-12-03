@@ -727,7 +727,7 @@ PAGINAS = [
  "omschrijving": "Klantcase: hoe bij Aronza de volledige financiële en administratieve afhandeling werd geautomatiseerd — facturatie, kosten, orderverwerking, voorraadbeheer en klantcontact.",
  "ogen": "Klantcase",
  "h1": 'Van <span class="glans">vier tot zes uur</span> administratie per week naar nul.',
- "lead": "Aronza is de eerste organisatie waar de volledige financiële en administratieve afhandeling is geautomatiseerd. Facturatie, kosten, orderverwerking, voorraadbeheer en klantcontact lopen sinds begin mei zonder tussenkomst. In die periode is er geen enkele storing geweest.",
+ "lead": "Bij Aronza is de volledige financiële en administratieve afhandeling geautomatiseerd. Facturatie, kosten, orderverwerking, voorraadbeheer en klantcontact lopen sinds begin mei zonder tussenkomst. In die periode is er geen enkele storing geweest.",
  "levertijd": "Draait sinds begin mei 2026",
  "uitkomsten": [
      ("4–6 uur", "per week ging op aan administratie en facturatie — dat is nu nul"),

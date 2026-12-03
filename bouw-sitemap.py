@@ -33,7 +33,11 @@ PAGINAS = [
 
 def afdruk(html):
     m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
-    inhoud = re.sub(r"\s+", " ", m.group(1) if m else html)
+    inhoud = m.group(1) if m else html
+    # De zichtbare datums ("Gepubliceerd ... · Bijgewerkt ...") volgen uit deze stand en tellen daarom niet mee: anders verandert de afdruk
+    # van een pagina elke keer dat zijn eigen datum verandert.
+    inhoud = re.sub(r"<time\b[^>]*>.*?</time>", "", inhoud, flags=re.S)
+    inhoud = re.sub(r"\s+", " ", inhoud)
     return hashlib.sha1(inhoud.encode("utf-8")).hexdigest()[:12]
 
 
