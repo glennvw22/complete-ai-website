@@ -442,3 +442,17 @@ a.n-kaart{text-decoration:none}
   .n-uitslag .n-balk-rij small{font-size:.8rem}
   .n-alleen-print{margin-bottom:10px}
 }
+
+/* ═════════ beoordelingen (3-12-2026): sterren kiezen op beoordeling.html en tonen op resultaten.html ═════════ */
+.n-sterren{border:0;margin:0;padding:0;min-width:0}
+.n-sterren legend{padding:0;font-size:.92rem;font-weight:500;color:var(--inkt-zacht);margin-bottom:.5rem}
+.n-sterren-rij{position:relative;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.15rem}
+.n-sterren-rij input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+.n-sterren-rij label{display:inline-block;font-size:2.4rem;line-height:1;color:var(--lijn-op);cursor:pointer;padding:.1rem .25rem;border-radius:var(--r-s);flex-direction:row}
+.n-sterren-rij input:checked ~ label,.n-sterren-rij label:hover,.n-sterren-rij label:hover ~ label{color:#F5C84C}
+.n-sterren-rij input:focus-visible + label{outline:2px solid var(--blauw-hel);outline-offset:2px}
+.n-beoordeling{gap:12px;margin:0}
+.n-beoordeling .n-sterretjes{color:#F5C84C;font-size:1.2rem;letter-spacing:.12em;line-height:1}
+.n-beoordeling blockquote{margin:0;color:var(--inkt);font-size:1.02rem;line-height:1.6;white-space:pre-line}
+.n-beoordeling .n-van{margin-top:auto;font-size:.9rem;color:var(--inkt-dim)}
+.n-form[hidden],.n-sec[hidden]{display:none}

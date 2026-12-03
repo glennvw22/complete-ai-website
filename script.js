@@ -672,3 +672,30 @@
   openVanHash();
 
 })();
+
+/* ── bezoektelling (3-12-2026): zonder cookie en zonder persoonsgegevens, zie de privacyverklaring ──
+   Meldt alleen het pad en de soort bron aan ons eigen dashboard. Geen IP-adres, geen browsergegevens.
+   Telt niet mee: "Niet volgen" aan, een bezoek van Glenn zelf (complete-ai.nl/?teller=uit, terug met ?teller=aan),
+   en elke andere host dan complete-ai.nl. Dit blok staat in nieuw.js én script.js, houd ze gelijk. */
+(function(){
+  "use strict";
+  try {
+    if (window.__caiTeller) return;
+    window.__caiTeller = 1;
+    if (location.hostname !== 'complete-ai.nl' && location.hostname !== 'www.complete-ai.nl') return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    var uit = false;
+    try {
+      if (/[?&]teller=uit(&|$)/.test(location.search)) localStorage.setItem('cai_teller', 'uit');
+      if (/[?&]teller=aan(&|$)/.test(location.search)) localStorage.removeItem('cai_teller');
+      uit = localStorage.getItem('cai_teller') === 'uit';
+    } catch (e) {}
+    if (uit) return;
+    var campagne = /[?&](?:bron|utm_source)=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);
+    fetch('https://complete-ai-production.up.railway.app/api/site/bezoek', {
+      method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({p: location.pathname || '/', r: document.referrer || '', b: campagne ? campagne[1] : ''})
+    }).catch(function(){});
+  } catch (e) {}
+})();

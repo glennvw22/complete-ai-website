@@ -130,3 +130,67 @@
   window.CAI.koppel = koppel;
   Array.prototype.forEach.call(document.querySelectorAll('form[data-verzend]'), koppel);
 })();
+
+/* ── bezoektelling (3-12-2026): zonder cookie en zonder persoonsgegevens, zie de privacyverklaring ──
+   Meldt alleen het pad en de soort bron aan ons eigen dashboard. Geen IP-adres, geen browsergegevens.
+   Telt niet mee: "Niet volgen" aan, een bezoek van Glenn zelf (complete-ai.nl/?teller=uit, terug met ?teller=aan),
+   en elke andere host dan complete-ai.nl. Dit blok staat in nieuw.js én script.js, houd ze gelijk. */
+(function(){
+  "use strict";
+  try {
+    if (window.__caiTeller) return;
+    window.__caiTeller = 1;
+    if (location.hostname !== 'complete-ai.nl' && location.hostname !== 'www.complete-ai.nl') return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    var uit = false;
+    try {
+      if (/[?&]teller=uit(&|$)/.test(location.search)) localStorage.setItem('cai_teller', 'uit');
+      if (/[?&]teller=aan(&|$)/.test(location.search)) localStorage.removeItem('cai_teller');
+      uit = localStorage.getItem('cai_teller') === 'uit';
+    } catch (e) {}
+    if (uit) return;
+    var campagne = /[?&](?:bron|utm_source)=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);
+    fetch('https://complete-ai-production.up.railway.app/api/site/bezoek', {
+      method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({p: location.pathname || '/', r: document.referrer || '', b: campagne ? campagne[1] : ''})
+    }).catch(function(){});
+  } catch (e) {}
+})();
+
+/* ── beoordelingen van klanten op de pagina Resultaten (3-12-2026) ──
+   Haalt alleen op wat Glenn in het dashboard goedkeurde. Geen beoordelingen of een fout: de sectie blijft verborgen. */
+(function(){
+  "use strict";
+  var lijst = document.getElementById('beoordelingen-lijst');
+  var sectie = document.getElementById('beoordelingen');
+  if (!lijst || !sectie) return;
+  fetch('https://complete-ai-production.up.railway.app/api/site/beoordelingen', {credentials: 'omit'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || !d.ok || !d.beoordelingen || !d.beoordelingen.length) return;
+      d.beoordelingen.forEach(function(b){
+        var n = Math.max(1, Math.min(5, Math.round(Number(b.sterren)) || 0));
+        var kaart = document.createElement('figure');
+        kaart.className = 'n-kaart n-beoordeling';
+        var sterren = document.createElement('div');
+        sterren.className = 'n-sterretjes';
+        sterren.setAttribute('role', 'img');
+        sterren.setAttribute('aria-label', n + ' van 5 sterren');
+        sterren.textContent = new Array(n + 1).join('★') + new Array(6 - n).join('☆');
+        var tekst = document.createElement('blockquote');
+        tekst.textContent = String(b.tekst || '');
+        kaart.appendChild(sterren);
+        kaart.appendChild(tekst);
+        if (b.naam) {
+          var van = document.createElement('figcaption');
+          van.className = 'n-van';
+          van.textContent = String(b.naam);
+          kaart.appendChild(van);
+        }
+        lijst.appendChild(kaart);
+      });
+      sectie.hidden = false;
+    })
+    .catch(function(){});
+})();

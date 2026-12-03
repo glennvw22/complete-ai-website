@@ -130,7 +130,10 @@ def controleer(pad, in_sitemap):
     if len(p.h1) != 1: fouten.append(f"{len(p.h1)} h1-koppen, moet er precies één zijn")
     verwacht = "https://complete-ai.nl/" if naam == "index.html" else f"https://complete-ai.nl/{naam}"
     if p.canon != verwacht: fouten.append(f"canonical {p.canon} ≠ {verwacht}")
-    if naam not in in_sitemap: fouten.append("staat niet in sitemap.xml")
+    # Een pagina met noindex hoort juist niet in de sitemap (beoordeling.html, 3-12-2026: de persoonlijke link van een klant).
+    if "noindex" in p.meta.get("robots", "").lower():
+        if naam in in_sitemap: fouten.append("noindex-pagina staat toch in sitemap.xml")
+    elif naam not in in_sitemap: fouten.append("staat niet in sitemap.xml")
     eis = ZOEK.get(naam)
     if eis:
         woorden = len(re.findall(r"\w+", tekst))

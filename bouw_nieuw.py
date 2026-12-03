@@ -5,7 +5,7 @@ Kop, voet en onderdelen staan hier één keer. Draaien, in de map site/:
     python3 bouw-nieuw.py
 
 Schrijft: index.html, oplossingen.html, werkwijze.html, resultaten.html,
-scan.html, voorbeeld.html, kantoorbarometer.html, partners.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
+scan.html, voorbeeld.html, kantoorbarometer.html, partners.html, beoordeling.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
 bouw-paginas.py gebouwd en gebruiken dezelfde kop en voet (zie KOP en VOET).
 
 Regels uit de kluis die hier gelden:
@@ -64,6 +64,7 @@ def schrijf_schil_css():
 
 schrijf_schil_css()
 CSS_V, JS_V, SCAN_V, SCHIL_V = stempel("nieuw.css"), stempel("nieuw.js"), stempel("scan.js"), stempel("nieuw-schil.css")
+BEO_V = stempel("beoordeling.js")
 
 ICON = {
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -209,6 +210,8 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
     if schema:
         sch = '<script type="application/ld+json">\n' + json.dumps(schema, ensure_ascii=False, indent=1) + "\n</script>\n"
     js = f'<script src="scan.js?v={SCAN_V}" defer></script>\n' if extra_js == "scan" else ""
+    if extra_js == "beoordeling":
+        js = f'<script src="beoordeling.js?v={BEO_V}" defer></script>\n'
     t = html.escape(titel, quote=True)
     o = html.escape(omschrijving, quote=True)
     ot = html.escape(og_titel or titel, quote=True)
@@ -438,7 +441,7 @@ def startpagina():
 </div></section>"""
 
     over = f"""<section class="n-sec" id="over-ons"><div class="n-wrap"><div class="n-over">
-  <div class="n-over-beeld"><img src="glenn-880.jpg" srcset="glenn-440.webp 440w, glenn-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
+  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
   <div class="n-over-tekst">
     <span class="n-boven">Over Complete AI</span>
     <h2>Wij nemen het terugkerende werk over. U houdt de controle.</h2>
@@ -693,6 +696,11 @@ def resultatenpagina():
               "De bestaande facturen zijn overgenomen, zodat de nummering gewoon doortelt."],
              "Eerste klant van Complete AI, sinds september 2026.")
 
+    # Beoordelingen van klanten (3-12-2026): blijft verborgen tot er minstens één door Glenn is goedgekeurd. nieuw.js vult de lijst uit het dashboard.
+    beoordelingen = """<section class="n-sec n-sec-kort" id="beoordelingen" hidden><div class="n-wrap">
+  <div class="n-kop"><span class="n-boven">Klanten aan het woord</span><h2>Wat klanten van ons vinden</h2></div>
+  <div class="n-raster n-twee" id="beoordelingen-lijst"></div>
+</div></section>"""
     eerlijk = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
   <span class="n-ico">{ic('oog')}</span>
   <h3>Wanneer volgen de cijfers?</h3>
@@ -706,17 +714,45 @@ def resultatenpagina():
     inhoud = (paginakop("Resultaten", "Wat wij voor vakbedrijven bouwden",
                         "Twee bedrijven, twee soorten werk. Hieronder staat wat er voor hen is ingericht. De namen laten wij weg: het zijn hun gegevens. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
               + f'<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-raster n-twee">{a}{b}</div></div></section>'
-              + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
+              + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
     pagina("resultaten.html", "Resultaten: wat wij voor vakbedrijven bouwden | Complete AI",
            "Wat Complete AI bouwde voor een installatiebedrijf en een metaalbedrijf: offertes, facturen, portaal en telefonist, zonder dat iemand hoeft over te typen.",
            "resultaten.html", inhoud)
+
+
+# ═════════════════════════ BEOORDELING INSTUREN ═════════════════════════
+
+def beoordelingspagina():
+    """beoordeling.html (3-12-2026): de pagina achter de persoonlijke link die Glenn aan een klant stuurt. Niet in het menu,
+    niet in de sitemap, noindex. Het token staat in het deel na # van de link; beoordeling.js stuurt alles naar het dashboard."""
+    sterren = "".join(
+        f'<input type="radio" id="ster{n}" name="sterren" value="{n}"><label for="ster{n}" title="{n} van 5 sterren">'
+        f'<span aria-hidden="true">&#9733;</span><span class="n-sr">{n} van 5 sterren</span></label>'
+        for n in (5, 4, 3, 2, 1))
+    inhoud = (paginakop("Uw ervaring", "Hoe was de samenwerking met Complete AI?",
+                        "Het kost u een halve minuut. Uw beoordeling komt pas op onze website nadat wij hem hebben gelezen en goedgekeurd.")
+              + f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-formkaart" style="max-width:720px;margin-inline:auto">
+<p class="n-stand goed" id="b-klaar" role="status" hidden>Hartelijk dank. Wij hebben uw beoordeling ontvangen.</p>
+<p class="n-stand mis" id="b-mis" role="alert" hidden></p>
+<form class="n-form" id="beoordelingsformulier" novalidate>
+  <div class="n-honing" aria-hidden="true"><label>Laat dit veld leeg<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+  <fieldset class="n-sterren"><legend>Hoeveel sterren geeft u?</legend><div class="n-sterren-rij">{sterren}</div></fieldset>
+  <label>Wat vond u van de samenwerking?<textarea name="tekst" maxlength="1500" rows="6" required></textarea></label>
+  <label>Uw naam (niet verplicht)<input type="text" name="naam" maxlength="60" autocomplete="name"></label>
+  <button class="n-knop n-knop-vol" type="submit">Verstuur mijn beoordeling</button>
+  <p class="n-klein">Uw naam staat er alleen bij als wij dat met u eens zijn. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+</form>
+</div></div></section>""")
+    pagina("beoordeling.html", "Uw beoordeling | Complete AI",
+           "Laat in een halve minuut weten hoe u de samenwerking met Complete AI heeft ervaren.",
+           "", inhoud, extra_js="beoordeling", robots="noindex, nofollow")
 
 
 # ═════════════════════════ OVER ONS ═════════════════════════
 
 def overonspagina():
     vast = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-over">
-  <div class="n-over-beeld"><img src="glenn-880.jpg" srcset="glenn-440.webp 440w, glenn-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
+  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
   <div class="n-over-tekst">
     <span class="n-boven">Oprichter</span>
     <h2>Glenn van Wijngaarden</h2>
@@ -1084,7 +1120,7 @@ def anker_inhoud():
 
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
-    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina()
+    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina()
     for j in JURIDISCH:
         juridisch(j)
     for h in ("klantenapp.html", "pakketten.html"):
