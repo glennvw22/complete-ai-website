@@ -101,9 +101,9 @@ TELEFONIST = {
   proza("per-vak", "Per vak", "Waar gaat het bij uw vak over?",
         '<p>Elk installatievak heeft zijn eigen oproepen. Dit zijn voorbeelden van wat u kunt instellen. In de intake legt u vast welke vragen bij uw bedrijf horen.</p>'
         '<h3>Cv en warmtepomp</h3><p>Een storing, geen warm water en een afspraak voor onderhoud. U bepaalt of een storing bij vorst spoed is, en of een onderhoudsafspraak direct in de agenda mag.</p>'
-        '<h3>Loodgieter en sanitair</h3><p>Een lekkage, een verstopping en een aanvraag voor een badkamer. Het verschil tussen water dat niet stopt en een offerte is het verschil tussen doorschakelen en vastleggen.</p>'
-        '<h3>Elektra</h3><p>Een stroomuitval, een storing in de groepenkast en een aanvraag voor een laadpaal. U legt vast welke melding u altijd zelf wilt horen.</p>'
-        '<h3>Airco en ventilatie</h3><p>Een storing op een warme dag, onderhoud en een aanvraag voor een nieuwe installatie. In het seizoen komen de aanvragen tegelijk binnen. Dan legt hij ze één voor één vast.</p>'
+        '<h3>Loodgieter en sanitair</h3><p>Een lekkage, een verstopping en een aanvraag voor een badkamer. Het verschil tussen water dat niet stopt en een offerte is het verschil tussen doorschakelen en vastleggen. Lees de pagina <a href="ai-telefonist-loodgieter.html">AI-telefonist voor loodgieters</a>.</p>'
+        '<h3>Elektra</h3><p>Een stroomuitval, een storing in de groepenkast en een aanvraag voor een laadpaal. U legt vast welke melding u altijd zelf wilt horen. Lees de pagina <a href="ai-telefonist-elektricien.html">AI-telefonist voor elektriciens</a>.</p>'
+        '<h3>Airco en ventilatie</h3><p>Een storing op een warme dag, onderhoud en een aanvraag voor een nieuwe installatie. In het seizoen komen de aanvragen tegelijk binnen. Dan legt hij ze één voor één vast. Lees de pagina <a href="ai-telefonist-airco-installateur.html">AI-telefonist voor airco-installateurs</a>.</p>'
         '<h3>Zonnepanelen en laadpalen</h3><p>Een melding van de omvormer, vragen over een bestaande installatie en aanvragen voor een offerte. Een aanvraag komt compleet bij u terug, zodat u kunt beginnen met de offerte.</p>') +
   proza("zelf-bepalen", "Wat u zelf bepaalt", "Wat u instelt en wat altijd naar u gaat",
         '<p>De AI-telefonist doet wat u hebt vastgelegd. In de intake legt u vast:</p>'

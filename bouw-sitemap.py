@@ -26,6 +26,7 @@ PAGINAS = [
     "gemiste-oproepen-berekenen.html", "gidsen.html",
     "offertes-automatiseren.html", "facturen-automatisch-versturen.html", "whatsapp-business-automatisch-antwoorden.html",
     "ai-telefonist-installatiebedrijf.html", "software-voor-installatiebedrijven.html", "acht-vragen-ai-telefonist-kiezen.html",
+    "ai-telefonist-elektricien.html", "ai-telefonist-loodgieter.html", "ai-telefonist-airco-installateur.html",
     "ai-voor-garagebedrijven.html",
     "ai-voor-bouw-en-installatie.html", "case-aronza.html", "ai-voor-uw-bedrijf.html",
     "klantenapp.html", "privacy.html", "voorwaarden.html", "gegevens-verwijderen.html",

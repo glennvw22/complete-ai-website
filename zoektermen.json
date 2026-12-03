@@ -219,5 +219,41 @@
     "min_vragen": 5,
     "min_intern": 6,
     "min_extern": 0
+  },
+  "ai-telefonist-elektricien.html": {
+    "zoekterm": "ai-telefonist voor elektriciens",
+    "varianten": [
+      "ai-telefonist",
+      "elektricien",
+      "elektriciens"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
+  },
+  "ai-telefonist-loodgieter.html": {
+    "zoekterm": "ai-telefonist voor loodgieters",
+    "varianten": [
+      "ai-telefonist",
+      "loodgieter",
+      "loodgieters"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
+  },
+  "ai-telefonist-airco-installateur.html": {
+    "zoekterm": "ai-telefonist voor airco-installateurs",
+    "varianten": [
+      "ai-telefonist",
+      "airco",
+      "installateurs"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
   }
 }

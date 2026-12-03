@@ -2805,11 +2805,14 @@ PAGINAS = [
           ]), "gidsen"),
 
    sectie("Voor installatiebedrijven", "Telefoon en software voor installateurs.",
-          "Drie pagina's voor cv, loodgieter, elektra, airco, warmtepomp en zonnepanelen.",
+          "Zes pagina's voor cv, loodgieter, elektra, airco, warmtepomp en zonnepanelen.",
           voorbeeldblok([
             ("AI-telefonist voor installatiebedrijven", "Wat hij doet bij spoed en bij een gewone aanvraag, en wat u zelf instelt. <a href=\"ai-telefonist-installatiebedrijf.html\">Lees de pagina</a>."),
             ("Software voor installatiebedrijven", "Aanvraag, offerte, planning, werkbon en factuur in één app. <a href=\"software-voor-installatiebedrijven.html\">Lees de pagina</a>."),
             ("Acht vragen voor u een AI-telefonist kiest", "Een neutrale keuzehulp met een test van een uur. <a href=\"acht-vragen-ai-telefonist-kiezen.html\">Lees de keuzehulp</a>."),
+            ("AI-telefonist voor elektriciens", "Een stroomuitval en een aanvraag voor een laadpaal uit elkaar gehaald. <a href=\"ai-telefonist-elektricien.html\">Lees de pagina</a>."),
+            ("AI-telefonist voor loodgieters", "Water dat niet stopt gaat direct naar u, een badkameraanvraag komt compleet binnen. <a href=\"ai-telefonist-loodgieter.html\">Lees de pagina</a>."),
+            ("AI-telefonist voor airco-installateurs", "Een storing, onderhoud en een nieuwe aanvraag, ook in de drukte van het seizoen. <a href=\"ai-telefonist-airco-installateur.html\">Lees de pagina</a>."),
           ]), "installatie"),
 
    sectie("Tool", "Berekenen met uw eigen cijfers.",
@@ -2855,3 +2858,5 @@ PAGINAS += KOPER
 # Pagina's voor installatiebedrijven (3-12-2026), zie inhoud_installatie.py
 from inhoud_installatie import INSTALLATIE
 PAGINAS += INSTALLATIE
+from inhoud_vakken import VAKPAGINAS
+PAGINAS += VAKPAGINAS
