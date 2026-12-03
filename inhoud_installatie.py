@@ -156,6 +156,7 @@ TELEFONIST = {
 SOFTWARE = {
  "bestand": "software-voor-installatiebedrijven.html",
  "soort": "gids",
+ "verder_zonder": ("ai-telefonist.html", "ai-telefonist-installatiebedrijf.html"),   # werkafspraak 5-10-2026: over de klantenapp geen AI-telefonist noemen
  "dienst": "Software voor installatiebedrijven",
  "titel": "Software voor installatiebedrijven | Complete AI",
  "beschrijving": "Eén app voor de offertes, werkbonnen, planning en facturen van uw installatiebedrijf, in Nederland en Vlaanderen. Probeer een voorbeeld op naam.",

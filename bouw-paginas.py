@@ -242,7 +242,7 @@ def vragen_html(vragen):
 def verder_html(pagina):
     huidig = pagina["bestand"]
     lijst = BRANCHE_VERDER if pagina.get("groep") == "branche" else VERDER
-    kaarten = [k for k in lijst if k[0] != huidig]
+    kaarten = [k for k in lijst if k[0] != huidig and k[0] not in pagina.get("verder_zonder", ())]
     blokken = "\n        ".join(
         f'<a href="{h}"><em>{e}</em><b>{t}</b><span>{o}</span></a>' for h, e, t, o in kaarten)
     return f"""
@@ -272,6 +272,10 @@ VERDER = [
      "Een snelle site die klanten naar uw telefoon en agenda leidt."),
     ("case-aronza.html", "Klantcase", "Aronza",
      "Vier tot zes uur administratie per week teruggebracht tot nul."),
+    ("software-voor-installatiebedrijven.html", "Gids", "Software voor installatiebedrijven",
+     "Aanvraag, offerte, planning, werkbon en factuur in één app."),
+    ("ai-telefonist-installatiebedrijf.html", "Gids", "AI-telefonist voor installatiebedrijven",
+     "Spoed gaat direct naar u, een gewone aanvraag komt compleet binnen."),
     ("gidsen.html", "Gidsen", "Gidsen en tools",
      "Uitleg over AI en automatisering, met bronnen."),
     ("gemiste-oproepen-berekenen.html", "Rekentool", "Gemiste oproepen berekenen",
