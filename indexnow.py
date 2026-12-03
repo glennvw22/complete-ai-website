@@ -10,6 +10,7 @@ Draaien NA de publicatie (de pagina's moeten live staan), in de map van de site:
     python3 indexnow.py            # alleen pagina's waarvan lastmod in sitemap.xml veranderd is sinds de live versie, plus nieuwe pagina's
     python3 indexnow.py --alles    # alle pagina's uit de sitemap
     python3 indexnow.py --droog    # toont alleen wat er gemeld zou worden
+    python3 indexnow.py --url=https://complete-ai.nl/oud.html --url=...   # alleen deze adressen (bijvoorbeeld oude pagina's die nu doorverwijzen of weg zijn)
 
 De sleutel is de naam van het enige <32 hexcijfers>.txt-bestand in deze map; het bestand zelf bevat dezelfde sleutel en staat op
 https://complete-ai.nl/<sleutel>.txt. Dat bestand hoort daar te blijven staan.
@@ -44,7 +45,13 @@ def sleutel():
 def main():
     droog = "--droog" in sys.argv
     nu = sitemap_datums((MAP / "sitemap.xml").read_text(encoding="utf-8"))
-    if "--alles" in sys.argv:
+    eigen = [a[len("--url="):] for a in sys.argv if a.startswith("--url=")]
+    if eigen:
+        fout = [u for u in eigen if not u.startswith(f"https://{HOST}/")]
+        if fout:
+            sys.exit("Alleen adressen op https://%s/ zijn toegestaan: %s" % (HOST, ", ".join(fout)))
+        urls = eigen
+    elif "--alles" in sys.argv:
         urls = list(nu)
     else:
         git("fetch", "-q", "origin")

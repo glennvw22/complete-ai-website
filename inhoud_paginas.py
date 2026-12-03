@@ -1237,7 +1237,7 @@ PAGINAS = [
    sectie("Wat wij inrichten", "Vijf onderdelen die de avonden teruggeven.",
           "U kiest wat u nodig heeft. Elk onderdeel functioneert zelfstandig.",
           krijgtblok([
-            ("Een AI-telefonist die aanvragen aanneemt", "Neemt op tijdens het werk, vraagt uit wat er aan de hand is, herkent spoed en schakelt die direct door."),
+            ("Een AI-telefonist die aanvragen aanneemt", 'Neemt op tijdens het werk, vraagt uit wat er aan de hand is, herkent spoed en schakelt die direct door. Lees meer bij <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a>.'),
             ("Aanvraag meteen vastgelegd", "Naam, adres, aard van het werk en gewenste termijn komen als tekst binnen. U hoeft niets terug te bellen om te achterhalen waar het over ging."),
             ("Offerte binnen \u00e9\u00e9n dag", "Een concept staat klaar met uw standaardposten. U kijkt na, past aan, verstuurt \u2014 in plaats van vanaf niets te beginnen."),
             ("Urenregistratie per project", "Vastgelegd tijdens het werk, klaar voor de factuur. Zonder terugzoeken."),
@@ -2804,6 +2804,14 @@ PAGINAS = [
             ("Wat kost automatisering?", "Waar de kosten van afhangen en hoe een voorstel tot stand komt, zonder standaardbedrag. <a href=\"wat-kost-automatisering.html\">Lees de gids</a>."),
           ]), "gidsen"),
 
+   sectie("Voor installatiebedrijven", "Telefoon en software voor installateurs.",
+          "Drie pagina's voor cv, loodgieter, elektra, airco, warmtepomp en zonnepanelen.",
+          voorbeeldblok([
+            ("AI-telefonist voor installatiebedrijven", "Wat hij doet bij spoed en bij een gewone aanvraag, en wat u zelf instelt. <a href=\"ai-telefonist-installatiebedrijf.html\">Lees de pagina</a>."),
+            ("Software voor installatiebedrijven", "Aanvraag, offerte, planning, werkbon en factuur in één app. <a href=\"software-voor-installatiebedrijven.html\">Lees de pagina</a>."),
+            ("Acht vragen voor u een AI-telefonist kiest", "Een neutrale keuzehulp met een test van een uur. <a href=\"acht-vragen-ai-telefonist-kiezen.html\">Lees de keuzehulp</a>."),
+          ]), "installatie"),
+
    sectie("Tool", "Berekenen met uw eigen cijfers.",
           "Een rekentool die niets van buiten meeneemt.",
           voorbeeldblok([
@@ -2843,3 +2851,7 @@ PAGINAS = [
 # Pagina's op zoekopdrachten van kopers (19-11-2026), zie inhoud_koper.py
 from inhoud_koper import KOPER
 PAGINAS += KOPER
+
+# Pagina's voor installatiebedrijven (3-12-2026), zie inhoud_installatie.py
+from inhoud_installatie import INSTALLATIE
+PAGINAS += INSTALLATIE

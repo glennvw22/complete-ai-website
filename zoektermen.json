@@ -183,5 +183,41 @@
     "min_vragen": 5,
     "min_intern": 5,
     "min_extern": 0
+  },
+  "ai-telefonist-installatiebedrijf.html": {
+    "zoekterm": "ai-telefonist voor installatiebedrijven",
+    "varianten": [
+      "ai-telefonist",
+      "installatiebedrijf",
+      "installatiebedrijven"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
+  },
+  "software-voor-installatiebedrijven.html": {
+    "zoekterm": "software voor installatiebedrijven",
+    "varianten": [
+      "software",
+      "installatiebedrijf",
+      "installatiebedrijven"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
+  },
+  "acht-vragen-ai-telefonist-kiezen.html": {
+    "zoekterm": "ai-telefonist kiezen",
+    "varianten": [
+      "ai-telefonist",
+      "kiest",
+      "kiezen"
+    ],
+    "min_woorden": 500,
+    "min_vragen": 5,
+    "min_intern": 6,
+    "min_extern": 0
   }
 }

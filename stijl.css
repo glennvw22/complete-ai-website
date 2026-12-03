@@ -919,3 +919,19 @@ summary{padding:1.3rem 3.2rem 1.3rem 1.5rem}
 /* 12-11-2026: nergens tekst kleiner dan 12 px (controle site-controle.mjs) */
 .kruimels,.kruimels a,.kruimels span,.nr,.verdiep-label,.verder a em,.pakrol,.vlag,.niveau em,.staplabel b,.bladtijd,.bladtijd span{font-size:max(12px,.78rem)}
 main .nr,main .verdiep-label{font-size:12px!important}
+
+/* tabel-gestapeld (3-12-2026): op een telefoon staat elke rij als een eigen blok, met de kolomnaam boven elke waarde. Zo hoeft niets te scrollen. */
+@media (max-width:640px){
+  .proza .tabelwrap{border:0;overflow:visible;background:none}
+  .proza .tabelwrap table,.proza .tabelwrap tbody,.proza .tabelwrap tr,.proza .tabelwrap td{display:block;width:100%}
+  .proza .tabelwrap thead{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .proza .tabelwrap tr{border:1px solid var(--lijn);border-radius:var(--r-s);padding:.4rem 0;margin:0 0 .8rem;background:var(--vlak,transparent)}
+  .proza .tabelwrap td{border:0;padding:.4rem 1rem;overflow-wrap:anywhere}
+  .proza .tabelwrap td::before{content:attr(data-label);display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--inkt-dim);margin-bottom:.1rem}
+  .proza .tabelwrap td[data-label=""]::before{display:none}
+  .proza .tabelwrap td:first-child{color:var(--inkt);font-weight:600}
+}
+
+/* glans-rand (3-12-2026): de laatste letter van een gekleurd kopwoord werd afgeknipt door de negatieve letterafstand (bijvoorbeeld de r in "door").
+   Een kleine ruimte rechts houdt de letter binnen de gekleurde vlak. */
+.paginakop h1 .glans,.hero h1 .glans,.glans{padding-right:.08em;margin-right:-.08em}
