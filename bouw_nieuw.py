@@ -11,7 +11,11 @@ bouw-paginas.py gebouwd en gebruiken dezelfde kop en voet (zie KOP en VOET).
 Regels uit de kluis die hier gelden:
   - formele u-vorm, korte zinnen, geen gedachtestreepjes;
   - nergens een bedrag of percentage van ons, en geen verzonnen getal;
-  - geen klantnamen of -adressen: cases zijn zonder naam;
+  - klantnamen: alleen Metaaltechniek Timmermans en Uiterst Groen Energietechniek, als referentie
+    (Glenn, 4-12-2026). Geen andere klant erbij zonder zijn besluit, ook niet een klant wiens werk
+    nog loopt. Geen adressen, geen namen van personen, geen uitspraken die wij niet hebben:
+    een citaat komt alleen via de beoordelingslink, na goedkeuring van Glenn. De lijst staat
+    hieronder in REFERENTIES, op één plek;
   - niet aanbieden: SEO, adverteren, social media;
   - geen plaats van vestiging als verkoopargument.
 """
@@ -376,6 +380,73 @@ def oproep(titel="Zullen we een keer kennismaken?", tekst=None, extra_knop=True)
 </div></div></section>"""
 
 
+# ── referenties (4-12-2026) ──────────────────────────────────────────────
+# Eén bron voor alles wat de site over onze twee klanten zegt. Alleen wat gebouwd en gemeten is staat erin
+# (kluis: Opleveren, Timmermans de eerste klant; Opleveren, Uiterst Groen de klant). Geen bedrag, geen
+# percentage, geen aantal uren: gemeten cijfers volgen pas als het bedrijf ze zelf heeft ingevuld.
+# Schrijfwijze van de namen zoals in hun eigen documenten (niet de KBO-schrijfwijze zonder spatie).
+REFERENTIES = [
+    {"id": "metaal", "naam": "Metaaltechniek Timmermans", "tag": "Metaalbedrijf · Vlaanderen",
+     "intro": "Maatwerk in staal, rvs en aluminium: constructiewerk, leidingwerk, machinebouw en trapleuningen. Het bedrijf werkt van schets naar offerte, akkoord, materiaal en levering.",
+     "kort": ["Een klantenapp met vijftien onderdelen, gekozen na een uitgebreide intake.",
+              "Offerte, factuur en calculatie in de eigen, vaste opmaak.",
+              "De Belgische factuurregels worden vanzelf bewaakt."],
+     "heeft": ["Een klantenapp met vijftien onderdelen, gekozen na een uitgebreide intake.",
+               "Offerte, factuur en calculatie in de eigen, vaste opmaak van het bedrijf. Niemand kan die per ongeluk wijzigen.",
+               "De Belgische factuurregels worden afgedwongen: officiële bedrijfsnaam, verplichte vermeldingen en een controle voordat een factuur wordt vastgelegd.",
+               "De bestaande facturen zijn overgenomen, zodat de nummering gewoon doortelt.",
+               "Een prijsboek dat uit de eigen facturen is opgebouwd, zodat nieuwe calculaties met eigen prijzen beginnen.",
+               "Online tekenen: de klant van het bedrijf tekent een offerte met een link."],
+     "verandert": ["Een gegeven wordt één keer ingevoerd en komt terug in offerte, factuur en dossier. Dat scheelt dubbel werk.",
+                   "Niemand hoeft de Belgische factuurregels na te zoeken: de app controleert ze voordat een factuur wordt vastgelegd.",
+                   "Offertes en facturen staan steeds in dezelfde opmaak klaar, zonder dat iemand ze opnieuw opmaakt."],
+     "onder": "Eerste klant van Complete AI, sinds september 2026."},
+    {"id": "installatie", "naam": "Uiterst Groen Energietechniek", "tag": "Installatiebedrijf · Nederland",
+     "intro": "Levert en plaatst zonnepanelen, thuisbatterijen, warmtepompen, airco en laadpalen bij particulieren. De klantenapp is ingericht met de eigen kleuren en het eigen logo.",
+     "kort": ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
+              "Offertes met vaste bijlagen en betaalschema, online te tekenen door de klant.",
+              "Een klantportaal waarin de klanten van het bedrijf hun eigen dossier zien."],
+     "heeft": ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
+               "Het klantenbestand is uit de oude boekhouding overgezet, zodat niemand opnieuw begint.",
+               "Een prijsboek opgebouwd uit de oude offertes en facturen, zodat nieuwe calculaties met eigen prijzen starten.",
+               "Offertes met vaste bijlagen en betaalschema, en online tekenen door de klant.",
+               "Na het tekenen kiest de klant zelf een vrij moment voor de schouw.",
+               "Mail, agenda (Google en Outlook) en WhatsApp-berichten in dezelfde app.",
+               "Een klantportaal waarin de klanten van het bedrijf hun eigen dossier zien.",
+               "Een AI-telefonist en een WhatsApp-assistent met vaste antwoorden, alleen op basis van wat het bedrijf zelf aanleverde."],
+     "verandert": ["Van offerte naar getekend, afspraak en factuur loopt het langs één plek, zonder opnieuw overtypen.",
+                   "Mail, agenda en WhatsApp staan bij elkaar, dus niemand hoeft te zoeken voordat een klus begint.",
+                   "Betaalherinneringen staan op de juiste dag klaar."],
+     "onder": "Klant sinds oktober 2026. De ingebruikname gebeurt in fasen, samen met de eigenaar."},
+]
+REF_NAMEN = " en ".join(r["naam"] for r in REFERENTIES)
+
+
+def referentiekaart(r, volledig=True, link=False):
+    """Eén klant als kaart. volledig=True: wat zij hebben en wat het verandert (resultaten.html).
+    volledig=False: drie punten en een link (startpagina)."""
+    lijstje = lambda xs: "<ul>" + "".join(f"<li>{ic('check')}<span>{x}</span></li>" for x in xs) + "</ul>"
+    if volledig:
+        return (f'<div class="n-kaart n-case" id="{r["id"]}"><span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3><p>{r["intro"]}</p>'
+                f'<p class="n-kleinkop">Wat zij al hebben</p>{lijstje(r["heeft"])}'
+                f'<p class="n-kleinkop">Wat het in hun werk verandert</p>{lijstje(r["verandert"])}'
+                f'<p class="n-let">{r["onder"]}</p></div>')
+    meer = f'<a class="n-meer" href="resultaten.html#{r["id"]}">Bekijk wat er voor hen is ingericht{ic("pijl")}</a>' if link else ""
+    return (f'<div class="n-kaart n-case"><span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
+
+
+def referentieband(kop="Al in gebruik bij"):
+    """Smalle band met de twee namen, op de startpagina onder de hero en voor de oproep op de hoofdpagina's."""
+    tegels = "".join(
+        f'<a class="n-ref" href="resultaten.html#{r["id"]}"><span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
+        for r in REFERENTIES)
+    return f"""<section class="n-sec n-ref-sec" aria-label="Referenties"><div class="n-wrap">
+  <p class="n-ref-kop">{kop}</p>
+  <div class="n-ref-rij">{tegels}</div>
+  <p class="n-ref-link"><a href="resultaten.html#referenties">Lees wat er voor hen is ingericht{ic('pijl')}</a></p>
+</div></section>"""
+
+
 def paginakop(boven, h1, lead, acties=""):
     return f"""<section class="n-pagina"><div class="n-wrap">
   <span class="n-boven">{boven}</span>
@@ -545,7 +616,7 @@ def startpagina():
     <span class="n-boven">Over Complete AI</span>
     <h2>Wij nemen het terugkerende werk over. U houdt de controle.</h2>
     <p>Een AI-medewerker is software die een vaste taak uitvoert, net als een collega. Hij werkt bovenop uw huidige systemen, maakt geen pauze en wordt door u of uw team gecontroleerd.</p>
-    <p>Wij beginnen bij werk dat elke week terugkomt, een vaste volgorde heeft en een uitkomst geeft die u kunt nakijken. De klantenapp die wij daarvoor bouwen is in gebruik bij een metaalbedrijf en wordt ingericht voor een installatiebedrijf.</p>
+    <p>Wij beginnen bij werk dat elke week terugkomt, een vaste volgorde heeft en een uitkomst geeft die u kunt nakijken. De klantenapp die wij daarvoor bouwen is in gebruik bij {REF_NAMEN}.</p>
     <div class="n-acties"><a class="n-knop n-knop-lijn" href="over-ons.html">Lees meer over ons</a></div>
   </div>
 </div></div></section>"""
@@ -638,15 +709,8 @@ def startpagina():
 </div></section>"""
 
     cases = f"""<section class="n-sec" id="resultaten"><div class="n-wrap">
-{sectiekop("Uit de praktijk", "Wat wij voor vakbedrijven bouwden", "Twee bedrijven, twee soorten werk. Wat er voor hen is ingericht, leest u hier.")}
-<div class="n-raster n-twee">
-  <div class="n-kaart n-case"><span class="n-tag">Installatiebedrijf</span><h3>Van offerte tot factuur, voor zonnepanelen, warmtepompen en laadpalen</h3>
-    <p>Een klantenapp met dertien onderdelen, een prijsboek uit de oude offertes en een klantportaal voor de klanten van het bedrijf.</p>
-    <a class="n-meer" href="resultaten.html#installatie">Bekijk wat er gebouwd is{ic('pijl')}</a></div>
-  <div class="n-kaart n-case"><span class="n-tag">Metaalbedrijf</span><h3>Maatwerk in staal, rvs en aluminium, met vaste opmaak</h3>
-    <p>Offertes en facturen in de eigen huisstijl, de Belgische factuurregels afgedwongen en de bestaande facturen overgenomen.</p>
-    <a class="n-meer" href="resultaten.html#metaal">Bekijk wat er gebouwd is{ic('pijl')}</a></div>
-</div>
+{sectiekop("Referenties", "Hier werken ondernemers al mee", "Metaaltechniek Timmermans en Uiterst Groen Energietechniek gaan u voor. Beide ondernemers zijn tevreden. Wat vroeger handwerk op kantoor was, loopt nu via de app, en dat scheelt hen tijd.")}
+<div class="n-raster n-twee">{"".join(referentiekaart(r, volledig=False, link=True) for r in REFERENTIES)}</div>
 </div></section>"""
 
     scan = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-oproep">
@@ -659,7 +723,7 @@ def startpagina():
 
     langs = oproep("Zullen we een keer kennismaken?")
 
-    inhoud = hero + probleem + over + oplossingen + werkwijze + resultaat + cases + scan + contactblok() + vragenblok("Antwoord op de vragen die u nu heeft") + langs
+    inhoud = hero + referentieband() + probleem + over + oplossingen + werkwijze + resultaat + cases + scan + contactblok() + vragenblok("Antwoord op de vragen die u nu heeft") + langs
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
         PERSOON,
@@ -716,7 +780,7 @@ def oplossingenpagina():
     inhoud = (paginakop("Oplossingen", "Oplossingen voor het werk dat elke week terugkomt",
                         "Kies één onderdeel of laat ons het geheel overzien. Alles werkt bovenop uw huidige systemen en u houdt de controle.",
                         '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>')
-              + blokken + bijzonder + oproep("Waar begint u het liefst?",
+              + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
               "Wij kijken samen waar het meeste tijd verloren gaat en beginnen daar. Ook als dat betekent dat u maar één onderdeel afneemt."))
     pagina("oplossingen.html", "Oplossingen voor vakbedrijven | Complete AI",
            "Alle oplossingen van Complete AI: offertes, planning, klantcontact, administratie en een AI-telefonist. Werkt bovenop uw huidige systemen.",
@@ -765,7 +829,7 @@ def werkwijzepagina():
     inhoud = (paginakop("Werkwijze", "Zo werken wij, van kennismaking tot een app die draait",
                         "Vijf stappen. Elke stap levert iets op dat u kunt zien, en u beslist bij elke stap of wij doorgaan.")
               + f'<section class="n-sec n-sec-kort"><div class="n-wrap" style="max-width:900px">{fb}</div></section>'
-              + portaalblok + afspraken + oproep())
+              + portaalblok + afspraken + referentieband() + oproep())
     pagina("werkwijze.html", "Werkwijze: van kennismaking tot live | Complete AI",
            "Zo werkt Complete AI: kennismaking, voorstel, intake, proefdraaien op uw eigen oude aanvragen en meten na dertig dagen. U houdt de controle.",
            "werkwijze.html", inhoud)
@@ -774,27 +838,12 @@ def werkwijzepagina():
 # ═════════════════════════ RESULTATEN ═════════════════════════
 
 def resultatenpagina():
-    def case(sid, tag, titel, intro, punten, onder):
-        li = "".join(f"<li>{ic('check')}<span>{x}</span></li>" for x in punten)
-        return f"""<div class="n-kaart n-case" id="{sid}"><span class="n-tag">{tag}</span><h3>{titel}</h3><p>{intro}</p><ul>{li}</ul><p class="n-let">{onder}</p></div>"""
-
-    a = case("installatie", "Installatiebedrijf", "Van offerte tot factuur, voor zonnepanelen, warmtepompen en laadpalen",
-             "Een bedrijf dat bij particulieren plaatst en veel offertes maakt. De klantenapp is ingericht met de eigen kleuren en het eigen logo.",
-             ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
-              "Het klantenbestand is uit de oude boekhouding overgezet, zodat niemand opnieuw begint.",
-              "Een prijsboek opgebouwd uit de oude offertes en facturen, zodat nieuwe calculaties met eigen prijzen starten.",
-              "Offertes met vaste bijlagen en betaalschema, en online tekenen door de klant.",
-              "Na het tekenen kiest de klant zelf een vrij moment voor de schouw.",
-              "Een klantportaal waarin de klanten van het bedrijf hun eigen dossier zien.",
-              "Een AI-telefonist en een WhatsApp-assistent met vaste antwoorden, alleen op basis van wat het bedrijf zelf aanleverde."],
-             "Stand november 2026: ingericht. De ingebruikname gebeurt in fasen, samen met de eigenaar.")
-    b = case("metaal", "Metaalbedrijf", "Maatwerk in staal, rvs en aluminium, met vaste opmaak",
-             "Een bedrijf met constructiewerk, leidingwerk en machinebouw in Vlaanderen. Het werkt van schets naar offerte, akkoord, materiaal en levering.",
-             ["Vijftien onderdelen van de klantenapp, gekozen na een uitgebreide intake.",
-              "Offerte, factuur en calculatie in de eigen, vaste opmaak van het bedrijf. Niemand kan die per ongeluk wijzigen.",
-              "De Belgische factuurregels worden afgedwongen: officiële bedrijfsnaam, verplichte vermeldingen en een controle voordat een factuur wordt vastgelegd.",
-              "De bestaande facturen zijn overgenomen, zodat de nummering gewoon doortelt."],
-             "Eerste klant van Complete AI, sinds september 2026.")
+    # Referenties met naam (4-12-2026, Glenn). Eén bron: REFERENTIES. Het anker #referenties wijst naar dit blok,
+    # #metaal en #installatie naar de kaart van elk bedrijf (oude links blijven werken).
+    kaarten = "".join(referentiekaart(r, volledig=True) for r in REFERENTIES)
+    referenties = f"""<section class="n-sec n-sec-kort" id="referenties"><div class="n-wrap">
+  <div class="n-raster n-twee">{kaarten}</div>
+</div></section>"""
 
     # Beoordelingen van klanten (3-12-2026): blijft verborgen tot er minstens één door Glenn is goedgekeurd. nieuw.js vult de lijst uit het dashboard.
     beoordelingen = """<section class="n-sec n-sec-kort" id="beoordelingen" hidden><div class="n-wrap">
@@ -804,19 +853,18 @@ def resultatenpagina():
     eerlijk = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
   <span class="n-ico">{ic('oog')}</span>
   <h3>Wanneer volgen de cijfers?</h3>
-  <p>Wij zetten hier pas gemeten resultaten neer als het bedrijf na dertig dagen zelf zijn eigen getallen heeft ingevuld. Tot dan staat hier alleen wat er gebouwd is. Een percentage verzinnen wij niet.</p>
+  <p>Wij zetten hier pas gemeten resultaten neer als het bedrijf na dertig dagen zelf zijn eigen getallen heeft ingevuld. Tot dan staat hier wat er gebouwd is en wat dat in het werk verandert. Een percentage verzinnen wij niet.</p>
 </div></div></section>"""
     barometerverwijzing = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
   <span class="n-ico">{ic('zoek')}</span>
   <h3>Hoeveel installatiebedrijven zoeken kantoorpersoneel?</h3>
   <p>Elke maand lezen wij de eigen websites van installatiebedrijven. De cijfers staan in de <a href="kantoorbarometer.html">Kantoorbarometer installatiebranche</a>.</p>
 </div></div></section>"""
-    inhoud = (paginakop("Resultaten", "Wat wij voor vakbedrijven bouwden",
-                        "Twee bedrijven, twee soorten werk. Hieronder staat wat er voor hen is ingericht. De namen laten wij weg: het zijn hun gegevens. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
-              + f'<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-raster n-twee">{a}{b}</div></div></section>'
-              + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
-    pagina("resultaten.html", "Resultaten: wat wij voor vakbedrijven bouwden | Complete AI",
-           "Wat Complete AI bouwde voor een installatiebedrijf en een metaalbedrijf: offertes, facturen, portaal en telefonist, zonder dat iemand hoeft over te typen.",
+    inhoud = (paginakop("Referenties", "Wat wij voor vakbedrijven bouwden",
+                        f"{REF_NAMEN} gaan u voor. Beide ondernemers zijn tevreden. Hieronder staat wat er voor hen is ingericht en wat dat in hun werk verandert. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
+              + referenties + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
+    pagina("resultaten.html", "Resultaten en referenties voor vakbedrijven | Complete AI",
+           f"{REF_NAMEN} werken met de klantenapp van Complete AI. Wat er voor hen is ingericht en wat dat in hun werk verandert: offertes, facturen, portaal en meer.",
            "resultaten.html", inhoud)
 
 
@@ -858,6 +906,7 @@ def overonspagina():
     <h2>Glenn van Wijngaarden</h2>
     <p>Complete AI helpt bedrijven in Nederland en Vlaanderen het terugkerende werk te automatiseren: administratie, klantcontact en bereikbaarheid.</p>
     <p>Wij bouwen zelf, kiezen zelf wat bij uw bedrijf past en blijven na de oplevering betrokken. U spreekt altijd met dezelfde persoon, van de kennismaking tot de meting na dertig dagen.</p>
+    <p>Onze eerste klanten zijn {REF_NAMEN}. <a href="resultaten.html#referenties">Lees wat er voor hen is ingericht</a>.</p>
     <div class="n-gegevens"><a href="tel:{TEL_LINK}">{ic('tel')}{TEL}</a><a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a></div>
   </div>
 </div></div></section>"""
@@ -889,7 +938,7 @@ def overonspagina():
 </div></section>"""
     inhoud = (paginakop("Over ons", "Eén vast aanspreekpunt voor uw automatisering",
                         "Geen wisselende gezichten en geen doorverwijzingen. Wie met u kennismaakt, bouwt ook mee.")
-              + vast + gegevens + waarden + oproep())
+              + vast + gegevens + waarden + referentieband() + oproep())
     schema = {"@context": "https://schema.org", "@graph": [ORGANISATIE, PERSOON]}
     pagina("over-ons.html", "Over Complete AI | Eén vast aanspreekpunt",
            "Complete AI automatiseert administratie en klantcontact van bedrijven in Nederland en Vlaanderen. U spreekt altijd met dezelfde persoon.",
