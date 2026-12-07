@@ -11,7 +11,6 @@
   --void:#06070C;
   --vlak:#0E1119;
   --vlak-2:#131826;
-  --band:#0B0E17;
   --lijn:#1A2030;
   --lijn-op:#28304A;
   --inkt:#EEF1F8;
@@ -42,7 +41,8 @@ img,svg{max-width:100%;display:block}
 img{height:auto}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3,h4{margin:0;font-family:var(--f);font-weight:700;letter-spacing:-.03em;line-height:1.08;color:var(--inkt)}
+/* 7-12-2026: koppen minder zwaar en minder strak op elkaar (was 700 met -.03em, woorden raakten elkaar): rustiger en beter leesbaar. */
+h1,h2,h3,h4{margin:0;font-family:var(--f);font-weight:650;letter-spacing:-.012em;word-spacing:.05em;line-height:1.14;color:var(--inkt);text-wrap:balance}
 ul,ol{margin:0;padding:0;list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blauw-hel);outline-offset:3px;border-radius:8px}
@@ -96,13 +96,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .n-kop p{margin:1.1rem auto 0;max-width:60ch;color:var(--inkt-zacht);font-size:1.1rem}
 .n-streep{width:56px;height:3px;background:var(--verloop);border-radius:3px;margin:0 auto 1.4rem}
 
-/* ── band om en om (7-12-2026) ──
-   Een iets lichtere tint tussen --void en --vlak, met een dunne lijn boven en onder, zodat te zien is waar een sectie begint.
-   Geen lichte of beige vlakken: de huisstijl blijft nachtblauw. site-controle.mjs staat deze ene band (n-sec-alt, #0B0E17) toe. */
-.n-sec-alt{background-color:var(--band);border-block:1px solid var(--lijn)}
-.n-sec-alt .n-kaart,.n-sec-alt .n-vraag,.n-sec-alt .n-nunu>div,.n-sec-alt .n-ref,.n-sec-alt .n-mock,.n-sec-alt .n-tabelwrap,.n-sec-alt .n-formkaart{background:var(--vlak-2)}
-.n-sec-alt .n-kaart,.n-sec-alt .n-ref,.n-sec-alt .n-vraag{border-color:var(--lijn-op)}
-.n-sec-alt .n-ico{background:var(--vlak)}
+/* ── scheiding tussen secties (7-12-2026, Glenn: wisselende kleuren tussen secties zien er onprofessioneel uit) ──
+   Eén paginakleur. Een sectie begint met ruimte en een dunne haarlijn ter breedte van de inhoud, nooit met een eigen achtergrond.
+   site-controle.mjs weigert elke sectie met een andere achtergrond dan de paginakleur. */
+.n-sec{position:relative}
+.n-sec + .n-sec::before{content:"";position:absolute;top:0;left:50%;width:min(var(--breed),calc(100% - 2*var(--rand)));height:1px;transform:translateX(-50%);background:var(--lijn)}
 .n-tussen{height:clamp(36px,5vw,64px)}
 .n-acties.n-midden{justify-content:center;margin-top:clamp(28px,4vw,40px)}
 
@@ -113,9 +111,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .n-tekstlink svg{width:14px;height:14px;flex:0 0 auto}
 .n-pagina .n-tekstlink,.n-midden + .n-tekstlink{text-align:center}
 
-/* ── de scan als opvallend paneel: een rand in het blauw-aqua verloop, geen gloed (7-12-2026) ── */
-.n-oproep.n-scanpaneel{max-width:880px;border:2px solid transparent;border-radius:var(--r);padding:clamp(30px,5vw,56px) clamp(20px,4vw,52px);
-  background:linear-gradient(var(--vlak),var(--vlak)) padding-box,var(--verloop) border-box}
+/* ── de scan als paneel: vlak met een gewone rand, zoals de andere kaarten (7-12-2026, eerder een rand in verloop) ── */
+.n-oproep.n-scanpaneel{max-width:880px;border:1px solid var(--lijn-op);border-radius:var(--r);padding:clamp(30px,5vw,56px) clamp(20px,4vw,52px);background:var(--vlak)}
 .n-scanpaneel .n-boven{margin-bottom:.9rem}
 
 /* ── hero ── */
@@ -123,7 +120,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .n-hero .n-wrap{display:flex;align-items:center;gap:clamp(32px,5vw,72px)}
 .n-hero-tekst{flex:1 1 52%;min-width:0}
 .n-hero-beeld{flex:1 1 44%;min-width:0}
-.n-hero h1{font-size:clamp(2.3rem,1.15rem + 3.9vw,4.1rem);letter-spacing:-.04em;line-height:1.03}
+.n-hero h1{font-size:clamp(2.2rem,1.1rem + 3.5vw,3.7rem);letter-spacing:-.022em;word-spacing:.06em;line-height:1.08}
 .n-hero .n-lead{margin-top:1.4rem;font-size:clamp(1.05rem,1rem + .3vw,1.25rem);color:var(--inkt-zacht);max-width:52ch}
 .n-acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
 .n-vink{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.8rem;color:var(--inkt-zacht);font-size:.95rem}
@@ -289,9 +286,15 @@ a.n-kaart{text-decoration:none}
 
 /* ── voet ── */
 .n-voet{border-top:1px solid var(--lijn);padding-block:56px 36px;margin-top:0}
+/* 7-12-2026: de voet had één kolom van zestien links naast drie korte (Glenn: strakker). Nu een kopregel met merk en contact, daaronder vier even lange kolommen. */
+.n-voetboven{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:28px 48px;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--lijn)}
+.n-voetmerk{flex:1 1 360px;min-width:0}
+.n-voetcontact{display:flex;flex-wrap:wrap;gap:6px 28px;flex:1 1 560px;justify-content:flex-end;align-self:center}
+.n-voetcontact li{white-space:nowrap}
+.n-voetcontact a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
+.n-voetcontact a:hover{color:var(--inkt)}
 .n-voetraster{display:flex;flex-wrap:wrap;gap:36px 40px;justify-content:space-between}
 .n-voetraster>div{flex:1 1 150px;min-width:0}
-.n-voetraster>div:first-child{flex:1.4 1 240px}
 .n-voetkop{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--inkt-zacht);margin-bottom:1rem}
 .n-voetraster li{margin-bottom:.55rem}
 .n-voetraster li a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
@@ -307,6 +310,9 @@ a.n-kaart{text-decoration:none}
   .n-voetkennis .n-alleen-mobiel a{color:var(--blauw-hel)}
   /* 7-12-2026: elke link in de voet en de voetregel heeft een tikvlak van minstens 44 px hoog. */
   .n-voetraster li{margin-bottom:0}
+  .n-voetvak{display:none}
+  .n-voetcontact{justify-content:flex-start;gap:0 24px}
+  .n-voetcontact a{display:inline-flex;align-items:center;min-height:44px}
   .n-voetraster li a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px;line-height:1.35}
   .n-voetkop{margin-bottom:.4rem}
   .n-slot{gap:2px 24px}
@@ -338,7 +344,8 @@ a.n-kaart{text-decoration:none}
 .n-cijfer input[type=range]{flex:1 1 220px;accent-color:var(--aqua)}
 .n-cijfer output{font-family:var(--mono);font-size:1.1rem;color:var(--aqua);min-width:4.5ch;text-align:right}
 .n-scan [hidden]{display:none!important}
-.n-uren{margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid var(--lijn)}
+/* 7-12-2026: scroll-margin zodat het blok na een keuze met een kleine marge onderaan in beeld komt, niet op een halve pixel van de rand. */
+.n-uren{margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid var(--lijn);scroll-margin-bottom:16px}
 .n-uren h3{font-size:clamp(1.15rem,1rem + .6vw,1.4rem);letter-spacing:-.025em}
 .n-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2rem}
 .n-chip{background:var(--void);border:1px solid var(--lijn-op);border-radius:999px;padding:.7rem 1.1rem;font-size:1rem;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}
@@ -557,4 +564,9 @@ a.n-kaart{text-decoration:none}
 .n-logo img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
 .n-logo-licht{background:#fff}
 .n-logo-donker{background:#000}
+/* 7-12-2026: beide logo's rustig op de kaart zelf, geen wit en zwart vlak naast elkaar (Glenn: verschillende kleuren zien er onprofessioneel uit).
+   Uiterst Groen (transparant) wordt wit weergegeven, zoals bij een logo-rij gebruikelijk is; het embleem van Timmermans is al wit op zwart, het zwart valt weg tegen de kaart. */
+.n-logo-mono-licht,.n-logo-mono-donker{background:none}
+.n-logo-mono-licht img{filter:brightness(0) invert(1);opacity:.92}
+.n-logo-mono-donker img{mix-blend-mode:lighten}
 .n-ref .n-logo{height:124px;margin-bottom:.5rem}

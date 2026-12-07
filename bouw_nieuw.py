@@ -208,11 +208,19 @@ PROFIELLINKS = "".join(
 
 VOET = f"""<footer class="n-voet">
   <div class="n-wrap">
-    <div class="n-voetraster">
-      <div>
+    <div class="n-voetboven">
+      <div class="n-voetmerk">
         <a class="n-merk" href="index.html" aria-label="Complete AI">{MERK_SVG}<b>Complete<span> AI</span></b></a>
         <p class="n-over-ons">Automatisering van administratie en klantcontact, een AI-telefonist en websites voor bedrijven in Nederland en Vlaanderen. Eén vast aanspreekpunt.</p>
       </div>
+      <ul class="n-voetcontact">
+        <li><a href="mailto:{MAIL}">{MAIL}</a></li>
+        <li><a href="tel:{TEL_LINK}">{TEL}</a></li>
+        <li><a href="index.html#contact">Plan een kennismaking</a></li>
+        <li><a href="klantenapp.html">Inloggen klantenapp</a></li>
+      </ul>
+    </div>
+    <div class="n-voetraster">
       <div>
         <p class="n-voetkop">Oplossingen</p>
         <ul>
@@ -235,6 +243,7 @@ VOET = f"""<footer class="n-voet">
           <li><a href="kantoorbarometer.html">Kantoorbarometer</a></li>
           <li><a href="gidsen.html">Gidsen en tools</a></li>
           <li><a href="partners.html">Voor partners</a></li>
+          <li><a href="index.html#vragen">Veelgestelde vragen</a></li>
         </ul>
       </div>
       <div>
@@ -248,6 +257,13 @@ VOET = f"""<footer class="n-voet">
           <li><a href="bedrijfsprocessen-automatiseren-voorbeelden.html">Processen automatiseren</a></li>
           <li><a href="ai-voor-uw-bedrijf.html">AI voor uw bedrijf</a></li>
           <li><a href="ai-agent-voor-uw-bedrijf.html">AI-agent voor uw bedrijf</a></li>
+          <li><a href="gemiste-oproepen-berekenen.html">Rekentool: gemiste oproepen</a></li>
+          <li class="n-alleen-mobiel"><a href="gidsen.html">Alle artikelen en tools</a></li>
+        </ul>
+      </div>
+      <div class="n-voetvak">
+        <p class="n-voetkop">Voor vakbedrijven</p>
+        <ul>
           <li><a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a></li>
           <li><a href="software-voor-installatiebedrijven.html">Software voor installatiebedrijven</a></li>
           <li><a href="acht-vragen-ai-telefonist-kiezen.html">Acht vragen: AI-telefonist kiezen</a></li>
@@ -256,18 +272,6 @@ VOET = f"""<footer class="n-voet">
           <li><a href="ai-telefonist-airco-installateur.html">AI-telefonist voor airco-installateurs</a></li>
           <li><a href="ai-voor-bouw-en-installatie.html">AI voor bouw en installatie</a></li>
           <li><a href="ai-voor-garagebedrijven.html">AI voor garagebedrijven</a></li>
-          <li><a href="gemiste-oproepen-berekenen.html">Rekentool: gemiste oproepen</a></li>
-          <li class="n-alleen-mobiel"><a href="gidsen.html">Alle artikelen en tools</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="n-voetkop">Contact</p>
-        <ul>
-          <li><a href="mailto:{MAIL}">{MAIL}</a></li>
-          <li><a href="tel:{TEL_LINK}">{TEL}</a></li>
-          <li><a href="index.html#contact">Plan een kennismaking</a></li>
-          <li><a href="klantenapp.html">Inloggen klantenapp</a></li>
-          <li><a href="index.html#vragen">Veelgestelde vragen</a></li>
         </ul>
       </div>
     </div>
@@ -373,12 +377,12 @@ def lijst(items):
     return '<ul class="n-lijst">' + "".join(f"<li>{ic('check')}<span>{x}</span></li>" for x in items) + "</ul>"
 
 
-def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=True, alt=False):
+def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=True):
     # 7-12-2026: eigen tekst. De vorige titel en zin stonden bijna woordelijk op de site van een concurrent.
     tekst = tekst or ("In één gesprek lopen wij samen uw werkweek door. "
                       "U hoort eerlijk welk werk wij kunnen overnemen, en wat u beter zelf blijft doen.")
     knop2 = ('<a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a>') if extra_knop else ""
-    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}"><div class="n-wrap"><div class="n-oproep">
+    return f"""<section class="n-sec"><div class="n-wrap"><div class="n-oproep">
   <div class="n-streep"></div>
   <h2>{titel}</h2>
   <p>{tekst}</p>
@@ -393,7 +397,7 @@ def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=T
 # Schrijfwijze van de namen zoals in hun eigen documenten (niet de KBO-schrijfwijze zonder spatie).
 REFERENTIES = [
     {"id": "metaal", "naam": "Metaaltechniek Timmermans", "tag": "Metaalbedrijf · Vlaanderen",
-     "logo": "logo-metaaltechniek-timmermans.webp", "logo_b": 335, "logo_h": 294, "logo_bg": "donker",
+     "logo": "logo-metaaltechniek-timmermans.webp", "logo_b": 335, "logo_h": 294, "logo_bg": "mono-donker",
      "intro": "Maatwerk in staal, rvs en aluminium: constructiewerk, leidingwerk, machinebouw en trapleuningen. Het bedrijf werkt van schets naar offerte, akkoord, materiaal en levering.",
      "kort": ["Een klantenapp met vijftien onderdelen, gekozen na een uitgebreide intake.",
               "Offerte, factuur en calculatie in de eigen, vaste opmaak.",
@@ -409,7 +413,7 @@ REFERENTIES = [
                    "Offertes en facturen staan steeds in dezelfde opmaak klaar, zonder dat iemand ze opnieuw opmaakt."],
      "onder": "Eerste klant van Complete AI, sinds september 2026."},
     {"id": "installatie", "naam": "Uiterst Groen Energietechniek", "tag": "Installatiebedrijf · Nederland",
-     "logo": "logo-uiterst-groen-energietechniek.webp", "logo_b": 752, "logo_h": 270, "logo_bg": "licht",
+     "logo": "logo-uiterst-groen-energietechniek.webp", "logo_b": 752, "logo_h": 270, "logo_bg": "mono-licht",
      "intro": "Levert en plaatst zonnepanelen, thuisbatterijen, warmtepompen, airco en laadpalen bij particulieren. De klantenapp is ingericht met de eigen kleuren en het eigen logo.",
      "kort": ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
               "Offertes met vaste bijlagen en betaalschema, online te tekenen door de klant.",
@@ -452,12 +456,12 @@ def referentiekaart(r, volledig=True, link=False):
     return (f'<div class="n-kaart n-case">{logobox(r)}<span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
 
 
-def referentieband(kop="Al in gebruik bij", alt=False):
+def referentieband(kop="Al in gebruik bij"):
     """Smalle band met de twee namen, op de startpagina onder de hero en voor de oproep op de hoofdpagina's."""
     tegels = "".join(
         f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
         for r in REFERENTIES)
-    return f"""<section class="n-sec n-ref-sec{' n-sec-alt' if alt else ''}" aria-label="Referenties"><div class="n-wrap">
+    return f"""<section class="n-sec n-ref-sec" aria-label="Referenties"><div class="n-wrap">
   <p class="n-ref-kop">{kop}</p>
   <div class="n-ref-rij">{tegels}</div>
   <p class="n-ref-link"><a href="resultaten.html#referenties">Lees wat er voor hen is ingericht{ic('pijl')}</a></p>
@@ -506,8 +510,8 @@ FORMULIER = f"""<form class="n-form" id="contactformulier" data-verzend data-ond
 </form>"""
 
 
-def contactblok(alt=False):
-    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}" id="contact"><div class="n-wrap"><div class="n-contact">
+def contactblok():
+    return f"""<section class="n-sec" id="contact"><div class="n-wrap"><div class="n-contact">
   <div class="n-contact-tekst">
     <span class="n-boven">Contact</span>
     <h2>Vertel ons waar het werk blijft liggen</h2>
@@ -544,10 +548,10 @@ VRAGEN = [
 ]
 
 
-def vragenblok(kop_tekst="Veelgestelde vragen", intro="", alt=False):
+def vragenblok(kop_tekst="Veelgestelde vragen", intro=""):
     items = "".join(
         f'<details class="n-vraag"><summary>{q}</summary><div class="n-antwoord">{a}</div></details>' for q, a in VRAGEN)
-    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}" id="vragen"><div class="n-wrap">
+    return f"""<section class="n-sec" id="vragen"><div class="n-wrap">
 {sectiekop("Vragen", kop_tekst, intro)}
 <div class="n-vragen">{items}</div>
 </div></section>"""
@@ -630,7 +634,7 @@ def startpagina():
         ("factuur", "Facturen die blijven liggen", "Een werkbon wordt pas dagen later een factuur en een betaalherinnering wordt vergeten."),
         ("maan", "Avondwerk", "Wat overdag blijft liggen, doet de eigenaar 's avonds of in het weekend."),
     ]
-    probleem = f"""<section class="n-sec n-sec-alt n-verlies" id="probleem"><div class="n-wrap">
+    probleem = f"""<section class="n-sec n-verlies" id="probleem"><div class="n-wrap">
 {sectiekop("Het probleem", "Het vakwerk loopt. Het kantoorwerk blijft liggen.",
  "Een aanvraag overtypen, een prijs narekenen, een klant terugbellen. Elk klusje is klein. Samen kosten ze elke week uren die u nergens kunt factureren.")}
 <div class="n-raster n-drie">{"".join(kaart(i, t, x) for i, t, x in verlies)}</div>
@@ -700,7 +704,7 @@ def startpagina():
         ("agenda", "Agenda en afspraken", "Na het tekenen kiest de klant zelf een vrij moment uit uw agenda, in Outlook of Google.", "oplossingen.html#planning", "Over planning"),
         ("web", "Website op maat", "Een website die past bij uw bedrijf, live binnen één tot twee weken.", "websites.html", "Over websites"),
     ]
-    oplossingen = f"""<section class="n-sec n-sec-alt" id="oplossingen"><div class="n-wrap">
+    oplossingen = f"""<section class="n-sec" id="oplossingen"><div class="n-wrap">
 {sectiekop("Oplossingen", "Wat de assistent voor u klaarzet", "Drie taken die in bijna elk vakbedrijf terugkomen. U kiest één onderdeel of alles samen, en begint waar u de meeste uren kwijt bent.")}
 {flag_a}{flag_b}{flag_c}
 <div class="n-tussen"></div>
@@ -725,7 +729,7 @@ def startpagina():
     # 7-12-2026: de sectie "Het verschil" (zonder verandering / met Complete AI) is van de startpagina gehaald. Zij herhaalde het probleem
     # en de lijsten stonden bijna woordelijk op de site van een concurrent. Er linkt geen pagina naar het oude anker #resultaat.
 
-    cases = f"""<section class="n-sec n-sec-alt" id="resultaten"><div class="n-wrap">
+    cases = f"""<section class="n-sec" id="resultaten"><div class="n-wrap">
 {sectiekop("Referenties", "Hier werken ondernemers al mee", "Metaaltechniek Timmermans en Uiterst Groen Energietechniek gaan u voor. Beide ondernemers zijn tevreden. Wat vroeger handwerk op kantoor was, loopt nu via de app, en dat scheelt hen tijd.")}
 <div class="n-raster n-twee">{"".join(referentiekaart(r, volledig=False, link=True) for r in REFERENTIES)}</div>
 </div></section>"""
@@ -741,7 +745,7 @@ def startpagina():
     # 7-12-2026: één weg naar beneden. Referenties, de scan, de vragen en als laatste het contactblok. De losse slotoproep vervalt hier,
     # want het contactblok is het slot van de startpagina. Op de andere pagina's blijft de oproep staan.
     inhoud = (hero + referentieband() + probleem + over + oplossingen + werkwijze + cases + scan
-              + vragenblok("Antwoord op de vragen die u nu heeft", alt=True) + contactblok())
+              + vragenblok("Antwoord op de vragen die u nu heeft") + contactblok())
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
         PERSOON,
@@ -783,9 +787,7 @@ def oplossingenpagina():
     blokken = ""
     for nr, (sid, titel, intro, items) in enumerate(groepen):
         k = "".join(kaart(i, t, x, links.get(t), "Meer lezen") for i, t, x in items)
-        # 7-12-2026: om en om een lichtere band, zodat te zien is waar een groep begint.
-        band = " n-sec-alt" if nr % 2 == 0 else ""
-        blokken += f"""<section class="n-sec n-sec-kort{band}" id="{sid}"><div class="n-wrap">
+        blokken += f"""<section class="n-sec n-sec-kort" id="{sid}"><div class="n-wrap">
 {sectiekop(titel, intro)}
 <div class="n-raster n-drie">{k}</div>
 </div></section>"""
@@ -803,7 +805,7 @@ def oplossingenpagina():
                         "Kies één onderdeel of laat ons het geheel overzien. Uw huidige software blijft in gebruik en u houdt de controle.",
                         '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>'
                         + tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf"))
-              + blokken + bijzonder + referentieband(alt=True) + oproep("Waar begint u het liefst?",
+              + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
               "Wij zoeken samen het onderdeel dat u de meeste uren kost en beginnen daar. Ook als u uiteindelijk maar één onderdeel afneemt."))
     pagina("oplossingen.html", "Oplossingen voor vakbedrijven | Complete AI",
            "Alle oplossingen van Complete AI: offertes, planning, klantcontact, administratie en een AI-telefonist. Uw huidige software blijft in gebruik.",
@@ -841,7 +843,7 @@ def werkwijzepagina():
   <div class="n-oplossing-beeld">{portaal}</div>
 </div></div></section>"""
 
-    afspraken = f"""<section class="n-sec n-sec-alt"><div class="n-wrap">
+    afspraken = f"""<section class="n-sec"><div class="n-wrap">
 {sectiekop("Onze afspraken", "Wat u van ons mag verwachten")}
 <div class="n-raster n-drie">
 {kaart("oog", "Concept eerst", "De assistent zet klaar, u keurt goed. Pas wat aantoonbaar klopt, laten wij zelfstandig lopen, en alleen met uw akkoord.")}
@@ -851,8 +853,8 @@ def werkwijzepagina():
 </div></section>"""
     inhoud = (paginakop("Werkwijze", "Zo werken wij, van kennismaking tot een app die draait",
                         "Vijf stappen. Elke stap levert iets op dat u kunt zien, en u beslist bij elke stap of wij doorgaan.")
-              + f'<section class="n-sec n-sec-kort n-sec-alt"><div class="n-wrap" style="max-width:900px">{fb}</div></section>'
-              + portaalblok + afspraken + referentieband() + oproep(alt=True))
+              + f'<section class="n-sec n-sec-kort"><div class="n-wrap" style="max-width:900px">{fb}</div></section>'
+              + portaalblok + afspraken + referentieband() + oproep())
     pagina("werkwijze.html", "Werkwijze: van kennismaking tot live | Complete AI",
            "Zo werkt Complete AI: kennismaking, voorstel, intake, proefdraaien op uw eigen oude aanvragen en meten na dertig dagen. U houdt de controle.",
            "werkwijze.html", inhoud)
@@ -864,7 +866,7 @@ def resultatenpagina():
     # Referenties met naam (4-12-2026, Glenn). Eén bron: REFERENTIES. Het anker #referenties wijst naar dit blok,
     # #metaal en #installatie naar de kaart van elk bedrijf (oude links blijven werken).
     kaarten = "".join(referentiekaart(r, volledig=True) for r in REFERENTIES)
-    referenties = f"""<section class="n-sec n-sec-kort n-sec-alt" id="referenties"><div class="n-wrap">
+    referenties = f"""<section class="n-sec n-sec-kort" id="referenties"><div class="n-wrap">
   <div class="n-raster n-twee">{kaarten}</div>
 </div></section>"""
 
@@ -878,7 +880,7 @@ def resultatenpagina():
   <h3>Wanneer volgen de cijfers?</h3>
   <p>Wij zetten hier pas gemeten resultaten neer als het bedrijf na dertig dagen zelf zijn eigen getallen heeft ingevuld. Tot dan staat hier wat er gebouwd is en wat dat in het werk verandert. Een percentage verzinnen wij niet.</p>
 </div></div></section>"""
-    barometerverwijzing = f"""<section class="n-sec n-sec-kort n-sec-alt"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
+    barometerverwijzing = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
   <span class="n-ico">{ic('zoek')}</span>
   <h3>Hoeveel installatiebedrijven zoeken kantoorpersoneel?</h3>
   <p>Elke maand lezen wij de eigen websites van installatiebedrijven. De cijfers staan in de <a href="kantoorbarometer.html">Kantoorbarometer installatiebranche</a>.</p>
@@ -953,7 +955,7 @@ def overonspagina():
         ("Bereikbaar", f'<a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL_LINK}">{TEL}</a>'),
     ]
     tabel = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rijen)
-    gegevens = f"""<section class="n-sec n-sec-kort n-sec-alt" id="bedrijfsgegevens"><div class="n-wrap">
+    gegevens = f"""<section class="n-sec n-sec-kort" id="bedrijfsgegevens"><div class="n-wrap">
 {sectiekop("Bedrijfsgegevens", "Wie Complete AI is, volgens het handelsregister", "Complete AI is de naam waaronder Complete van Wijngaarden zaken doet. Deze gegevens komen uit onze eigen administratie en uit het handelsregister van de Kamer van Koophandel.")}
 <div class="n-tabelwrap"><table class="n-tabel" aria-label="Bedrijfsgegevens van Complete AI">
   <tbody>{tabel}</tbody>
@@ -961,7 +963,7 @@ def overonspagina():
 </div></section>"""
     inhoud = (paginakop("Over ons", "Eén vast aanspreekpunt voor uw automatisering",
                         "Geen wisselende gezichten en geen doorverwijzingen. Wie met u kennismaakt, bouwt ook mee.")
-              + vast + gegevens + waarden + referentieband(alt=True) + oproep())
+              + vast + gegevens + waarden + referentieband() + oproep())
     schema = {"@context": "https://schema.org", "@graph": [ORGANISATIE, PERSOON]}
     pagina("over-ons.html", "Over Complete AI | Eén vast aanspreekpunt",
            "Complete AI automatiseert administratie en klantcontact van bedrijven in Nederland en Vlaanderen. U spreekt altijd met dezelfde persoon.",
@@ -1344,7 +1346,7 @@ def klantenapppagina():
 </div>
 </div></section>"""
 
-    verschil = f"""<section class="n-sec n-sec-kort n-sec-alt" id="verschil"><div class="n-wrap">
+    verschil = f"""<section class="n-sec n-sec-kort" id="verschil"><div class="n-wrap">
 {sectiekop("Het verschil", "Klantenapp of klantportaal?", "Heeft u beide, dan logt u op twee plekken in. Dat is bewust gescheiden.")}
 <div class="n-raster n-twee n-naast">
   <div class="n-kaart"><span class="n-ico">{ic('portaal')}</span><h3>De klantenapp is uw werkomgeving</h3><p>U gebruikt hem voor het werk van uw eigen bedrijf. Wat u erin ziet, hangt af van wat u bij ons afneemt, bijvoorbeeld <a href="automatisering.html">automatisering</a> of de <a href="ai-telefonist.html">AI-telefonist</a>.</p></div>
@@ -1362,7 +1364,7 @@ def klantenapppagina():
 <div class="n-raster n-drie">{"".join(f'<div class="n-kaart"><span class="n-nr">{n}</span><h3>{t}</h3><p>{x}</p></div>' for n, t, x in stappen)}</div>
 </div></section>"""
 
-    begin = f"""<section class="n-sec n-sec-kort n-sec-alt" id="beginscherm"><div class="n-wrap">
+    begin = f"""<section class="n-sec n-sec-kort" id="beginscherm"><div class="n-wrap">
 {sectiekop("Op uw beginscherm", "De klantenapp op uw telefoon of computer zetten", "De klantenapp werkt in uw browser. U kunt hem als snelkoppeling op het beginscherm zetten, zodat hij opent als een gewone app.")}
 <div class="n-raster n-drie n-naast">
 {kaart("mobiel", "iPhone of iPad", "Open de klantenapp in Safari, tik op de deelknop en kies Zet op beginscherm.")}
@@ -1380,7 +1382,7 @@ def klantenapppagina():
 
     slot = oproep("Nog geen klant van Complete AI?",
                   'Wilt u ook een eigen klantenapp voor uw bedrijf? Bekijk onze <a href="pakketten.html">pakketten</a> of plan een kennismaking.',
-                  extra_knop=False, alt=True)
+                  extra_knop=False)
 
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": f"{url}#pagina", "url": url, "name": titel, "description": beschrijving, "inLanguage": "nl-NL",

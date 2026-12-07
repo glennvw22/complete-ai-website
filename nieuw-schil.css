@@ -4,7 +4,6 @@
   --void:#06070C;
   --vlak:#0E1119;
   --vlak-2:#131826;
-  --band:#0B0E17;
   --lijn:#1A2030;
   --lijn-op:#28304A;
   --inkt:#EEF1F8;
@@ -70,9 +69,15 @@
 
 /* ── voet ── */
 .n-voet{border-top:1px solid var(--lijn);padding-block:56px 36px;margin-top:0}
+/* 7-12-2026: de voet had één kolom van zestien links naast drie korte (Glenn: strakker). Nu een kopregel met merk en contact, daaronder vier even lange kolommen. */
+.n-voetboven{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:28px 48px;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--lijn)}
+.n-voetmerk{flex:1 1 360px;min-width:0}
+.n-voetcontact{display:flex;flex-wrap:wrap;gap:6px 28px;flex:1 1 560px;justify-content:flex-end;align-self:center}
+.n-voetcontact li{white-space:nowrap}
+.n-voetcontact a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
+.n-voetcontact a:hover{color:var(--inkt)}
 .n-voetraster{display:flex;flex-wrap:wrap;gap:36px 40px;justify-content:space-between}
 .n-voetraster>div{flex:1 1 150px;min-width:0}
-.n-voetraster>div:first-child{flex:1.4 1 240px}
 .n-voetkop{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--inkt-zacht);margin-bottom:1rem}
 .n-voetraster li{margin-bottom:.55rem}
 .n-voetraster li a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
@@ -88,6 +93,9 @@
   .n-voetkennis .n-alleen-mobiel a{color:var(--blauw-hel)}
   /* 7-12-2026: elke link in de voet en de voetregel heeft een tikvlak van minstens 44 px hoog. */
   .n-voetraster li{margin-bottom:0}
+  .n-voetvak{display:none}
+  .n-voetcontact{justify-content:flex-start;gap:0 24px}
+  .n-voetcontact a{display:inline-flex;align-items:center;min-height:44px}
   .n-voetraster li a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px;line-height:1.35}
   .n-voetkop{margin-bottom:.4rem}
   .n-slot{gap:2px 24px}
