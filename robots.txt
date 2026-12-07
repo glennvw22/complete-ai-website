@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tunnel-beelden/
 
 Sitemap: https://complete-ai.nl/sitemap.xml

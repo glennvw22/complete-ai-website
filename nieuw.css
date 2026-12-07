@@ -570,3 +570,50 @@ a.n-kaart{text-decoration:none}
 .n-logo-mono-licht img{filter:brightness(0) invert(1);opacity:.92}
 .n-logo-mono-donker img{mix-blend-mode:lighten}
 .n-ref .n-logo{height:124px;margin-bottom:.5rem}
+
+
+/* ═════════ tunnelpagina (7-12-2026): landingspagina voor wie van buiten komt, zonder menu en met één doel ═════════ */
+.n-tkop{position:sticky;top:0;z-index:100;background:var(--void);border-bottom:1px solid var(--lijn)}
+.n-tkop .n-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.n-tkop-rechts{display:flex;align-items:center;gap:18px}
+.n-tkop-tel{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--inkt-zacht);text-decoration:none;font-weight:500;font-size:.95rem}
+.n-tkop-tel svg{width:16px;height:16px;color:var(--aqua);flex:0 0 auto}
+.n-tkop-tel:hover{color:var(--inkt)}
+@media (max-width:620px){.n-tkop-tel span{display:none}.n-tkop-tel{width:44px;justify-content:center}}
+.n-tkop .n-knop{white-space:nowrap}
+@media (max-width:620px){.n-tkop .n-wrap{gap:8px}.n-tkop-rechts{gap:6px}.n-tkop .n-knop-klein{padding:.65rem 1rem;font-size:.9rem}.n-thero .n-boven::before{display:none}}
+.n-thero{text-align:center;padding-block:clamp(36px,6vw,72px) clamp(44px,6vw,80px)}
+.n-thero h1{font-size:clamp(2rem,1.2rem + 3vw,3.4rem);max-width:24ch;margin:0 auto;letter-spacing:-.02em;line-height:1.1}
+.n-thero .n-lead{margin:1.2rem auto 0;max-width:58ch;color:var(--inkt-zacht);font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
+.n-tvideo{max-width:880px;margin:clamp(28px,4vw,44px) auto 0;border:1px solid var(--lijn-op);border-radius:var(--r);overflow:hidden;background:#000}
+.n-tvideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.n-tnoot{margin-top:.9rem;font-size:.875rem;color:var(--inkt-dim)}
+.n-thero .n-acties{justify-content:center;margin-top:clamp(24px,3.5vw,34px)}
+.n-thero .n-vink{justify-content:center}
+.n-tnr{font-family:var(--mono);font-size:.95rem;letter-spacing:.06em;color:var(--aqua)}
+.n-tpast .n-kaart h3{display:flex;align-items:center;gap:.6rem}
+.n-tlijst{display:flex;flex-direction:column;gap:12px;margin-top:.4rem}
+.n-tlijst li{display:flex;gap:.7rem;align-items:flex-start;color:var(--inkt-zacht);font-size:1rem}
+.n-tlijst svg{width:18px;height:18px;flex:0 0 auto;margin-top:.28rem}
+.n-tlijst .ja svg{color:var(--aqua)}
+.n-tlijst .nee svg{color:var(--inkt-dim)}
+.n-tform{max-width:720px;margin-inline:auto}
+.n-tform .n-formkaart{padding:clamp(22px,4vw,40px)}
+.n-tvoortgang{height:4px;border-radius:4px;background:var(--lijn);overflow:hidden;margin:10px 0 24px}
+.n-tvoortgang i{display:block;height:100%;width:33%;background:var(--verloop);border-radius:4px;transition:width .2s}
+.n-tteller{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua)}
+.n-tveld{border:0;padding:0;margin:0;min-width:0}
+.n-tveld+.n-tveld{margin-top:28px}
+#tunnelformulier.js .n-tveld+.n-tveld{margin-top:0}
+.n-tveld legend{display:block;width:100%;padding:0;font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-weight:650;letter-spacing:-.012em;line-height:1.2;margin-bottom:8px}
+.n-tveld legend:focus{outline:none}
+.n-tuitleg{color:var(--inkt-zacht);margin-bottom:18px}
+.n-topties{display:flex;flex-direction:column;gap:10px}
+.n-tform .n-chips{margin-top:0}
+.n-tform .n-chip{min-height:44px;color:var(--inkt)}
+.n-tform .n-chip[aria-pressed="true"]{border-color:var(--aqua);background:var(--vlak-2)}
+.n-tacties{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.n-tterug{background:none;border:0;color:var(--inkt-zacht);cursor:pointer;min-height:44px;padding:0 .6rem;text-decoration:underline;font-size:.97rem}
+#tunnelformulier:not(.js) .n-tacties .n-tterug,#tunnelformulier:not(.js) .n-tvolg,#tunnelformulier:not(.js) .n-tvoortgang,#tunnelformulier:not(.js) .n-tteller{display:none}
+.n-tvoet .n-slot{margin-top:0;border-top:0;padding-top:0;justify-content:center}
+.n-tvoet{padding-block:36px}

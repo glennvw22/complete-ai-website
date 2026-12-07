@@ -120,6 +120,7 @@ def schrijf_schil_css():
 schrijf_schil_css()
 CSS_V, JS_V, SCAN_V, SCHIL_V = stempel("nieuw.css"), stempel("nieuw.js"), stempel("scan.js"), stempel("nieuw-schil.css")
 BEO_V = stempel("beoordeling.js")
+TUN_V = stempel("tunnel.js")
 
 ICON = {
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -297,7 +298,7 @@ CSP = ("default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; i
        "base-uri 'self'; object-src 'none'")
 
 
-def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=None, og_titel=None, robots="index, follow", form_extra=""):
+def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=None, og_titel=None, robots="index, follow", form_extra="", tunnel=False):
     csp = CSP.replace("form-action 'self' https://formsubmit.co;", "form-action 'self' https://formsubmit.co" + (" " + form_extra if form_extra else "") + ";")
     pad = "" if bestand == "index.html" else bestand
     url = f"{DOMEIN}/{pad}"
@@ -307,6 +308,8 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
     js = f'<script src="scan.js?v={SCAN_V}" defer></script>\n' if extra_js == "scan" else ""
     if extra_js == "beoordeling":
         js = f'<script src="beoordeling.js?v={BEO_V}" defer></script>\n'
+    if extra_js == "tunnel":
+        js = f'<script src="tunnel.js?v={TUN_V}" defer></script>\n'
     t = html.escape(titel, quote=True)
     o = html.escape(omschrijving, quote=True)
     ot = html.escape(og_titel or titel, quote=True)
@@ -344,11 +347,11 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
 <script src="nieuw.js?v={JS_V}" defer></script>
 {js}</head>
 <body>
-{kop(actief)}
+{(TUNNELKOP_ZONDER if tunnel == "bedankt" else TUNNELKOP) if tunnel else kop(actief)}
 <main id="inhoud">
 {inhoud}
 </main>
-{VOET}
+{TUNNELVOET if tunnel else VOET}
 </body>
 </html>
 """
@@ -921,6 +924,192 @@ def beoordelingspagina():
            "", inhoud, extra_js="beoordeling", robots="noindex, nofollow")
 
 
+# ═════════════════════════ TUNNEL (landingspagina) ═════════════════════════
+# 7-12-2026, Glenn: een tunnel voor de eigen website waar wie op een advertentie klikt op terechtkomt: een kop, een video, een korte uitleg,
+# en dan drie korte vragen met een kennismaking als doel. Opbouw gevolgd van een voorbeeld dat Glenn aanwees (video bovenaan, drie stappen,
+# wel of niet iets voor u, dan het formulier); alle teksten zijn eigen woorden en de aanpak is de onze. Geen menu, geen afleiding, niet in de
+# sitemap en noindex: de pagina is alleen bedoeld voor wie de link krijgt.
+# De video: zet in TUNNEL_VIDEO de bestandsnaam van Glenns opname (in deze map) zodra die er is; zolang die leeg is, speelt een rustige herhaling
+# van de demobeelden (tunnel-demo.mp4, gemaakt door ons, verzonnen gegevens).
+TUNNEL_VIDEO = None            # bijvoorbeeld "tunnel-video.mp4"; daarnaast "tunnel-video-poster.jpg"
+TUNNEL_DEMO = "tunnel-demo.mp4"
+TUNNEL_URL = "minder-kantoorwerk.html"
+TUNNEL_BEDANKT = "minder-kantoorwerk-bedankt.html"
+
+TUNNELKOP = f"""<a class="n-skip" href="#inhoud">Naar de inhoud</a>
+<header class="n-tkop" id="balk">
+  <div class="n-wrap">
+    <a class="n-merk" href="index.html" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
+    <div class="n-tkop-rechts">
+      <a class="n-tkop-tel" href="tel:{TEL_LINK}" aria-label="Bel {TEL}">{ic('tel')}<span>{TEL}</span></a>
+      <a class="n-knop n-knop-vol n-knop-klein" href="#aanvraag">Plan een gesprek</a>
+    </div>
+  </div>
+</header>"""
+
+TUNNELKOP_ZONDER = TUNNELKOP.replace('\n      <a class="n-knop n-knop-vol n-knop-klein" href="#aanvraag">Plan een gesprek</a>', "")
+
+TUNNELVOET = f"""<footer class="n-voet n-tvoet">
+  <div class="n-wrap">
+    <div class="n-slot">
+      <span>&copy; 2026 Complete AI</span>
+      <span>{ADRES_REGEL}</span>
+      <span>KvK {KVK}</span>
+      <span>btw-id {BTW_ID}</span>
+      <a href="privacy.html">Privacyverklaring</a>
+      <a href="voorwaarden.html">Algemene voorwaarden</a>
+    </div>
+  </div>
+</footer>"""
+
+
+def tunnelvideo():
+    if TUNNEL_VIDEO:
+        poster = TUNNEL_VIDEO.rsplit(".", 1)[0] + "-poster.jpg"
+        v = (f'<video controls preload="metadata" playsinline poster="{poster}" aria-label="Video: zo neemt Complete AI kantoorwerk over">'
+             f'<source src="{TUNNEL_VIDEO}" type="video/mp4"></video>')
+        noot = "Twee minuten, met geluid."
+    else:
+        v = (f'<video controls autoplay muted loop playsinline preload="auto" poster="tunnel-demo-poster.jpg" '
+             f'aria-label="Voorbeeld: een offerte, een bestellijst, een klantdossier en een factuur die klaarstaan">'
+             f'<source src="{TUNNEL_DEMO}" type="video/mp4"></video>')
+        noot = "Zo ziet het eruit. Een voorbeeld met verzonnen gegevens."
+    return f'<div class="n-tvideo">{v}</div><p class="n-tnoot">{noot}</p>'
+
+
+def tunnelpagina():
+    hero = f"""<section class="n-thero"><div class="n-wrap">
+  <span class="n-boven">Voor installatie-, bouw- en metaalbedrijven</span>
+  <h1>Uw offertes en facturen staan klaar. U controleert alleen nog.</h1>
+  <p class="n-lead">Wij nemen het kantoorwerk over dat elke week terugkomt: offertes opstellen, materiaal bestellen, facturen en herinneringen. Kijk in twee minuten hoe dat bij een bedrijf als het uwe werkt.</p>
+  {tunnelvideo()}
+  <div class="n-acties"><a class="n-knop n-knop-vol" href="#aanvraag">Ja, plan mijn gratis kennismaking</a></div>
+  <ul class="n-vink">
+    <li>{ic('check')}Een half uur, vrijblijvend</li>
+    <li>{ic('check')}Uw huidige software blijft in gebruik</li>
+    <li>{ic('check')}U geeft altijd zelf akkoord</li>
+  </ul>
+</div></section>"""
+
+    overnemen = f"""<section class="n-sec"><div class="n-wrap">
+{sectiekop("Wat wij overnemen", "Het werk dat nu na werktijd blijft liggen", "Vier terugkerende taken. U kiest waar u mee begint.")}
+<div class="n-raster n-twee">
+{kaart('doc', 'Offertes', 'Een aanvraag uit de mail of het formulier wordt een concept in uw eigen opmaak, met uren en materiaal uit uw eigen prijsboek.')}
+{kaart('kist', 'Materiaal bestellen', 'Na uw akkoord staat de bestellijst klaar, gesorteerd per leverancier. Er hoeft niets opnieuw overgetypt te worden.')}
+{kaart('factuur', 'Facturen en herinneringen', 'Van werkbon naar factuur, met controle op de wettelijke regels. Herinneringen staan op de juiste dag klaar.')}
+{kaart('klant', 'Klantdossier', 'Mail, WhatsApp, werkbonnen en afspraken staan per klant op één tijdlijn. Iedereen in het team leest hetzelfde.')}
+</div>
+</div></section>"""
+
+    stappen = f"""<section class="n-sec"><div class="n-wrap">
+{sectiekop("Zo gaat het", "In drie stappen van vraag naar werkende oplossing")}
+<div class="n-raster n-drie">
+<div class="n-kaart"><span class="n-tnr">01</span><h3>U beantwoordt drie korte vragen</h3><p>Dat kost een minuut. Daarna bellen wij u terug, binnen één werkdag, om een moment te kiezen.</p></div>
+<div class="n-kaart"><span class="n-tnr">02</span><h3>Wij lopen uw werkweek door</h3><p>In een half uur zoeken wij uit waar de uren blijven en laten wij zien wat wij kunnen overnemen. U hoort eerlijk ook als het niets voor u is.</p></div>
+<div class="n-kaart"><span class="n-tnr">03</span><h3>Past het, dan gaan wij aan de slag</h3><p>U ontvangt een offerte met vaste bedragen. Wij bouwen en leveren in delen op, zodat u snel iets in handen heeft.</p></div>
+</div>
+</div></section>"""
+
+    past = f"""<section class="n-sec"><div class="n-wrap">
+{sectiekop("Past het bij u?", "Voor wie wel en voor wie niet")}
+<div class="n-raster n-twee n-tpast">
+<div class="n-kaart"><h3>Wel iets voor u als</h3><ul class="n-tlijst">
+<li class="ja">{ic('check')}<span>u voor elke klus een offerte of calculatie maakt;</span></li>
+<li class="ja">{ic('check')}<span>hetzelfde kantoorwerk elke week terugkomt;</span></li>
+<li class="ja">{ic('check')}<span>u zelf wilt blijven controleren wat de deur uitgaat;</span></li>
+<li class="ja">{ic('check')}<span>u uw boekhoudpakket en agenda wilt houden.</span></li>
+</ul></div>
+<div class="n-kaart"><h3>Minder geschikt als</h3><ul class="n-tlijst">
+<li class="nee">{ic('kruis')}<span>u altijd hetzelfde vaste bedrag rekent zonder calculatie;</span></li>
+<li class="nee">{ic('kruis')}<span>u wilt dat alles zonder uw controle wordt verstuurd;</span></li>
+<li class="nee">{ic('kruis')}<span>u nauwelijks kantoorwerk heeft dat terugkomt.</span></li>
+</ul></div>
+</div>
+</div></section>"""
+
+    vragen = "".join(
+        f'<details class="n-vraag"><summary>{VRAGEN[i][0]}</summary><div class="n-antwoord">{VRAGEN[i][1]}</div></details>' for i in (0, 3, 4))
+    veelgesteld = f"""<section class="n-sec"><div class="n-wrap">
+{sectiekop("Vragen", "Wat u waarschijnlijk wilt weten")}
+<div class="n-vragen">{vragen}</div>
+</div></section>"""
+
+    opties = "".join(
+        f'<button type="button" class="n-opt" data-waarde="{w}" aria-pressed="false">{t}</button>'
+        for w, t in (("Installatiebedrijf", "Installatiebedrijf: elektra, water, warmte, airco of zonnepanelen"),
+                     ("Bouw of aannemer", "Bouw of aannemer"),
+                     ("Metaal of lasbedrijf", "Metaal of lasbedrijf"),
+                     ("Ander vakbedrijf", "Een ander vakbedrijf")))
+    chips = "".join(
+        f'<button type="button" class="n-chip" aria-pressed="false">{t}</button>'
+        for t in ("Offertes maken", "Materiaal uitzoeken en bestellen", "Facturen en herinneringen",
+                  "Klantgegevens terugzoeken", "Planning en afspraken", "Iets anders"))
+    aanvraag = f"""<section class="n-sec" id="aanvraag"><div class="n-wrap"><div class="n-tform">
+{sectiekop("Gratis kennismaking", "Plan uw kennismaking", "Drie korte vragen. Daarna bellen wij u terug, binnen één werkdag.")}
+<div class="n-formkaart">
+<form class="n-form" id="tunnelformulier" novalidate>
+  <input type="text" name="_honey" class="n-honing" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="soort" value=""><input type="hidden" name="tijd" value="">
+  <p class="n-tteller" aria-live="polite">Stap 1 van 3</p>
+  <div class="n-tvoortgang" aria-hidden="true"><i></i></div>
+  <fieldset class="n-tveld">
+    <legend>Wat voor bedrijf heeft u?</legend>
+    <p class="n-tuitleg">Eén keuze. Dan weten wij waar wij het gesprek mee beginnen.</p>
+    <div class="n-topties">{opties}</div>
+  </fieldset>
+  <fieldset class="n-tveld">
+    <legend>Waar gaat bij u de meeste tijd naartoe?</legend>
+    <p class="n-tuitleg">Kies wat past. Meerdere mag.</p>
+    <div class="n-chips">{chips}</div>
+    <div class="n-tacties"><button type="button" class="n-knop n-knop-vol n-tvolg" data-naar="2">Volgende</button><button type="button" class="n-tterug" data-naar="0">Terug</button></div>
+  </fieldset>
+  <fieldset class="n-tveld">
+    <legend>Waar mogen wij u bereiken?</legend>
+    <p class="n-tuitleg">Wij bellen u binnen één werkdag terug om een moment voor de kennismaking te kiezen.</p>
+    <div class="n-rij">
+      <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
+      <label>Bedrijfsnaam<input type="text" name="bedrijf" autocomplete="organization" required></label>
+    </div>
+    <div class="n-rij" style="margin-top:16px">
+      <label>Telefoonnummer<input type="tel" name="telefoon" autocomplete="tel" required></label>
+      <label>E-mail (optioneel)<input type="email" name="email" autocomplete="email"></label>
+    </div>
+    <div class="n-tacties"><button class="n-knop n-knop-vol" type="submit">Plan mijn gratis kennismaking</button><button type="button" class="n-tterug" data-naar="1">Terug</button></div>
+  </fieldset>
+  <p class="n-stand" role="status" hidden></p>
+  <p class="n-klein">Uw gegevens gebruiken wij alleen om contact op te nemen. Nooit doorverkocht, en nooit voor nieuwsbrieven zonder uw uitdrukkelijke toestemming. Liever bellen? <a href="tel:{TEL_LINK}">{TEL}</a>.</p>
+</form>
+<noscript><p class="n-klein">Dit formulier heeft JavaScript nodig. Bel ons op <a href="tel:{TEL_LINK}">{TEL}</a> of mail naar <a href="mailto:{MAIL}">{MAIL}</a>.</p></noscript>
+</div>
+</div></div></section>"""
+
+    inhoud = hero + overnemen + stappen + referentieband() + past + veelgesteld + aanvraag
+    pagina(TUNNEL_URL, "Minder kantoorwerk voor uw vakbedrijf | Complete AI",
+           "Offertes, bestellijsten en facturen die klaarstaan voordat u erom vraagt. Bekijk de video en plan een gratis kennismaking van een half uur.",
+           "", inhoud, extra_js="tunnel", robots="noindex, nofollow", tunnel=True)
+
+
+def tunnelbedankt():
+    stappen = f"""<section class="n-sec n-sec-kort"><div class="n-wrap">
+<div class="n-raster n-drie">
+<div class="n-kaart"><span class="n-tnr">01</span><h3>Wij bellen u terug</h3><p>Binnen één werkdag, op het nummer dat u opgaf. Wij kiezen samen een moment dat u past.</p></div>
+<div class="n-kaart"><span class="n-tnr">02</span><h3>Een half uur kennismaking</h3><p>Online of bij u op de zaak. U vertelt hoe uw week eruitziet, wij laten zien wat wij kunnen overnemen.</p></div>
+<div class="n-kaart"><span class="n-tnr">03</span><h3>Daarna beslist u</h3><p>Past het, dan ontvangt u een offerte met vaste bedragen. Past het niet, dan zeggen wij dat eerlijk.</p></div>
+</div></div></section>
+<section class="n-sec n-sec-kort"><div class="n-wrap">
+{sectiekop("Alvast", "Wilt u alvast iets doen?")}
+<div class="n-raster n-twee">
+{kaart('agenda', 'De tijdverlies-scan', 'Acht korte vragen. U ziet direct waar de tijd blijft en wat u er het eerst aan doet.', 'scan.html', 'Doe de scan')}
+{kaart('portaal', 'De app op naam van uw bedrijf', 'Bekijk hoe de app eruitziet met de naam en de kleuren van uw bedrijf.', 'voorbeeld.html', 'Bekijk het voorbeeld')}
+</div></div></section>"""
+    inhoud = paginakop("Aanvraag ontvangen", "Dank u. Wij bellen u binnen één werkdag.",
+                       "Wij hebben uw gegevens ontvangen. Hieronder leest u wat er nu gebeurt.") + stappen
+    pagina(TUNNEL_BEDANKT, "Dank u voor uw aanvraag | Complete AI",
+           "Uw aanvraag is ontvangen. Wij bellen u binnen één werkdag terug om een moment voor de kennismaking te kiezen.",
+           "", inhoud, robots="noindex, nofollow", tunnel="bedankt")
+
+
+
 # ═════════════════════════ OVER ONS ═════════════════════════
 
 def overonspagina():
@@ -1466,7 +1655,7 @@ def anker_inhoud():
 
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
-    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina()
+    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina(); tunnelpagina(); tunnelbedankt()
     klantenapppagina()  # 7-12-2026: in de nieuwe opmaak, dus niet meer via schil_wisselen
     for j in JURIDISCH:
         juridisch(j)
