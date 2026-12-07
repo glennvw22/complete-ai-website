@@ -393,6 +393,7 @@ def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=T
 # Schrijfwijze van de namen zoals in hun eigen documenten (niet de KBO-schrijfwijze zonder spatie).
 REFERENTIES = [
     {"id": "metaal", "naam": "Metaaltechniek Timmermans", "tag": "Metaalbedrijf · Vlaanderen",
+     "logo": "logo-metaaltechniek-timmermans.webp", "logo_b": 335, "logo_h": 294, "logo_bg": "donker",
      "intro": "Maatwerk in staal, rvs en aluminium: constructiewerk, leidingwerk, machinebouw en trapleuningen. Het bedrijf werkt van schets naar offerte, akkoord, materiaal en levering.",
      "kort": ["Een klantenapp met vijftien onderdelen, gekozen na een uitgebreide intake.",
               "Offerte, factuur en calculatie in de eigen, vaste opmaak.",
@@ -408,6 +409,7 @@ REFERENTIES = [
                    "Offertes en facturen staan steeds in dezelfde opmaak klaar, zonder dat iemand ze opnieuw opmaakt."],
      "onder": "Eerste klant van Complete AI, sinds september 2026."},
     {"id": "installatie", "naam": "Uiterst Groen Energietechniek", "tag": "Installatiebedrijf · Nederland",
+     "logo": "logo-uiterst-groen-energietechniek.webp", "logo_b": 752, "logo_h": 270, "logo_bg": "licht",
      "intro": "Levert en plaatst zonnepanelen, thuisbatterijen, warmtepompen, airco en laadpalen bij particulieren. De klantenapp is ingericht met de eigen kleuren en het eigen logo.",
      "kort": ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
               "Offertes met vaste bijlagen en betaalschema, online te tekenen door de klant.",
@@ -428,23 +430,32 @@ REFERENTIES = [
 REF_NAMEN = " en ".join(r["naam"] for r in REFERENTIES)
 
 
+def logobox(r, alt=True):
+    """Het eigen logo van de klant op een vlak dat bij dat logo past (wit voor Uiterst Groen, zwart voor Timmermans),
+    zodat het logo niet verandert en toch op de donkere pagina leesbaar blijft. Bestanden: logo-<naam>.webp in de
+    sitemap-map, uit het eigen logo van de klant (bijgesneden op de inhoud, niet aangepast)."""
+    a = f"Logo van {r['naam']}" if alt else ""
+    return (f'<span class="n-logo n-logo-{r["logo_bg"]}"><img src="{r["logo"]}" width="{r["logo_b"]}" height="{r["logo_h"]}" '
+            f'alt="{a}"></span>')
+
+
 def referentiekaart(r, volledig=True, link=False):
     """Eén klant als kaart. volledig=True: wat zij hebben en wat het verandert (resultaten.html).
     volledig=False: drie punten en een link (startpagina)."""
     lijstje = lambda xs: "<ul>" + "".join(f"<li>{ic('check')}<span>{x}</span></li>" for x in xs) + "</ul>"
     if volledig:
-        return (f'<div class="n-kaart n-case" id="{r["id"]}"><span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3><p>{r["intro"]}</p>'
+        return (f'<div class="n-kaart n-case" id="{r["id"]}">{logobox(r)}<span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3><p>{r["intro"]}</p>'
                 f'<p class="n-kleinkop">Wat zij al hebben</p>{lijstje(r["heeft"])}'
                 f'<p class="n-kleinkop">Wat het in hun werk verandert</p>{lijstje(r["verandert"])}'
                 f'<p class="n-let">{r["onder"]}</p></div>')
     meer = f'<a class="n-meer" href="resultaten.html#{r["id"]}">Bekijk wat er voor hen is ingericht{ic("pijl")}</a>' if link else ""
-    return (f'<div class="n-kaart n-case"><span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
+    return (f'<div class="n-kaart n-case">{logobox(r)}<span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
 
 
 def referentieband(kop="Al in gebruik bij", alt=False):
     """Smalle band met de twee namen, op de startpagina onder de hero en voor de oproep op de hoofdpagina's."""
     tegels = "".join(
-        f'<a class="n-ref" href="resultaten.html#{r["id"]}"><span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
+        f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
         for r in REFERENTIES)
     return f"""<section class="n-sec n-ref-sec{' n-sec-alt' if alt else ''}" aria-label="Referenties"><div class="n-wrap">
   <p class="n-ref-kop">{kop}</p>

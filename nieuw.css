@@ -551,3 +551,10 @@ a.n-kaart{text-decoration:none}
 .n-keuze:hover{border-color:var(--blauw-hel)}
 .n-keuze h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);letter-spacing:-.03em}
 .n-keuze .n-meer{font-size:1.02rem}
+
+/* ═════════ logo's van de referenties (7-12-2026): het eigen logo op een vlak dat bij dat logo past ═════════ */
+.n-logo{display:flex;align-items:center;justify-content:center;width:100%;height:150px;padding:16px 24px;border-radius:var(--r-m);overflow:hidden;flex:0 0 auto}
+.n-logo img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
+.n-logo-licht{background:#fff}
+.n-logo-donker{background:#000}
+.n-ref .n-logo{height:124px;margin-bottom:.5rem}
