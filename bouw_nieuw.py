@@ -89,10 +89,7 @@ def schrijf_schil_css():
     gidsen) laden dit naast stijl.css, zodat zij dezelfde kop en voet krijgen zonder dat de rest verschuift.
     Bron is nieuw.css zelf, zodat er één plek is waar kop en voet worden aangepast."""
     c = open(os.path.join(HIER, "nieuw.css"), encoding="utf-8").read()
-    # 7-12-2026: de losse tokens (breedte, lettertype, afrondingen) komen uit :root, de kleuren van kop en voet uit het donkere blok (dat staat er later in en wint).
-    root = re.search(r":root\{(.*?)\}", c, re.S).group(1)
-    donker = re.search(r"/\* donker:begin \*/\n[^{]*\{(.*?)\}\n/\* donker:end \*/", c, re.S).group(1)
-    tokens = root.rstrip().rstrip(";") + ";" + donker
+    tokens = re.search(r":root\{(.*?)\}", c, re.S).group(1)
     def stuk(van, tot):
         i = c.index(van)
         j = c.index(tot, i + len(van))

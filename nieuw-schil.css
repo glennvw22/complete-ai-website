@@ -1,33 +1,35 @@
 /* Gegenereerd door bouw_nieuw.py uit nieuw.css. Niet met de hand aanpassen. */
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400 700;font-display:swap;src:url("archivo.woff2") format("woff2")}
 .n-balk,.n-mobiel,.n-waas,.n-voet,.n-skip{
-  /* 7-12-2026, Glenn koos optie 4 (licht met nachtblauwe kop en voet): de pagina is licht, kop, hero en voet zijn nachtblauw. */
-  --void:#F6F8FC;
-  --vlak:#FFFFFF;
-  --vlak-2:#EDF2FB;
-  --lijn:#E0E7F3;
-  --lijn-op:#C9D4E8;
-  --inkt:#0B1730;
-  --inkt-zacht:#44516E;
-  --inkt-dim:#5B6885;
-  --blauw:#2563EB;
-  --blauw-hel:#1D4ED8;
-  --aqua:#0A7F74;
-  --goed:#0B7F58;
-  --fout:#C23B3B;
-  --aqua-rand:rgba(10,127,116,.4);
-  --blauw-rand:rgba(37,99,235,.5);
-  --goed-rand:rgba(11,127,88,.5);
-  --fout-rand:rgba(194,59,59,.5);
+  /* 7-12-2026, Glenn: de overgangen tussen licht en donker waren te heftig, "gewoon alles één kleur achtergrond, die blauw".
+     De hele site heeft één nachtblauwe achtergrond (--void). Geen lichte vlakken en geen aparte kop of voet in een andere kleur. */
+  --void:#0A1633;
+  --vlak:#102046;
+  --vlak-2:#16295A;
+  --lijn:#223664;
+  --lijn-op:#33498A;
+  --inkt:#F3F6FF;
+  --inkt-zacht:#B6C2E2;
+  --inkt-dim:#8E9CC4;
+  --blauw:#3B66F0;
+  --blauw-hel:#7BA3FF;
+  --aqua:#2FE6D1;
+  --goed:#2BD9A0;
+  --fout:#FF6B6B;
+  --aqua-rand:rgba(47,230,209,.4);
+  --blauw-rand:rgba(123,163,255,.55);
+  --goed-rand:rgba(43,217,160,.5);
+  --fout-rand:rgba(255,107,107,.5);
   --verloop:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
-  --verloop-tekst:linear-gradient(115deg,#2563EB 0%,#1D8FB5 55%,#0A8F83 100%);
+  --verloop-tekst:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
   --f:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   --r:24px;--r-m:18px;--r-s:14px;
   --breed:1180px;
   --rand:clamp(16px,4vw,32px);
   --sec:clamp(56px,7.5vw,100px);
-  --gat:20px;--void:#0A1633;--grond:#0A1633;--vlak:#102046;--vlak-2:#16295A;--vlak-hoog:#102046;--glas:rgba(16,32,70,.7);--lijn:#223664;--lijn-op:#33498A;--inkt:#F3F6FF;--inkt-zacht:#B6C2E2;--inkt-dim:#8E9CC4;--blauw:#3B66F0;--blauw-hel:#7BA3FF;--aqua:#2FE6D1;--goed:#2BD9A0;--fout:#FF6B6B;--gloed:rgba(61,109,255,.30);--aqua-rand:rgba(47,230,209,.4);--blauw-rand:rgba(123,163,255,.55);--goed-rand:var(--goed-rand);--fout-rand:var(--fout-rand);--verloop-tekst:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%)}
+  --gat:20px;
+}
 .n-balk,.n-balk *,.n-voet,.n-voet *,.n-mobiel,.n-mobiel *,.n-skip{box-sizing:border-box}
 .n-balk,.n-voet{font-family:var(--f);font-size:17px;line-height:1.62;color:var(--inkt);text-align:left}
 .n-voet{background:var(--void)}
