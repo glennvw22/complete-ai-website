@@ -89,7 +89,10 @@ def schrijf_schil_css():
     gidsen) laden dit naast stijl.css, zodat zij dezelfde kop en voet krijgen zonder dat de rest verschuift.
     Bron is nieuw.css zelf, zodat er één plek is waar kop en voet worden aangepast."""
     c = open(os.path.join(HIER, "nieuw.css"), encoding="utf-8").read()
-    tokens = re.search(r":root\{(.*?)\}", c, re.S).group(1)
+    # 7-12-2026: de losse tokens (breedte, lettertype, afrondingen) komen uit :root, de kleuren van kop en voet uit het donkere blok (dat staat er later in en wint).
+    root = re.search(r":root\{(.*?)\}", c, re.S).group(1)
+    donker = re.search(r"/\* donker:begin \*/\n[^{]*\{(.*?)\}\n/\* donker:end \*/", c, re.S).group(1)
+    tokens = root.rstrip().rstrip(";") + ";" + donker
     def stuk(van, tot):
         i = c.index(van)
         j = c.index(tot, i + len(van))
@@ -107,7 +110,7 @@ def schrijf_schil_css():
            + bereik + "{" + tokens + "}\n"
            ".n-balk,.n-balk *,.n-voet,.n-voet *,.n-mobiel,.n-mobiel *,.n-skip{box-sizing:border-box}\n"
            ".n-balk,.n-voet{font-family:var(--f);font-size:17px;line-height:1.62;color:var(--inkt);text-align:left}\n"
-           ".n-voet{background:none}\n"
+           ".n-voet{background:var(--void)}\n"
            ".n-balk a,.n-voet a,.n-mobiel a{color:inherit}\n"
            ".n-balk ul,.n-voet ul,.n-mobiel ul{list-style:none;margin:0;padding:0}\n"
            ".n-balk p,.n-voet p,.n-mobiel p{margin:0}\n"
@@ -322,7 +325,7 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
 <meta name="description" content="{o}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#06070C">
+<meta name="theme-color" content="#0A1633">
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">

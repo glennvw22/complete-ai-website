@@ -365,7 +365,7 @@ def _render(p):
 <meta name="description" content="{html.escape(p['beschrijving'])}">
 <link rel="canonical" href="{DOMEIN}/{p['bestand']}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#06070C">
+<meta name="theme-color" content="#0A1633">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; form-action 'self' https://formsubmit.co; connect-src 'self' https://complete-ai-production.up.railway.app; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -459,7 +459,7 @@ def bouw_404():
 <title>Pagina niet gevonden | Complete AI</title>
 <meta name="description" content="Deze pagina bestaat niet (meer). Kies hieronder een dienst of ga terug naar de homepage van Complete AI.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#06070C">
+<meta name="theme-color" content="#0A1633">
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stijl.css?v={CSS_V}">
 <link rel="stylesheet" href="/nieuw-schil.css?v={nieuw.SCHIL_V}">

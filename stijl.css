@@ -19,24 +19,26 @@
 }
 
 :root{
-  --void:#06070C;
-  --grond:#06070C;   /* gelijk aan --void: overal dezelfde achtergrond */
-  --vlak:#0E1119;
-  --vlak-hoog:#0E1119;   /* gelijk aan --vlak: één enkele vlaktint */
-  --glas:rgba(20,24,38,.62);
+  /* 7-12-2026: licht met nachtblauwe kop en voet (zie nieuw.css) */
+  --void:#F6F8FC;
+  --grond:#F6F8FC;
+  --vlak:#FFFFFF;
+  --vlak-hoog:#FFFFFF;
+  --glas:rgba(255,255,255,.8);
 
-  --inkt:#EEF1F8;
-  --inkt-zacht:#8D95AA;
-  --inkt-dim:#5A6278;
+  --inkt:#0B1730;
+  --inkt-zacht:#44516E;
+  --inkt-dim:#5B6885;
 
-  --lijn:#1A2030;
-  --lijn-op:#28304a;
+  --lijn:#E0E7F3;
+  --lijn-op:#C9D4E8;
 
-  --blauw:#3D6DFF;
-  --blauw-hel:#6B92FF;
-  --aqua:#25D8C4;
+  --blauw:#2563EB;
+  --blauw-hel:#1D4ED8;
+  --aqua:#0A7F74;
   --verloop:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
-  --gloed:rgba(61,109,255,.30);
+  --verloop-tekst:linear-gradient(115deg,#2563EB 0%,#1D8FB5 55%,#0A8F83 100%);
+  --gloed:rgba(37,99,235,.22);
 
   --f-kop:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-tekst:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -93,7 +95,7 @@ img{max-width:100%;display:block}
   transform:translateX(-120%);transition:transform .7s ease}
 .knop-vol:hover::after{transform:translateX(120%)}
 .knop-lijn{border-color:var(--lijn-op);color:var(--inkt);background:rgba(255,255,255,.02)}
-.knop-lijn:hover{border-color:var(--blauw-hel);color:#fff;transform:translateY(-2px);
+.knop-lijn:hover{border-color:var(--blauw-hel);color:var(--inkt);transform:translateY(-2px);
   box-shadow:0 10px 28px -14px var(--gloed)}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:var(--r)}
 
@@ -133,7 +135,7 @@ img{max-width:100%;display:block}
 
 .hero h1{font-size:clamp(2.15rem,1.15rem + 3.1vw,3.5rem);font-weight:700;margin:1.6rem 0 0;
   letter-spacing:-.03em;line-height:1.02}
-.hero h1 .glans{background:var(--verloop);-webkit-background-clip:text;background-clip:text;
+.hero h1 .glans{background:var(--verloop-tekst);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent}
 .hero .lead{font-size:clamp(1.08rem,1rem + .5vw,1.32rem);color:var(--inkt-zacht);
   max-width:42ch;margin-top:1.7rem}
@@ -164,7 +166,7 @@ img{max-width:100%;display:block}
   color:var(--inkt-dim);letter-spacing:.06em}
 .stroom{min-height:300px;padding:.35rem 0}
 .regel{display:grid;grid-template-columns:54px 1fr 20px;align-items:center;gap:.9rem;
-  padding:.78rem 1.25rem;border-bottom:1px solid rgba(26,32,48,.7);
+  padding:.78rem 1.25rem;border-bottom:1px solid var(--lijn);
   opacity:0;transform:translateY(8px);
   transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .regel:last-child{border-bottom:0}
@@ -445,12 +447,14 @@ footer{border-top:1px solid var(--lijn);padding:3.5rem 0;font-size:.9rem;
 .kruimels span{color:var(--inkt-dim)}
 
 /* ── kop van een onderpagina ── */
-.paginakop{padding:clamp(2rem,4vw,3.2rem) 0 clamp(2.5rem,5vw,4rem);position:relative}
+.paginakop{padding:clamp(2rem,4vw,3.2rem) 0 clamp(2.5rem,5vw,4rem);position:relative;background:var(--void);color:var(--inkt)}
+/* donker */
+.paginakop{--void:#0A1633;--grond:#0A1633;--vlak:#102046;--vlak-2:#16295A;--vlak-hoog:#102046;--glas:rgba(16,32,70,.7);--lijn:#223664;--lijn-op:#33498A;--inkt:#F3F6FF;--inkt-zacht:#B6C2E2;--inkt-dim:#8E9CC4;--blauw:#3D6DFF;--blauw-hel:#7BA3FF;--aqua:#2FE6D1;--goed:#2BD9A0;--fout:#FF6B6B;--gloed:rgba(61,109,255,.30);--aqua-rand:rgba(47,230,209,.4);--blauw-rand:rgba(123,163,255,.55);--goed-rand:rgba(43,217,160,.5);--fout-rand:rgba(255,107,107,.5);--verloop-tekst:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%)}
 
 .paginakop .wrap{position:relative;z-index:1}
 .paginakop h1{font-size:clamp(2rem,1.25rem + 2.5vw,3.05rem);font-weight:700;margin-top:1.2rem;
   letter-spacing:-.042em;max-width:19ch}
-.paginakop h1 .glans{background:var(--verloop);-webkit-background-clip:text;background-clip:text;
+.paginakop h1 .glans{background:var(--verloop-tekst);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent}
 .paginakop .lead{font-size:clamp(1.05rem,1rem + .45vw,1.25rem);color:var(--inkt-zacht);
   max-width:56ch;margin-top:1.4rem}
@@ -488,13 +492,13 @@ footer{border-top:1px solid var(--lijn);padding:3.5rem 0;font-size:.9rem;
 
 /* ── wat het niet doet ── */
 .eerlijk{background:transparent;
-  border:1px solid var(--lijn);border-left:3px solid #E0975B;border-radius:var(--r);
+  border:1px solid var(--lijn);border-left:3px solid #B05A1A;border-radius:var(--r);
   padding:1.5rem 1.6rem;margin-top:2.4rem}
 .eerlijk h3{font-size:1.12rem;font-weight:600;margin-bottom:.7rem}
 .eerlijk p{color:var(--inkt-zacht);font-size:.96rem}
 .eerlijk ul{list-style:none;padding:0;margin:.9rem 0 0;display:flex;flex-direction:column;gap:.5rem}
 .eerlijk li{display:flex;gap:.7rem;font-size:.95rem;color:var(--inkt-zacht);line-height:1.55}
-.eerlijk li::before{content:"—";color:#E0975B;flex:none}
+.eerlijk li::before{content:"—";color:#B05A1A;flex:none}
 
 /* ── afsluitend blok ── */
 .slotblok{background:transparent;
@@ -530,11 +534,11 @@ footer{border-top:1px solid var(--lijn);padding:3.5rem 0;font-size:.9rem;
 .voor-na > div{background:var(--vlak);border:1px solid var(--lijn);border-radius:var(--r);padding:1.5rem 1.6rem}
 .voor-na h3{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
   margin-bottom:.9rem;font-weight:500}
-.voor-na .was h3{color:#E0975B}
+.voor-na .was h3{color:#B05A1A}
 .voor-na .nu h3{color:var(--aqua)}
 .voor-na ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
 .voor-na li{font-size:.95rem;color:var(--inkt-zacht);line-height:1.55;display:flex;gap:.65rem}
-.voor-na .was li::before{content:"×";color:#E0975B;flex:none;font-weight:600}
+.voor-na .was li::before{content:"×";color:#B05A1A;flex:none;font-weight:600}
 .voor-na .nu li::before{content:"✓";color:var(--aqua);flex:none;font-weight:600}
 
 /* doorlink onderaan een dienstkaart op de homepage */
@@ -678,7 +682,7 @@ body.menu-open{overflow:hidden}
 .formstand{margin-top:.9rem;padding:.85rem 1rem;border-radius:var(--r);font-size:.92rem;line-height:1.55;
   border:1px solid var(--lijn-op);background:transparent;color:var(--inkt-zacht)}
 .formstand.goed{border-color:var(--aqua);color:var(--inkt)}
-.formstand.mis{border-color:#E0975B;color:var(--inkt)}
+.formstand.mis{border-color:#B05A1A;color:var(--inkt)}
 .formstand a{color:var(--blauw-hel);font-weight:600}
 
 /* ── lopende tekst voor gidsen en diepgang ─────────── */
@@ -708,7 +712,7 @@ body.menu-open{overflow:hidden}
 .reken{max-width:640px;display:flex;flex-direction:column;gap:1.1rem;margin-top:2rem}
 .rekenuitkomst{max-width:640px;margin-top:1.6rem;border:1px solid var(--lijn-op);border-left:2px solid var(--aqua);border-radius:var(--r);padding:1.3rem 1.5rem}
 .rekenuitkomst[hidden]{display:none}
-.rekenuitkomst.mis{border-left-color:#E0975B}
+.rekenuitkomst.mis{border-left-color:#B05A1A}
 .rekenuitkomst .groot{font-family:var(--f-kop);font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);font-weight:700;letter-spacing:-.04em;color:var(--inkt);line-height:1.1}
 .rekenuitkomst p{color:var(--inkt-zacht);margin:.6rem 0 0;font-size:.97rem}
 .rekenstappen{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-direction:column;gap:.55rem;color:var(--inkt-zacht);font-size:.95rem}
@@ -726,7 +730,7 @@ body.menu-open{overflow:hidden}
 :root{--r:24px;--r-m:18px;--r-s:14px;--v:clamp(2.8rem,6vw,4.6rem)}
 
 /* koppen met karakter */
-.glans{background:var(--verloop);-webkit-background-clip:text;background-clip:text;
+.glans{background:var(--verloop-tekst);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent}
 .hero h1{font-size:clamp(2.1rem,1.1rem + 3vw,3.5rem);line-height:1.02;letter-spacing:-.04em}
 .sectiekop{max-width:62ch}
@@ -850,7 +854,7 @@ summary{padding:1.3rem 3.2rem 1.3rem 1.5rem}
 .tab:hover{color:var(--inkt)}
 .tab[aria-selected="true"]{background:var(--verloop);color:#04060E}
 .formuitleg{color:var(--inkt-zacht);font-size:.97rem;margin:0 0 1rem;max-width:52ch}
-.formkolom form{background:rgba(6,7,12,.55)}
+.formkolom form{background:var(--vlak)}
 
 /* voet: vier kolommen */
 .voet ul{gap:.5rem}
