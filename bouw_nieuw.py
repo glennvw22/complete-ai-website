@@ -5,7 +5,8 @@ Kop, voet en onderdelen staan hier één keer. Draaien, in de map site/:
     python3 bouw-nieuw.py
 
 Schrijft: index.html, oplossingen.html, werkwijze.html, resultaten.html,
-scan.html, voorbeeld.html, kantoorbarometer.html, partners.html, beoordeling.html en over-ons.html. De bestaande dienstpagina's en gidsen worden door
+scan.html, voorbeeld.html, kantoorbarometer.html, partners.html, beoordeling.html, over-ons.html en
+(sinds 7-12-2026) klantenapp.html. De bestaande dienstpagina's en gidsen worden door
 bouw-paginas.py gebouwd en gebruiken dezelfde kop en voet (zie KOP en VOET).
 
 Regels uit de kluis die hier gelden:
@@ -142,6 +143,8 @@ ICON = {
     "koppel": '<path d="M9.5 14.5l5-5M8 11l-2 2a3.5 3.5 0 005 5l2-2M16 13l2-2a3.5 3.5 0 00-5-5l-2 2"/>',
     "oog": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
     "tijdlijn": '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M10 6h9M10 18h9M10 12h6"/>',
+    "mobiel": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    "scherm": '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
 }
 
 
@@ -236,7 +239,7 @@ VOET = f"""<footer class="n-voet">
       </div>
       <div>
         <p class="n-voetkop">Kennis</p>
-        <ul>
+        <ul class="n-voetkennis">
           <li><a href="wat-kost-automatisering.html">Wat kost automatisering</a></li>
           <li><a href="offertes-automatiseren.html">Offertes automatiseren</a></li>
           <li><a href="facturen-automatisch-versturen.html">Facturen automatisch versturen</a></li>
@@ -254,6 +257,7 @@ VOET = f"""<footer class="n-voet">
           <li><a href="ai-voor-bouw-en-installatie.html">AI voor bouw en installatie</a></li>
           <li><a href="ai-voor-garagebedrijven.html">AI voor garagebedrijven</a></li>
           <li><a href="gemiste-oproepen-berekenen.html">Rekentool: gemiste oproepen</a></li>
+          <li class="n-alleen-mobiel"><a href="gidsen.html">Alle artikelen en tools</a></li>
         </ul>
       </div>
       <div>
@@ -359,8 +363,9 @@ def sectiekop(boven, h2, p=""):
 def kaart(icoon, titel, tekst, link=None, linktekst="Meer lezen", sectie_id=""):
     i = f' id="{sectie_id}"' if sectie_id else ""
     if link:
+        # De linktekst staat in een eigen span: in een raster met n-rijen valt die op de telefoon weg en blijft alleen de pijl.
         return (f'<a class="n-kaart" href="{link}"{i}><span class="n-ico">{ic(icoon)}</span><h3>{titel}</h3><p>{tekst}</p>'
-                f'<span class="n-meer">{linktekst}{ic("pijl")}</span></a>')
+                f'<span class="n-meer"><span class="n-meer-tekst">{linktekst}</span>{ic("pijl")}</span></a>')
     return f'<div class="n-kaart"{i}><span class="n-ico">{ic(icoon)}</span><h3>{titel}</h3><p>{tekst}</p></div>'
 
 
@@ -368,11 +373,12 @@ def lijst(items):
     return '<ul class="n-lijst">' + "".join(f"<li>{ic('check')}<span>{x}</span></li>" for x in items) + "</ul>"
 
 
-def oproep(titel="Zullen we een keer kennismaken?", tekst=None, extra_knop=True):
-    tekst = tekst or ("Wij kijken samen hoe het werk nu loopt en waar tijd verloren gaat. "
-                      "Daarna weet u of automatisering iets is voor uw bedrijf. Ook als dat niet zo is.")
+def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=True, alt=False):
+    # 7-12-2026: eigen tekst. De vorige titel en zin stonden bijna woordelijk op de site van een concurrent.
+    tekst = tekst or ("In één gesprek lopen wij samen uw werkweek door. "
+                      "U hoort eerlijk welk werk wij kunnen overnemen, en wat u beter zelf blijft doen.")
     knop2 = ('<a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a>') if extra_knop else ""
-    return f"""<section class="n-sec"><div class="n-wrap"><div class="n-oproep">
+    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}"><div class="n-wrap"><div class="n-oproep">
   <div class="n-streep"></div>
   <h2>{titel}</h2>
   <p>{tekst}</p>
@@ -435,12 +441,12 @@ def referentiekaart(r, volledig=True, link=False):
     return (f'<div class="n-kaart n-case"><span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
 
 
-def referentieband(kop="Al in gebruik bij"):
+def referentieband(kop="Al in gebruik bij", alt=False):
     """Smalle band met de twee namen, op de startpagina onder de hero en voor de oproep op de hoofdpagina's."""
     tegels = "".join(
         f'<a class="n-ref" href="resultaten.html#{r["id"]}"><span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
         for r in REFERENTIES)
-    return f"""<section class="n-sec n-ref-sec" aria-label="Referenties"><div class="n-wrap">
+    return f"""<section class="n-sec n-ref-sec{' n-sec-alt' if alt else ''}" aria-label="Referenties"><div class="n-wrap">
   <p class="n-ref-kop">{kop}</p>
   <div class="n-ref-rij">{tegels}</div>
   <p class="n-ref-link"><a href="resultaten.html#referenties">Lees wat er voor hen is ingericht{ic('pijl')}</a></p>
@@ -489,12 +495,12 @@ FORMULIER = f"""<form class="n-form" id="contactformulier" data-verzend data-ond
 </form>"""
 
 
-def contactblok():
-    return f"""<section class="n-sec" id="contact"><div class="n-wrap"><div class="n-contact">
+def contactblok(alt=False):
+    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}" id="contact"><div class="n-wrap"><div class="n-contact">
   <div class="n-contact-tekst">
     <span class="n-boven">Contact</span>
-    <h2>Ontdek eerst waar uw team tijd verliest</h2>
-    <p>Laat uw gegevens achter. Wij bellen u binnen één werkdag terug en plannen een kennismaking, per videogesprek of bij u op locatie.</p>
+    <h2>Vertel ons waar het werk blijft liggen</h2>
+    <p>Vul het formulier in of bel zelf. U wordt binnen één werkdag teruggebeld. Samen kiezen wij dan een moment voor de kennismaking, online of bij u op de zaak.</p>
     <div class="n-gegevens">
       <a href="tel:{TEL_LINK}">{ic('tel')}{TEL}</a>
       <a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a>
@@ -504,20 +510,22 @@ def contactblok():
 </div></div></section>"""
 
 
+# 7-12-2026: de eerste vijf vragen en antwoorden zijn opnieuw geschreven. De vorige stonden bijna woordelijk op de site van een concurrent.
 VRAGEN = [
-    ("Moeten wij onze huidige software vervangen?",
-     "<p>Nee. De assistent werkt bovenop wat u nu gebruikt. Waar uw systeem het toelaat, koppelen wij direct. Anders automatiseren wij de stappen eromheen.</p>"
-     "<p>Wilt u liever alles in één systeem? Dat kan ook, in onze eigen klantenapp.</p>"),
-    ("Kost het niet veel tijd en moeite om dit in te voeren?",
-     "<p>Wij bouwen en richten in. U levert gegevens aan via een vragenlijst in uw eigen portaal en kijkt het resultaat na. Wij bouwen in fasen, zodat er gaandeweg iets staat.</p>"
-     "<p>Een website staat binnen één tot twee weken live, automatiseringen binnen enkele werkdagen en de AI-telefonist binnen twee weken.</p>"),
-    ("Hoeveel tijd kan mijn bedrijf besparen?",
-     "<p>Dat verschilt per bedrijf. Wij noemen vooraf geen percentage, want dat zou een gok zijn.</p>"
-     "<p>In de intake vult u zelf in hoe vaak een taak voorkomt en hoeveel minuten die kost. Na dertig dagen meten wij opnieuw met dezelfde getallen. Wilt u nu al een eerste beeld? Doe de <a href=\"scan.html\">tijdverlies-scan</a>.</p>"),
-    ("Wat als mijn medewerkers niet technisch zijn?",
-     "<p>Daar bouwen wij voor. Uw medewerkers werken in een overzichtelijk scherm en doen vooral één ding: nakijken en goedkeuren. Wij leggen het uit aan iedereen die ermee werkt.</p>"),
-    ("Wat kost het om onze processen te automatiseren?",
-     "<p>Dat hangt af van wat u kiest. Wij noemen geen bedragen voordat wij uw situatie kennen. Na de kennismaking krijgt u een offerte met vaste bedragen, zonder verrassingen. De looptijd staat vooraf in die offerte.</p>"),
+    ("Kunnen wij ons boekhoudpakket en onze agenda gewoon houden?",
+     "<p>Ja. Wij sluiten aan op de software die u al gebruikt. Heeft uw pakket een koppeling, dan gebruiken wij die. Heeft het die niet, dan doet de assistent het werk ervoor en erna.</p>"
+     "<p>Werkt u liever in één omgeving voor alles? Dan kunt u overstappen op onze eigen klantenapp.</p>"),
+    ("Hoeveel werk heeft u zelf aan de invoering?",
+     "<p>Weinig. Het bouwen en inrichten doen wij. U beantwoordt een vragenlijst in uw eigen portaal en kijkt na wat wij opleveren. Wij leveren in delen op, zodat u snel iets in handen heeft.</p>"
+     "<p>Een website is binnen één tot twee weken live, een automatisering binnen enkele werkdagen en de AI-telefonist binnen twee weken.</p>"),
+    ("Wat levert het mij op aan tijd?",
+     "<p>Dat weten wij pas als wij uw werk kennen. Daarom beloven wij vooraf niets.</p>"
+     "<p>Bij de intake schrijft u zelf op hoe vaak een taak voorkomt en hoe lang die duurt. Na dertig dagen stellen wij dezelfde vragen opnieuw en ziet u het verschil in uw eigen cijfers. Een eerste indruk krijgt u met de <a href=\"scan.html\">tijdverlies-scan</a>.</p>"),
+    ("Moet mijn personeel handig zijn met computers?",
+     "<p>Nee. Wie een mail kan lezen, kan ermee werken. Het scherm toont wat klaarstaat en vraagt of het klopt. Wij leggen het persoonlijk uit aan iedereen die ermee gaat werken.</p>"),
+    ("Waar hangt de prijs van af?",
+     "<p>Van de onderdelen die u kiest en van wat er gekoppeld moet worden. Een bedrag noemen wij pas als wij uw situatie kennen.</p>"
+     "<p>Na de kennismaking ontvangt u een offerte met vaste bedragen. Ook de looptijd staat erin, zodat u vooraf weet waar u aan toe bent.</p>"),
     ("Wat als de AI-telefonist iets verkeerd doet?",
      "<p>U bepaalt vooraf wat hij zelfstandig afhandelt en wat altijd naar u wordt doorgeschakeld. Van elk gesprek is een transcript terug te lezen, en de eerste weken kijken wij mee en sturen wij bij.</p>"),
     ("Hoe is de gegevensbeveiliging geregeld, en hoe zit het met de AVG?",
@@ -525,10 +533,10 @@ VRAGEN = [
 ]
 
 
-def vragenblok(kop_tekst="Veelgestelde vragen", intro=""):
+def vragenblok(kop_tekst="Veelgestelde vragen", intro="", alt=False):
     items = "".join(
         f'<details class="n-vraag"><summary>{q}</summary><div class="n-antwoord">{a}</div></details>' for q, a in VRAGEN)
-    return f"""<section class="n-sec" id="vragen"><div class="n-wrap">
+    return f"""<section class="n-sec{' n-sec-alt' if alt else ''}" id="vragen"><div class="n-wrap">
 {sectiekop("Vragen", kop_tekst, intro)}
 <div class="n-vragen">{items}</div>
 </div></section>"""
@@ -550,7 +558,7 @@ PERSOON = {
 
 ORGANISATIE = {
     "@type": ["Organization", "ProfessionalService"], "@id": f"{DOMEIN}/#organisatie",
-    "name": "Complete AI", "legalName": BEDRIJF["officiele_naam"], "url": f"{DOMEIN}/", "logo": f"{DOMEIN}/favicon-512.png",
+    "name": "Complete AI", "alternateName": ["CompleteAI", "Complete-AI"], "legalName": BEDRIJF["officiele_naam"], "url": f"{DOMEIN}/", "logo": f"{DOMEIN}/favicon-512.png",
     "image": f"{DOMEIN}/og-complete-ai.jpg", "email": MAIL, "telephone": TEL_LINK,
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": KVK},
     "vatID": BTW_ID,
@@ -568,27 +576,34 @@ if BEDRIJF.get("profielen"):
 
 # ═════════════════════════ STARTPAGINA ═════════════════════════
 
+def tekstlink(href, tekst):
+    """Kleine link met pijl onder een rij knoppen (7-12-2026). Op de telefoon is het tikvlak minstens 44 px hoog."""
+    return f'<p class="n-tekstlink"><a href="{href}">{tekst}{ic("pijl")}</a></p>'
+
+
 def startpagina():
-    hero_mock = mock("Conceptofferte klaargezet", "Aanvraag 1047 · cv-ketel vervangen", "Klaar ter controle",
+    # 7-12-2026: eigen voorbeeld in de hero. Het vorige (aanvraag uitgelezen, calculatie gemaakt, materiaal klaargezet, klaar ter controle)
+    # stond vrijwel gelijk op de site van een concurrent. Dit laat de breedte zien: offerte, telefoon en factuur.
+    hero_mock = mock("Klaar voor uw akkoord", "Voorbeeld van een dinsdagmiddag", "Wacht op u",
         '<ul class="n-stap-rij">'
-        f'<li>{ic("check")}Aanvraag uit de mail uitgelezen</li>'
-        f'<li>{ic("check")}Calculatie gemaakt met uw prijzen</li>'
-        f'<li>{ic("check")}Materiaallijst klaargezet</li>'
-        f'<li class="n-nu">{ic("oog")}U kijkt na en verstuurt</li></ul>',
+        f'<li>{ic("doc")}Twee aanvragen uit de mail staan als concept klaar</li>'
+        f'<li>{ic("tel")}Een telefoontje tijdens de klus is beantwoord en genoteerd</li>'
+        f'<li>{ic("factuur")}Een herinnering voor een open factuur ligt klaar</li>'
+        f'<li class="n-nu">{ic("oog")}U leest het na en geeft akkoord</li></ul>',
         "Voorbeeld met verzonnen gegevens.")
 
     hero = f"""<section class="n-hero"><div class="n-wrap">
   <div class="n-hero-tekst">
     <span class="n-boven">Voor installatie-, bouw- en metaalbedrijven</span>
     <h1>Laat het terugkerende kantoorwerk <span class="n-glans">zichzelf doen</span></h1>
-    <p class="n-lead">Complete AI bouwt automatisering voor bedrijven: assistenten die offertes klaarzetten, de administratie bijwerken en de telefoon en WhatsApp opvangen. U controleert. Wij zorgen dat het draait.</p>
+    <p class="n-lead">Complete AI bouwt automatisering voor bedrijven: assistenten die offertes klaarzetten, de administratie bijwerken en de telefoon en WhatsApp opvangen. U geeft akkoord. Wij zorgen dat het draait.</p>
     <div class="n-acties">
       <a class="n-knop n-knop-vol" href="#contact">Plan een kennismaking</a>
-      <a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a>
       <a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a>
     </div>
+    {tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf")}
     <ul class="n-vink">
-      <li>{ic('check')}Werkt bovenop uw huidige systemen</li>
+      <li>{ic('check')}Uw huidige software blijft in gebruik</li>
       <li>{ic('check')}U keurt alles goed voordat het de deur uitgaat</li>
       <li>{ic('check')}Eén vast aanspreekpunt</li>
     </ul>
@@ -604,63 +619,65 @@ def startpagina():
         ("factuur", "Facturen die blijven liggen", "Een werkbon wordt pas dagen later een factuur en een betaalherinnering wordt vergeten."),
         ("maan", "Avondwerk", "Wat overdag blijft liggen, doet de eigenaar 's avonds of in het weekend."),
     ]
-    probleem = f"""<section class="n-sec n-verlies" id="probleem"><div class="n-wrap">
-{sectiekop("Het probleem", "Uw team verliest elke dag tijd aan werk dat niets oplevert",
- "Aan overtypen, zoeken en nabellen. Daardoor blijft er minder tijd over voor de klus zelf, terwijl nieuw personeel moeilijk te vinden is.")}
+    probleem = f"""<section class="n-sec n-sec-alt n-verlies" id="probleem"><div class="n-wrap">
+{sectiekop("Het probleem", "Het vakwerk loopt. Het kantoorwerk blijft liggen.",
+ "Een aanvraag overtypen, een prijs narekenen, een klant terugbellen. Elk klusje is klein. Samen kosten ze elke week uren die u nergens kunt factureren.")}
 <div class="n-raster n-drie">{"".join(kaart(i, t, x) for i, t, x in verlies)}</div>
 </div></section>"""
 
     over = f"""<section class="n-sec" id="over-ons"><div class="n-wrap"><div class="n-over">
-  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
+  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 240px, 380px" width="880" height="1322" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
   <div class="n-over-tekst">
     <span class="n-boven">Over Complete AI</span>
     <h2>Wij nemen het terugkerende werk over. U houdt de controle.</h2>
-    <p>Een AI-medewerker is software die een vaste taak uitvoert, net als een collega. Hij werkt bovenop uw huidige systemen, maakt geen pauze en wordt door u of uw team gecontroleerd.</p>
+    <p>Onze assistenten zijn programma's met één vaste taak, zoals een aanvraag uitlezen of een factuur opstellen. Ze draaien mee in de software die u al gebruikt, ook 's avonds en in het weekend. Niets gaat naar een klant voordat u of uw team het heeft gezien.</p>
     <p>Wij beginnen bij werk dat elke week terugkomt, een vaste volgorde heeft en een uitkomst geeft die u kunt nakijken. De klantenapp die wij daarvoor bouwen is in gebruik bij {REF_NAMEN}.</p>
     <div class="n-acties"><a class="n-knop n-knop-lijn" href="over-ons.html">Lees meer over ons</a></div>
   </div>
 </div></div></section>"""
 
+    # 7-12-2026: titels, teksten, de twee regels eronder en de voorbeelden zijn opnieuw geschreven. De vorige stonden bijna woordelijk
+    # op de site van een concurrent. De ankers #offertes, #materiaal en #dossier blijven, andere pagina's linken ernaar.
     flag_a = f"""<div class="n-oplossing" id="offertes">
   <div class="n-oplossing-tekst">
     <span class="n-nr">01 · Offertes</span>
-    <h3>Van aanvraag naar offerte, zonder overtypen</h3>
-    <p class="n-t">De assistent leest de aanvraag uit, rekent met uw eigen prijzen en zet een conceptofferte klaar. U kijkt na en verstuurt.</p>
+    <h3>De offerte staat klaar voordat de klant terugbelt</h3>
+    <p class="n-t">Een aanvraag uit de mail of het webformulier wordt meteen een concept. Uren en materiaal komen uit uw eigen prijsboek. U past aan wat nodig is en verstuurt.</p>
     <div class="n-nunu">
-      <div><small>Nu</small><p>Aanvragen overtypen en rekenen, terwijl de klant wacht</p></div>
-      <div class="n-met"><small>Met Complete AI</small><p>De offerte staat klaar, u controleert en verstuurt</p></div>
+      <div><small>Zo gaat het nu</small><p>De klant wacht dagen op een prijs en vraagt intussen elders</p></div>
+      <div class="n-met"><small>Zo gaat het straks</small><p>Een offerte in uw eigen opmaak, klaar om na te kijken</p></div>
     </div>
   </div>
-  <div class="n-oplossing-beeld">{mock("Conceptofferte", "Aanvraag 1047 · cv-ketel vervangen", "Klaar ter controle",
-      regels([("Cv-ketel vervangen", "1 stuk"), ("Leidingwerk en montage", "6 uur"), ("Materiaal", "12 regels")], ("Totaal excl. btw", "berekend")),
+  <div class="n-oplossing-beeld">{mock("Offerte in concept", "Airco in twee slaapkamers · uit het webformulier", "Wacht op u",
+      regels([("Binnenunit", "2 stuks"), ("Buitenunit met muursteun", "1 stuk"), ("Leidingtracé en boorwerk", "5 uur")], ("Prijzen", "uit uw prijsboek")),
       "Voorbeeld met verzonnen gegevens.")}</div>
 </div>"""
     flag_b = f"""<div class="n-oplossing n-om" id="materiaal">
   <div class="n-oplossing-tekst">
     <span class="n-nr">02 · Materiaal</span>
-    <h3>Het juiste materiaal mee naar de klus</h3>
-    <p class="n-t">Uit de offerte stelt de assistent een materiaallijst op, per leverancier gegroepeerd. U keurt goed, daarna gaat de bestelling als mail naar de leverancier.</p>
+    <h3>Geen tweede rit naar de groothandel</h3>
+    <p class="n-t">Elke regel uit de goedgekeurde offerte komt op een bestellijst, gesorteerd per leverancier. Na uw akkoord gaat de bestelling per mail de deur uit.</p>
     <div class="n-nunu">
-      <div><small>Nu</small><p>Materiaal vergeten, de monteur moet terug</p></div>
-      <div class="n-met"><small>Met Complete AI</small><p>De lijst komt rechtstreeks uit de offerte</p></div>
+      <div><small>Zo gaat het nu</small><p>Halverwege de klus blijkt er een onderdeel te ontbreken</p></div>
+      <div class="n-met"><small>Zo gaat het straks</small><p>De bestellijst volgt de offerte, regel voor regel</p></div>
     </div>
   </div>
-  <div class="n-oplossing-beeld">{mock("Materiaallijst", "Project 1047 · 12 regels uit de offerte", "Ter goedkeuring",
-      regels([("Ketel", "1x"), ("Rookgasafvoer", "1x"), ("Koperleiding", "15 m"), ("Montagebeugels", "4x"), ("En 8 regels meer", "")]),
+  <div class="n-oplossing-beeld">{mock("Bestellijst", "Airco in twee slaapkamers · per leverancier", "Ter goedkeuring",
+      regels([("Groothandel A · koelleiding", "12 m"), ("Groothandel A · muursteun", "1x"), ("Groothandel B · condensafvoer", "6 m"), ("Groothandel B · kabelgoot", "4x")]),
       "Voorbeeld met verzonnen gegevens.")}</div>
 </div>"""
     flag_c = f"""<div class="n-oplossing" id="dossier">
   <div class="n-oplossing-tekst">
     <span class="n-nr">03 · Klantdossier</span>
-    <h3>Alles over een klant op één plek</h3>
-    <p class="n-t">Mails, WhatsApp-berichten, telefoontjes, notities en werkbonnen komen per klant samen op één tijdlijn. Uw werkvoorbereider hoeft niet meer te zoeken of te bellen voordat hij kan beginnen.</p>
+    <h3>Wie de telefoon opneemt, kent het hele verhaal</h3>
+    <p class="n-t">Mail, WhatsApp, telefoonnotities en werkbonnen staan per klant onder elkaar op één tijdlijn. Iedereen in het team leest hetzelfde, ook als de eigenaar op een klus staat.</p>
     <div class="n-nunu">
-      <div><small>Nu</small><p>Informatie in mailboxen, appjes en het hoofd van de eigenaar</p></div>
-      <div class="n-met"><small>Met Complete AI</small><p>Eén plek per klant, voor het hele team</p></div>
+      <div><small>Zo gaat het nu</small><p>Het antwoord zit in de mailbox of telefoon van één collega</p></div>
+      <div class="n-met"><small>Zo gaat het straks</small><p>Het hele team leest dezelfde tijdlijn</p></div>
     </div>
   </div>
-  <div class="n-oplossing-beeld">{mock("Voorbeeldklant", "Alles van deze week", "Op één plek",
-      regels([("Mail: vraag over de planning", "ma"), ("WhatsApp: foto van de meterkast", "di"), ("Telefoon: terugbelverzoek", "di"), ("Werkbon: monteur klaar", "wo")]),
+  <div class="n-oplossing-beeld">{mock("Tijdlijn van een voorbeeldklant", "De afgelopen week", "Voor het team",
+      regels([("Webformulier: vraag naar een warmtepomp", "ma"), ("Offerte getekend", "di"), ("WhatsApp: vraag over de levertijd", "do"), ("Werkbon afgerond", "vr")]),
       "Voorbeeld met verzonnen gegevens.")}</div>
 </div>"""
 
@@ -672,13 +689,14 @@ def startpagina():
         ("agenda", "Agenda en afspraken", "Na het tekenen kiest de klant zelf een vrij moment uit uw agenda, in Outlook of Google.", "oplossingen.html#planning", "Over planning"),
         ("web", "Website op maat", "Een website die past bij uw bedrijf, live binnen één tot twee weken.", "websites.html", "Over websites"),
     ]
-    oplossingen = f"""<section class="n-sec" id="oplossingen"><div class="n-wrap">
-{sectiekop("Oplossingen", "Laat AI het terugkerende werk overnemen", "Per onderdeel apart of samen. U begint waar de winst het grootst is.")}
+    oplossingen = f"""<section class="n-sec n-sec-alt" id="oplossingen"><div class="n-wrap">
+{sectiekop("Oplossingen", "Wat de assistent voor u klaarzet", "Drie taken die in bijna elk vakbedrijf terugkomen. U kiest één onderdeel of alles samen, en begint waar u de meeste uren kwijt bent.")}
 {flag_a}{flag_b}{flag_c}
-<div style="height:clamp(36px,5vw,64px)"></div>
+<div class="n-tussen"></div>
 {sectiekop("Meer oplossingen", "Wat wij nog meer voor u regelen")}
-<div class="n-raster n-drie">{"".join(kaart(i, t, x, l, lt) for i, t, x, l, lt in meer)}</div>
-<div class="n-acties" style="justify-content:center;margin-top:40px"><a class="n-knop n-knop-lijn" href="oplossingen.html">Bekijk alle oplossingen</a></div>
+<div class="n-raster n-drie n-rijen">{"".join(kaart(i, t, x, l, lt) for i, t, x, l, lt in meer)}</div>
+<div class="n-acties n-midden"><a class="n-knop n-knop-lijn" href="oplossingen.html">Bekijk alle oplossingen</a></div>
+{tekstlink("voorbeeld.html", "Bekijk de app op naam van uw bedrijf")}
 </div></section>"""
 
     stappen = [
@@ -688,48 +706,39 @@ def startpagina():
         ("04", "Live en meekijken", "Wij begeleiden de start, kijken de eerste weken mee en sturen bij. Na dertig dagen meten wij opnieuw."),
     ]
     werkwijze = f"""<section class="n-sec" id="werkwijze"><div class="n-wrap">
-{sectiekop("Werkwijze", "Zo maken wij uw bedrijf efficiënter", "Vier stappen. Elke stap levert iets op dat u kunt zien.")}
+{sectiekop("Werkwijze", "In vier stappen van gesprek naar een werkende app", "Na elke stap ziet u wat er staat. U beslist zelf of wij doorgaan.")}
 <div class="n-raster n-vier">{"".join(f'<div class="n-kaart"><span class="n-nr">{n}</span><h3>{t}</h3><p>{x}</p></div>' for n, t, x in stappen)}</div>
-<div class="n-acties" style="justify-content:center;margin-top:40px"><a class="n-knop n-knop-lijn" href="werkwijze.html">Bekijk de volledige werkwijze</a></div>
+<div class="n-acties n-midden"><a class="n-knop n-knop-lijn" href="werkwijze.html">Bekijk de volledige werkwijze</a></div>
 </div></section>"""
 
-    zonder = ["Kostbare capaciteit blijft verloren gaan.", "De werkdruk blijft onnodig hoog en het werkplezier neemt af.",
-              "Opdrachten gaan naar de concurrent die sneller een offerte stuurt.", "Fouten en herstelwerk blijven tijd en geld kosten.",
-              "U blijft te veel tijd kwijt aan de dagelijkse bedrijfsvoering."]
-    met = ["Meer capaciteit uit uw huidige team.", "Minder werkdruk en meer werkplezier voor uw medewerkers.",
-           "Ruimte om meer werk aan te nemen zonder extra personeel.", "Minder fouten en minder herstelwerk.",
-           "Meer rust en overzicht in uw bedrijfsvoering."]
-    uls = lambda lst, i: "<ul>" + "".join(f"<li>{ic(i)}<span>{x}</span></li>" for x in lst) + "</ul>"
-    resultaat = f"""<section class="n-sec n-vergelijk" id="resultaat"><div class="n-wrap">
-{sectiekop("Het verschil", "Wat slimmere processen uw bedrijf opleveren")}
-<div class="n-raster n-twee">
-  <div class="n-kaart n-zonder"><h3>Zonder verandering</h3>{uls(zonder, "kruis")}</div>
-  <div class="n-kaart n-met-kaart"><h3>Met Complete AI</h3>{uls(met, "check")}</div>
-</div>
-</div></section>"""
+    # 7-12-2026: de sectie "Het verschil" (zonder verandering / met Complete AI) is van de startpagina gehaald. Zij herhaalde het probleem
+    # en de lijsten stonden bijna woordelijk op de site van een concurrent. Er linkt geen pagina naar het oude anker #resultaat.
 
-    cases = f"""<section class="n-sec" id="resultaten"><div class="n-wrap">
+    cases = f"""<section class="n-sec n-sec-alt" id="resultaten"><div class="n-wrap">
 {sectiekop("Referenties", "Hier werken ondernemers al mee", "Metaaltechniek Timmermans en Uiterst Groen Energietechniek gaan u voor. Beide ondernemers zijn tevreden. Wat vroeger handwerk op kantoor was, loopt nu via de app, en dat scheelt hen tijd.")}
 <div class="n-raster n-twee">{"".join(referentiekaart(r, volledig=False, link=True) for r in REFERENTIES)}</div>
 </div></section>"""
 
-    scan = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-oproep">
-  <div class="n-streep"></div>
+    scan = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-oproep n-scanpaneel">
+  <span class="n-boven">Gratis tijdverlies-scan</span>
   <h2>Hoeveel uur kost het kantoorwerk u per week?</h2>
   <p>Acht korte vragen. U ziet direct waar de tijd blijft, wat uw grootste tijdvreter is en wat u er het eerst aan doet.</p>
   <div class="n-acties"><a class="n-knop n-knop-vol" href="scan.html">Doe de gratis tijdverlies-scan</a></div>
   <p class="n-klein" style="margin-top:14px">Ongeveer twee minuten. Uw antwoorden blijven op uw eigen apparaat.</p>
 </div></div></section>"""
 
-    langs = oproep("Zullen we een keer kennismaken?")
-
-    inhoud = hero + referentieband() + probleem + over + oplossingen + werkwijze + resultaat + cases + scan + contactblok() + vragenblok("Antwoord op de vragen die u nu heeft") + langs
+    # 7-12-2026: één weg naar beneden. Referenties, de scan, de vragen en als laatste het contactblok. De losse slotoproep vervalt hier,
+    # want het contactblok is het slot van de startpagina. Op de andere pagina's blijft de oproep staan.
+    inhoud = (hero + referentieband() + probleem + over + oplossingen + werkwijze + cases + scan
+              + vragenblok("Antwoord op de vragen die u nu heeft", alt=True) + contactblok())
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
         PERSOON,
-        {"@type": "WebSite", "@id": f"{DOMEIN}/#website", "url": f"{DOMEIN}/", "name": "Complete AI", "inLanguage": "nl-NL", "publisher": {"@id": f"{DOMEIN}/#organisatie"}},
+        {"@type": "WebSite", "@id": f"{DOMEIN}/#website", "url": f"{DOMEIN}/", "name": "Complete AI", "alternateName": ["CompleteAI", "Complete-AI", "complete-ai.nl"], "inLanguage": "nl-NL", "publisher": {"@id": f"{DOMEIN}/#organisatie"}},
         faq_schema()]}
-    pagina("index.html", "Automatisering voor bedrijven en AI-telefonist | Complete AI",
+    # 7-12-2026 (Glenn: "zorg ervoor dat wij ook zo goed geplaatst worden als je de naam opzoekt"): de merknaam vooraan, zoals Google hem bij
+    # "complete ai" toch al omzette, en zoals AI-FIRST het doet. De pagina zelf blijft over automatisering en de AI-telefonist gaan.
+    pagina("index.html", "Complete AI | Automatisering en AI-telefonist voor vakbedrijven",
            "Automatisering voor vakbedrijven: offertes die klaarstaan, administratie die zichzelf bijwerkt en een AI-telefonist die opneemt. Doe de gratis tijdverlies-scan.",
            "", inhoud, schema=schema)
 
@@ -761,9 +770,11 @@ def oplossingenpagina():
     ]
     links = {"AI-telefonist": "ai-telefonist.html", "WhatsApp-assistent": "whatsapp-automatisering.html", "Website op maat": "websites.html"}
     blokken = ""
-    for sid, titel, intro, items in groepen:
+    for nr, (sid, titel, intro, items) in enumerate(groepen):
         k = "".join(kaart(i, t, x, links.get(t), "Meer lezen") for i, t, x in items)
-        blokken += f"""<section class="n-sec n-sec-kort" id="{sid}"><div class="n-wrap">
+        # 7-12-2026: om en om een lichtere band, zodat te zien is waar een groep begint.
+        band = " n-sec-alt" if nr % 2 == 0 else ""
+        blokken += f"""<section class="n-sec n-sec-kort{band}" id="{sid}"><div class="n-wrap">
 {sectiekop(titel, intro)}
 <div class="n-raster n-drie">{k}</div>
 </div></section>"""
@@ -771,19 +782,20 @@ def oplossingenpagina():
     bijzonder = f"""<section class="n-sec"><div class="n-wrap">
 {sectiekop("Zo bouwen wij het", "Wij vervangen uw systemen niet")}
 <div class="n-raster n-drie">
-{kaart("koppel", "Bovenop wat u heeft", "Waar uw boekhouding of agenda het toelaat, koppelen wij direct. Anders automatiseren wij de stappen eromheen.")}
+{kaart("koppel", "Naast wat u al heeft", "Heeft uw boekhouding of agenda een koppeling, dan gebruiken wij die. Zo niet, dan doet de assistent het werk ervoor en erna.")}
 {kaart("oog", "U keurt alles goed", "De assistent zet klaar, u kijkt na. Er gaat niets de deur uit zonder dat u het wilt.")}
 {kaart("slot", "Uw gegevens blijven van u", "Waar wij persoonsgegevens verwerken, leggen wij dat vóór de start vast in een verwerkersovereenkomst.")}
 </div>
 </div></section>"""
 
     inhoud = (paginakop("Oplossingen", "Oplossingen voor het werk dat elke week terugkomt",
-                        "Kies één onderdeel of laat ons het geheel overzien. Alles werkt bovenop uw huidige systemen en u houdt de controle.",
-                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>')
-              + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
-              "Wij kijken samen waar het meeste tijd verloren gaat en beginnen daar. Ook als dat betekent dat u maar één onderdeel afneemt."))
+                        "Kies één onderdeel of laat ons het geheel overzien. Uw huidige software blijft in gebruik en u houdt de controle.",
+                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>'
+                        + tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf"))
+              + blokken + bijzonder + referentieband(alt=True) + oproep("Waar begint u het liefst?",
+              "Wij zoeken samen het onderdeel dat u de meeste uren kost en beginnen daar. Ook als u uiteindelijk maar één onderdeel afneemt."))
     pagina("oplossingen.html", "Oplossingen voor vakbedrijven | Complete AI",
-           "Alle oplossingen van Complete AI: offertes, planning, klantcontact, administratie en een AI-telefonist. Werkt bovenop uw huidige systemen.",
+           "Alle oplossingen van Complete AI: offertes, planning, klantcontact, administratie en een AI-telefonist. Uw huidige software blijft in gebruik.",
            "oplossingen.html", inhoud)
 
 
@@ -791,7 +803,7 @@ def oplossingenpagina():
 
 def werkwijzepagina():
     fasen = [
-        ("01", "Kennismaking", "Kort na uw aanvraag", "Wij luisteren, lopen uw werkdag door en kijken waar tijd verloren gaat.",
+        ("01", "Kennismaking", "Kort na uw aanvraag", "Wij luisteren, lopen uw werkdag door en zoeken waar de uren blijven.",
          ["Per videogesprek of bij u op locatie.", "U hoort eerlijk of automatiseren iets voor u is, ook als de conclusie is dat u niets bij ons hoeft af te nemen.", "Wij noemen geen bedragen en geen percentages voordat wij uw situatie kennen."]),
         ("02", "Voorstel en overeenkomst", "Na de kennismaking", "U krijgt een offerte met vaste bedragen en een overeenkomst die u online tekent.",
          ["Duidelijk wat wij bouwen, wat het kost en wat de looptijd is.", "De verwerking van persoonsgegevens leggen wij vast in een verwerkersovereenkomst.", "Pas na uw handtekening komen er echte klantgegevens in de app."]),
@@ -818,7 +830,7 @@ def werkwijzepagina():
   <div class="n-oplossing-beeld">{portaal}</div>
 </div></div></section>"""
 
-    afspraken = f"""<section class="n-sec"><div class="n-wrap">
+    afspraken = f"""<section class="n-sec n-sec-alt"><div class="n-wrap">
 {sectiekop("Onze afspraken", "Wat u van ons mag verwachten")}
 <div class="n-raster n-drie">
 {kaart("oog", "Concept eerst", "De assistent zet klaar, u keurt goed. Pas wat aantoonbaar klopt, laten wij zelfstandig lopen, en alleen met uw akkoord.")}
@@ -828,8 +840,8 @@ def werkwijzepagina():
 </div></section>"""
     inhoud = (paginakop("Werkwijze", "Zo werken wij, van kennismaking tot een app die draait",
                         "Vijf stappen. Elke stap levert iets op dat u kunt zien, en u beslist bij elke stap of wij doorgaan.")
-              + f'<section class="n-sec n-sec-kort"><div class="n-wrap" style="max-width:900px">{fb}</div></section>'
-              + portaalblok + afspraken + referentieband() + oproep())
+              + f'<section class="n-sec n-sec-kort n-sec-alt"><div class="n-wrap" style="max-width:900px">{fb}</div></section>'
+              + portaalblok + afspraken + referentieband() + oproep(alt=True))
     pagina("werkwijze.html", "Werkwijze: van kennismaking tot live | Complete AI",
            "Zo werkt Complete AI: kennismaking, voorstel, intake, proefdraaien op uw eigen oude aanvragen en meten na dertig dagen. U houdt de controle.",
            "werkwijze.html", inhoud)
@@ -841,7 +853,7 @@ def resultatenpagina():
     # Referenties met naam (4-12-2026, Glenn). Eén bron: REFERENTIES. Het anker #referenties wijst naar dit blok,
     # #metaal en #installatie naar de kaart van elk bedrijf (oude links blijven werken).
     kaarten = "".join(referentiekaart(r, volledig=True) for r in REFERENTIES)
-    referenties = f"""<section class="n-sec n-sec-kort" id="referenties"><div class="n-wrap">
+    referenties = f"""<section class="n-sec n-sec-kort n-sec-alt" id="referenties"><div class="n-wrap">
   <div class="n-raster n-twee">{kaarten}</div>
 </div></section>"""
 
@@ -855,7 +867,7 @@ def resultatenpagina():
   <h3>Wanneer volgen de cijfers?</h3>
   <p>Wij zetten hier pas gemeten resultaten neer als het bedrijf na dertig dagen zelf zijn eigen getallen heeft ingevuld. Tot dan staat hier wat er gebouwd is en wat dat in het werk verandert. Een percentage verzinnen wij niet.</p>
 </div></div></section>"""
-    barometerverwijzing = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
+    barometerverwijzing = f"""<section class="n-sec n-sec-kort n-sec-alt"><div class="n-wrap"><div class="n-kaart" style="max-width:860px;margin-inline:auto;text-align:center;align-items:center">
   <span class="n-ico">{ic('zoek')}</span>
   <h3>Hoeveel installatiebedrijven zoeken kantoorpersoneel?</h3>
   <p>Elke maand lezen wij de eigen websites van installatiebedrijven. De cijfers staan in de <a href="kantoorbarometer.html">Kantoorbarometer installatiebranche</a>.</p>
@@ -900,7 +912,7 @@ def beoordelingspagina():
 
 def overonspagina():
     vast = f"""<section class="n-sec n-sec-kort"><div class="n-wrap"><div class="n-over">
-  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 340px, 380px" width="880" height="1100" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
+  <div class="n-over-beeld"><img src="glenn-van-wijngaarden-oprichter-complete-ai-880.jpg" srcset="glenn-van-wijngaarden-oprichter-complete-ai-440.webp 440w, glenn-van-wijngaarden-oprichter-complete-ai-880.webp 880w" sizes="(max-width:900px) 240px, 380px" width="880" height="1322" alt="Glenn van Wijngaarden, oprichter van Complete AI" loading="lazy"></div>
   <div class="n-over-tekst">
     <span class="n-boven">Oprichter</span>
     <h2>Glenn van Wijngaarden</h2>
@@ -930,7 +942,7 @@ def overonspagina():
         ("Bereikbaar", f'<a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL_LINK}">{TEL}</a>'),
     ]
     tabel = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rijen)
-    gegevens = f"""<section class="n-sec n-sec-kort" id="bedrijfsgegevens"><div class="n-wrap">
+    gegevens = f"""<section class="n-sec n-sec-kort n-sec-alt" id="bedrijfsgegevens"><div class="n-wrap">
 {sectiekop("Bedrijfsgegevens", "Wie Complete AI is, volgens het handelsregister", "Complete AI is de naam waaronder Complete van Wijngaarden zaken doet. Deze gegevens komen uit onze eigen administratie en uit het handelsregister van de Kamer van Koophandel.")}
 <div class="n-tabelwrap"><table class="n-tabel" aria-label="Bedrijfsgegevens van Complete AI">
   <tbody>{tabel}</tbody>
@@ -938,7 +950,7 @@ def overonspagina():
 </div></section>"""
     inhoud = (paginakop("Over ons", "Eén vast aanspreekpunt voor uw automatisering",
                         "Geen wisselende gezichten en geen doorverwijzingen. Wie met u kennismaakt, bouwt ook mee.")
-              + vast + gegevens + waarden + referentieband() + oproep())
+              + vast + gegevens + waarden + referentieband(alt=True) + oproep())
     schema = {"@context": "https://schema.org", "@graph": [ORGANISATIE, PERSOON]}
     pagina("over-ons.html", "Over Complete AI | Eén vast aanspreekpunt",
            "Complete AI automatiseert administratie en klantcontact van bedrijven in Nederland en Vlaanderen. U spreekt altijd met dezelfde persoon.",
@@ -1034,7 +1046,7 @@ def voorbeeldpagina():
     inhoud = (paginakop("Voorbeeld op naam", "Bekijk de app op naam van uw eigen bedrijf",
                         "Vul uw bedrijfsnaam in. Tien tellen later staat er een werkend voorbeeld voor u klaar, met offertes, planning, werkbonnen en facturen. U hoeft niets te installeren en geen gegevens achter te laten.")
               + formulier + zo + onderdelen
-              + oproep("Liever eerst even praten?", "Wij lopen samen met u door hoe uw werk nu loopt en waar tijd verloren gaat. Daarna weet u of automatisering iets is voor uw bedrijf.", extra_knop=False))
+              + oproep("Liever eerst even praten?", "Bel of plan een gesprek. Wij bekijken samen een gewone werkweek en zeggen eerlijk of de app daarin past.", extra_knop=False))
     pagina("voorbeeld.html", "Bekijk de app op naam van uw bedrijf | Complete AI",
            "Vul uw bedrijfsnaam in en bekijk direct een werkend voorbeeld van de app voor vakbedrijven, met offertes, planning, werkbonnen en facturen.",
            "voorbeeld.html", inhoud, form_extra=FORM_PORTAAL)
@@ -1273,6 +1285,110 @@ def partnerspagina():
            "", inhoud)
 
 
+# ═════════════════════════ KLANTENAPP: INLOGPAGINA VOOR KLANTEN ═════════════════════════
+# Wie zoekt op "Complete AI klantenportaal" of "klantenapp" komt hier uit, en gaat vandaar door naar de klantenapp
+# (mijn.complete-ai.nl) of het klantportaal (portaal.complete-ai.nl). Die twee inlogpagina's staan zelf niet in Google.
+# 7-12-2026: van de oude opmaak (stijl.css, alles links met een lege rechterhelft, kleinste tekst 11,2 px) naar de
+# nieuwe opmaak: gecentreerd, de twee keuzes als grote kaarten, de stappen en het beginscherm als kaarten naast elkaar,
+# kleinste tekst 14 px. De tekst is dezelfde gebleven. Stond eerder in bouw-klantenapp.py (dat roept dit nu aan).
+
+KLANTENAPP_URL = "https://mijn.complete-ai.nl"
+PORTAAL_URL = "https://portaal.complete-ai.nl"
+
+KLANTENAPP_VRAGEN = [
+    ("Ik heb geen uitnodiging ontvangen. Wat moet ik doen?",
+     "Kijk eerst in uw map met ongewenste e-mail. Staat de uitnodiging daar ook niet, stuur dan een bericht naar "
+     f'<a href="mailto:{MAIL}">{MAIL}</a> met de naam van uw bedrijf. U ontvangt dan een nieuwe uitnodiging.'),
+    ("Ik kan niet meer inloggen. Wat nu?",
+     "In de klantenapp vraagt u op het inlogscherm een nieuwe code aan. Die komt per e-mail en is korte tijd geldig. "
+     "Voor het klantportaal gebruikt u de uitnodigingslink uit uw e-mail opnieuw. Lukt het niet, "
+     f'mail dan naar <a href="mailto:{MAIL}">{MAIL}</a>.'),
+    ("Is de klantenapp een app uit de App Store of Google Play?",
+     "Nee. De klantenapp werkt in uw browser en u zet hem met één handeling op het beginscherm van uw telefoon of computer. "
+     "Hoe dat gaat, leest u in het stuk over het beginscherm hierboven."),
+    ("Zijn mijn gegevens veilig?",
+     "Elke klant ziet alleen zijn eigen gegevens. Dat is in de database zelf vastgelegd en wordt getest. "
+     "De gegevens staan op servers in Europa. In de klantenapp kunt u onder Instellingen extra beveiliging met een verificatiecode aanzetten."),
+    ("Waarom heet de klantenapp Mijn Complete AI?",
+     "Zo ziet u de naam op het inlogscherm en in uw browser. Na het inloggen ziet u uw eigen bedrijfsnaam, uw logo en uw kleuren."),
+]
+
+
+def klantenapppagina():
+    bestand = "klantenapp.html"
+    url = f"{DOMEIN}/{bestand}"
+    titel = "Klantenapp en klantportaal: inloggen | Complete AI"
+    beschrijving = ("Inloggen op de klantenapp of het klantportaal van Complete AI. U leest hoe u inlogt, "
+                    "de klantenapp op uw telefoon zet en waar u hulp vindt.")
+
+    def keuze(href, icoon, soort, kop_, tekst, knop):
+        return (f'<a class="n-kaart n-keuze" href="{href}" rel="noopener"><span class="n-ico">{ic(icoon)}</span>'
+                f'<span class="n-tag">{soort}</span><h2>{kop_}</h2><p>{tekst}</p>'
+                f'<span class="n-meer"><span class="n-meer-tekst">{knop}</span>{ic("pijl")}</span></a>')
+
+    keuzes = f"""<section class="n-sec n-sec-kort n-keuze-sec" id="inloggen"><div class="n-wrap">
+<div class="n-raster n-twee">
+{keuze(KLANTENAPP_URL, "portaal", "Klantenapp", "Mijn Complete AI", "Uw dagelijkse werk op één plek, met de onderdelen die u bij ons afneemt, zoals klanten, offertes, werkbonnen, facturen en planning. U logt in met uw e-mailadres en een code die u per e-mail ontvangt.", "Naar de klantenapp")}
+{keuze(PORTAAL_URL, "tijdlijn", "Klantportaal", "De voortgang van uw project", "Zie hoe uw project ervoor staat: de planning, wat wij van u nodig hebben, afspraken, documenten en updates. U logt in met uw eigen wachtwoord.", "Naar het klantportaal")}
+</div>
+</div></section>"""
+
+    verschil = f"""<section class="n-sec n-sec-kort n-sec-alt" id="verschil"><div class="n-wrap">
+{sectiekop("Het verschil", "Klantenapp of klantportaal?", "Heeft u beide, dan logt u op twee plekken in. Dat is bewust gescheiden.")}
+<div class="n-raster n-twee n-naast">
+  <div class="n-kaart"><span class="n-ico">{ic('portaal')}</span><h3>De klantenapp is uw werkomgeving</h3><p>U gebruikt hem voor het werk van uw eigen bedrijf. Wat u erin ziet, hangt af van wat u bij ons afneemt, bijvoorbeeld <a href="automatisering.html">automatisering</a> of de <a href="ai-telefonist.html">AI-telefonist</a>.</p></div>
+  <div class="n-kaart"><span class="n-ico">{ic('tijdlijn')}</span><h3>Het klantportaal is uw inkijk in ons werk</h3><p>U volgt daar hoe de bouw van uw website of app vordert en wat wij van u nodig hebben.</p></div>
+</div>
+</div></section>"""
+
+    stappen = [
+        ("01", "Open de uitnodiging", "U ontvangt die van ons per e-mail of per bericht, met een persoonlijke link."),
+        ("02", "Volg de link", "In de klantenapp vult u uw e-mailadres in en de code die u per e-mail krijgt. In het klantportaal kiest u zelf een wachtwoord."),
+        ("03", "Klaar", "Een volgende keer gaat u rechtstreeks naar de klantenapp of het klantportaal hierboven."),
+    ]
+    eerste = f"""<section class="n-sec n-sec-kort" id="eerste-keer"><div class="n-wrap">
+{sectiekop("Uw eerste keer", "Zo logt u voor het eerst in")}
+<div class="n-raster n-drie">{"".join(f'<div class="n-kaart"><span class="n-nr">{n}</span><h3>{t}</h3><p>{x}</p></div>' for n, t, x in stappen)}</div>
+</div></section>"""
+
+    begin = f"""<section class="n-sec n-sec-kort n-sec-alt" id="beginscherm"><div class="n-wrap">
+{sectiekop("Op uw beginscherm", "De klantenapp op uw telefoon of computer zetten", "De klantenapp werkt in uw browser. U kunt hem als snelkoppeling op het beginscherm zetten, zodat hij opent als een gewone app.")}
+<div class="n-raster n-drie n-naast">
+{kaart("mobiel", "iPhone of iPad", "Open de klantenapp in Safari, tik op de deelknop en kies Zet op beginscherm.")}
+{kaart("mobiel", "Android", "Open de klantenapp in Chrome, tik op het menu met de drie puntjes en kies App installeren of Toevoegen aan startscherm.")}
+{kaart("scherm", "Computer", "Open de klantenapp in Chrome of Edge en klik in de adresbalk op het installatiesymbool.")}
+</div>
+</div></section>"""
+
+    items = "".join(f'<details class="n-vraag"><summary>{html.escape(q)}</summary><div class="n-antwoord"><p>{a}</p></div></details>'
+                    for q, a in KLANTENAPP_VRAGEN)
+    vragen = f"""<section class="n-sec n-sec-kort" id="vragen"><div class="n-wrap">
+{sectiekop("Vragen", "Veelgestelde vragen")}
+<div class="n-vragen">{items}</div>
+</div></section>"""
+
+    slot = oproep("Nog geen klant van Complete AI?",
+                  'Wilt u ook een eigen klantenapp voor uw bedrijf? Bekijk onze <a href="pakketten.html">pakketten</a> of plan een kennismaking.',
+                  extra_knop=False, alt=True)
+
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": f"{url}#pagina", "url": url, "name": titel, "description": beschrijving, "inLanguage": "nl-NL",
+         "isPartOf": {"@id": f"{DOMEIN}/#website"},
+         "publisher": {"@type": "Organization", "@id": f"{DOMEIN}/#organisatie", "name": "Complete AI"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Complete AI", "item": f"{DOMEIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Klantenapp en klantportaal", "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+            for q, a in KLANTENAPP_VRAGEN]}]}
+
+    inhoud = (paginakop("Voor klanten van Complete AI", "Inloggen op uw klantenapp of klantportaal",
+                        "Dit is de startpagina voor klanten van Complete AI. Kies hieronder uw omgeving en log in. "
+                        "Heeft u nog geen toegang, dan ontvangt u die van ons per uitnodiging.")
+              + keuzes + verschil + eerste + begin + vragen + slot)
+    pagina(bestand, titel, beschrijving, "", inhoud, schema=schema)
+
+
 # ═════════════════ JURIDISCHE PAGINA'S EN OUDE PAGINA'S IN DE NIEUWE KOP EN VOET ═════════════════
 
 JURIDISCH = ["privacy.html", "voorwaarden.html", "gegevens-verwijderen.html"]
@@ -1297,7 +1413,7 @@ def juridisch(bestand):
 
 
 def schil_wisselen(bestand):
-    """Handmatig onderhouden pagina's met de oude kop en voet (klantenapp, pakketten): vervang alleen kop en
+    """Handmatig onderhouden pagina's met de oude kop en voet (pakketten): vervang alleen kop en
     voet door de nieuwe, voeg nieuw-schil.css toe, laat de rest staan."""
     pad = os.path.join(HIER, bestand)
     if not os.path.exists(pad):
@@ -1338,9 +1454,10 @@ def anker_inhoud():
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
     startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina()
+    klantenapppagina()  # 7-12-2026: in de nieuwe opmaak, dus niet meer via schil_wisselen
     for j in JURIDISCH:
         juridisch(j)
-    for h in ("klantenapp.html", "pakketten.html"):
+    for h in ("pakketten.html",):
         schil_wisselen(h)
     anker_inhoud()
     print("klaar. stempels:", CSS_V, JS_V, SCAN_V, SCHIL_V)

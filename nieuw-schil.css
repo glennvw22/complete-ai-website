@@ -4,6 +4,7 @@
   --void:#06070C;
   --vlak:#0E1119;
   --vlak-2:#131826;
+  --band:#0B0E17;
   --lijn:#1A2030;
   --lijn-op:#28304A;
   --inkt:#EEF1F8;
@@ -20,7 +21,7 @@
   --r:24px;--r-m:18px;--r-s:14px;
   --breed:1180px;
   --rand:clamp(16px,4vw,32px);
-  --sec:clamp(64px,9vw,120px);
+  --sec:clamp(56px,7.5vw,100px);
   --gat:20px;
 }
 .n-balk,.n-balk *,.n-voet,.n-voet *,.n-mobiel,.n-mobiel *,.n-skip{box-sizing:border-box}
@@ -44,6 +45,8 @@
 .n-merk svg{width:32px;height:32px}
 .n-merk b{font-weight:700}
 .n-merk b span{color:var(--aqua)}
+/* 7-12-2026: op de telefoon is elk tikvlak minstens 44 px hoog (ook het logo, in de kop en in de voet). */
+@media (max-width:760px){.n-merk{min-height:44px}}
 .n-menu{display:flex;align-items:center;gap:4px;margin-left:auto}
 .n-menu a{text-decoration:none;color:var(--inkt-zacht);font-size:.95rem;font-weight:500;padding:.55rem .95rem;border-radius:999px;transition:color .15s,background .15s}
 .n-menu a:hover,.n-menu a[aria-current="page"]{color:var(--inkt);background:var(--vlak)}
@@ -70,13 +73,27 @@
 .n-voetraster{display:flex;flex-wrap:wrap;gap:36px 40px;justify-content:space-between}
 .n-voetraster>div{flex:1 1 150px;min-width:0}
 .n-voetraster>div:first-child{flex:1.4 1 240px}
-.n-voetkop{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--inkt-dim);margin-bottom:1rem}
+.n-voetkop{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--inkt-zacht);margin-bottom:1rem}
 .n-voetraster li{margin-bottom:.55rem}
 .n-voetraster li a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
 .n-voetraster li a:hover{color:var(--inkt)}
 .n-voet .n-merk{margin-bottom:1rem}
 .n-voet p.n-over-ons{color:var(--inkt-zacht);font-size:.97rem;max-width:40ch}
-.n-slot{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--lijn);color:var(--inkt-dim);font-size:.86rem}
+/* 7-12-2026: op de telefoon was de voet bijna drie schermen lang (zeventien kennisartikelen onder elkaar). Daar staan er vijf en een link naar de rest;
+   de andere links blijven in de pagina staan (zoekmachines volgen ze), ze zijn alleen verborgen. */
+.n-alleen-mobiel{display:none}
+@media (max-width:760px){
+  .n-voetkennis li:nth-child(n+6):not(.n-alleen-mobiel){display:none}
+  .n-voetkennis .n-alleen-mobiel{display:list-item}
+  .n-voetkennis .n-alleen-mobiel a{color:var(--blauw-hel)}
+  /* 7-12-2026: elke link in de voet en de voetregel heeft een tikvlak van minstens 44 px hoog. */
+  .n-voetraster li{margin-bottom:0}
+  .n-voetraster li a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px;line-height:1.35}
+  .n-voetkop{margin-bottom:.4rem}
+  .n-slot{gap:2px 24px}
+  .n-slot a{display:inline-flex;align-items:center;min-height:44px}
+}
+.n-slot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--lijn);color:var(--inkt-dim);font-size:.875rem}
 .n-slot a{color:var(--inkt-dim);text-decoration:none}
 .n-slot a:hover{color:var(--inkt)}
 
@@ -89,6 +106,6 @@
   .n-mobiel.open{display:block}
   .n-mobiel a.n-knop{width:100%;margin-bottom:22px}
   .n-mobiel ul li a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:16px 4px;font-size:1.15rem;font-weight:600;border-bottom:1px solid var(--lijn)}
-  .n-mobiel ul li a span{font-size:.85rem;font-weight:400;color:var(--inkt-dim)}
+  .n-mobiel ul li a span{font-size:.875rem;font-weight:400;color:var(--inkt-dim)}
   .n-mobiel p.n-klein{margin-top:22px}
 }

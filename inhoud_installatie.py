@@ -193,7 +193,7 @@ SOFTWARE = {
  "inhoud": (
   proza("het-antwoord", "Het antwoord in het kort", "Wat is software voor een installatiebedrijf?",
         '<p>Software voor een installatiebedrijf brengt uw aanvragen, offertes, planning, werkbonnen en facturen samen in één app. Een aanvraag per mail of formulier wordt direct een lead met alle gegevens. Uit uw prijzen en oude offertes ontstaat een prijsboek, en daarmee rekent de app materiaal en uren door. U kijkt na en verstuurt. De klant tekent online. Daarna staat de klus in uw agenda, krijgt uw monteur een werkbon en volgt de factuur.</p>'
-        '<p>Complete AI bouwt dit als klantenapp, op uw eigen gegevens en bovenop wat u al gebruikt. Wilt u het zien, dan <a href="voorbeeld.html">bekijkt u een voorbeeld op naam van uw bedrijf</a>.</p>') +
+        '<p>Complete AI bouwt dit als klantenapp, op uw eigen gegevens en naast wat u al gebruikt. Wilt u het zien, dan <a href="voorbeeld.html">bekijkt u een voorbeeld op naam van uw bedrijf</a>.</p>') +
   proza("onderdelen", "De onderdelen", "Wat zit er in?",
         tabel(["Onderdeel", "Wat het doet", "Wat u niet meer met de hand doet"], [
             ["Aanvragen", "Een aanvraag per mail of formulier wordt direct een lead met alle gegevens", "Gegevens uit een bericht overtypen"],
@@ -244,7 +244,7 @@ SOFTWARE = {
         '<li>Kan ik het eerst proberen met mijn eigen bedrijfsnaam?</li></ol>'
         '<p>Wij beantwoorden deze vragen ook zelf. Een deel van het antwoord ziet u direct in het <a href="voorbeeld.html">voorbeeld op naam</a>.</p>') +
   proza("beginnen", "Hoe begint u?", "Van intake tot eerste offerte",
-        '<p><strong>Stap 1, de intake.</strong> In een half uur kijken wij hoe uw werk nu loopt en waar tijd verloren gaat. Stuurt u uw offertesjabloon en een voorbeeldwerkbon mee, dan zien wij direct hoe uw documenten eruitzien.</p>'
+        '<p><strong>Stap 1, de intake.</strong> In een half uur bekijken wij samen uw werkweek en wijzen wij aan waar de uren blijven. Stuurt u uw offertesjabloon en een voorbeeldwerkbon mee, dan zien wij direct hoe uw documenten eruitzien.</p>'
         '<p><strong>Stap 2, het voorstel.</strong> Binnen één werkdag ligt er een voorstel met één vaste prijs.</p>'
         '<p><strong>Stap 3, inrichten.</strong> De eerste onderdelen staan binnen enkele werkdagen. Pas als het werkt, voegen wij een volgend onderdeel toe. Wilt u eerst weten waar de meeste tijd verloren gaat, doe dan de gratis <a href="scan.html">tijdverlies-scan</a>.</p>') +
   over_blok("Complete AI bouwt de klantenapp zelf en blijft na de oplevering betrokken.") +

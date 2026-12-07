@@ -165,6 +165,9 @@
   var lijst = document.getElementById('beoordelingen-lijst');
   var sectie = document.getElementById('beoordelingen');
   if (!lijst || !sectie) return;
+  /* Het dashboard geeft de beoordelingen alleen aan de eigen site. Op een lokale kopie zou het verzoek altijd mislukken
+     met een foutmelding in de console (7-12-2026), dus daar slaan wij het over. Zelfde regel als de bezoekteller hierboven. */
+  if (location.hostname !== 'complete-ai.nl' && location.hostname !== 'www.complete-ai.nl') return;
   fetch('https://complete-ai-production.up.railway.app/api/site/beoordelingen', {credentials: 'omit'})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(d){
