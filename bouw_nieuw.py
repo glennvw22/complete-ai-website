@@ -987,7 +987,7 @@ def tunnelpagina():
   <ul class="n-vink">
     <li>{ic('check')}Een half uur, vrijblijvend</li>
     <li>{ic('check')}Uw huidige software blijft in gebruik</li>
-    <li>{ic('check')}U geeft altijd zelf akkoord</li>
+    <li>{ic('check')}U bepaalt zelf hoeveel u nakijkt</li>
   </ul>
 </div></section>"""
 
@@ -1021,7 +1021,6 @@ def tunnelpagina():
 </ul></div>
 <div class="n-kaart"><h3>Minder geschikt als</h3><ul class="n-tlijst">
 <li class="nee">{ic('kruis')}<span>u altijd hetzelfde vaste bedrag rekent zonder calculatie;</span></li>
-<li class="nee">{ic('kruis')}<span>u wilt dat alles zonder uw controle wordt verstuurd;</span></li>
 <li class="nee">{ic('kruis')}<span>u nauwelijks kantoorwerk heeft dat terugkomt.</span></li>
 </ul></div>
 </div>
