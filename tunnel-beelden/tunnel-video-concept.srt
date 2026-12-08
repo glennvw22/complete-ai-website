@@ -1,0 +1,300 @@
+1
+00:00:00,100 --> 00:00:02,300
+Heb jij een installatiebedrijf en sta je
+
+2
+00:00:02,320 --> 00:00:04,480
+overdag heel de dag op de klus en moet je
+
+3
+00:00:04,500 --> 00:00:06,500
+'s avonds al je administratie nog doen,
+
+4
+00:00:06,640 --> 00:00:09,400
+je offertes maken, calculaties klaar zetten,
+
+5
+00:00:09,560 --> 00:00:11,960
+e-mailtjes beantwoorden, dan is deze video voor
+
+6
+00:00:11,980 --> 00:00:12,480
+jou.
+
+7
+00:00:12,640 --> 00:00:15,780
+Ik ben Glenn en ik heb Complete AI opgericht om
+
+8
+00:00:15,800 --> 00:00:17,900
+installatiebedrijven te helpen met deze
+
+9
+00:00:17,920 --> 00:00:20,280
+problemen. Iedereen is anders,
+
+10
+00:00:20,300 --> 00:00:22,600
+elk bedrijf is weer anders en daarom hebben wij
+
+11
+00:00:22,620 --> 00:00:25,160
+gezien dat wij niet een standaard pakket kunnen
+
+12
+00:00:25,180 --> 00:00:28,500
+aanbieden. Wat wij doen is wij bouwen op
+
+13
+00:00:28,520 --> 00:00:30,580
+maatgemaakte oplossingen voor
+
+14
+00:00:30,600 --> 00:00:33,640
+installatiebedrijven die het nodig hebben om
+
+15
+00:00:33,660 --> 00:00:37,220
+meer snelheid in de administratie te krijgen,
+
+16
+00:00:37,300 --> 00:00:40,220
+minder tijd aan kwijt te zijn en daarmee dus
+
+17
+00:00:40,240 --> 00:00:41,700
+sneller alles kunnen beantwoorden.
+
+18
+00:00:41,720 --> 00:00:45,020
+Wat er voor alle klanten belangrijkst is,
+
+19
+00:00:45,040 --> 00:00:46,720
+is hoe snel ze geholpen worden.
+
+20
+00:00:47,200 --> 00:00:50,540
+Tegenwoordig is geduld niet meer van deze tijd.
+
+21
+00:00:50,920 --> 00:00:52,820
+Mensen willen zo snel mogelijk een prijs
+
+22
+00:00:52,840 --> 00:00:55,200
+hebben, mensen willen zo snel mogelijk geholpen
+
+23
+00:00:55,220 --> 00:00:55,860
+worden.
+
+24
+00:00:56,320 --> 00:00:58,720
+Op het moment dat je dit gelijk kunt aanpakken
+
+25
+00:00:58,740 --> 00:01:01,700
+zien wij een heel groot verschil ontstaan in de
+
+26
+00:01:01,720 --> 00:01:04,300
+hoeveelheid klanten die een bedrijf aankan.
+
+27
+00:01:04,350 --> 00:01:07,070
+Het probleem is dus niet altijd dat je te
+
+28
+00:01:07,090 --> 00:01:08,650
+weinig personeel hebt.
+
+29
+00:01:08,670 --> 00:01:11,510
+Het probleem is dat je de administratie
+
+30
+00:01:11,530 --> 00:01:13,730
+allemaal nog handmatig doet.
+
+31
+00:01:14,030 --> 00:01:16,090
+Handmatig calculaties maken,
+
+32
+00:01:16,250 --> 00:01:18,150
+handmatig offertes klaarzetten,
+
+33
+00:01:18,190 --> 00:01:20,010
+handmatig de standaard e -mailtjes
+
+34
+00:01:20,030 --> 00:01:24,270
+beantwoorden. We zien dat menselijk contact ook
+
+35
+00:01:24,290 --> 00:01:25,610
+extreem belangrijk is.
+
+36
+00:01:25,630 --> 00:01:28,190
+Dat is een grote misvatting rondom AI.
+
+37
+00:01:28,430 --> 00:01:31,270
+AI vervangt niet het menselijk contact.
+
+38
+00:01:31,290 --> 00:01:33,910
+Het zorgt er alleen maar voor dat jij meer
+
+39
+00:01:33,930 --> 00:01:36,050
+ruimte en tijd hebt voor dit menselijke
+
+40
+00:01:36,070 --> 00:01:39,230
+contact. Het is heel belangrijk om de processen
+
+41
+00:01:39,250 --> 00:01:41,350
+hier omheen te automatiseren,
+
+42
+00:01:41,370 --> 00:01:42,810
+zodat jij meer tijd hebt,
+
+43
+00:01:42,830 --> 00:01:44,570
+één op één met je klant.
+
+44
+00:01:44,620 --> 00:01:46,880
+Zo kan een dinsdagmiddag eruit zien.
+
+45
+00:01:47,620 --> 00:01:50,220
+Twee aanvragen staan klaar als concept.
+
+46
+00:01:51,100 --> 00:01:53,220
+Een bestellijst ligt klaar.
+
+47
+00:01:53,680 --> 00:01:56,180
+Een herinnering voor een open factuur staat in
+
+48
+00:01:56,200 --> 00:01:57,000
+de lijst.
+
+49
+00:01:58,120 --> 00:02:00,200
+U leest het na en geeft akkoord.
+
+50
+00:02:01,280 --> 00:02:03,180
+Er komt een aanvraag binnen,
+
+51
+00:02:03,240 --> 00:02:04,640
+per mail of formulier.
+
+52
+00:02:05,020 --> 00:02:07,380
+Meteen staat er een offerte in concept met
+
+53
+00:02:07,400 --> 00:02:10,440
+uren en materiaal uit uw eigen prijsboek.
+
+54
+00:02:10,540 --> 00:02:12,460
+U kijkt na en verstuurt het.
+
+55
+00:02:13,580 --> 00:02:16,520
+Na het akkoord staat de bestellijst klaar,
+
+56
+00:02:16,540 --> 00:02:17,740
+per leverancier.
+
+57
+00:02:18,000 --> 00:02:19,980
+Geen tweede rit naar de groothandel.
+
+58
+00:02:21,220 --> 00:02:24,280
+Is het werk klaar, dan wordt de werkbond in
+
+59
+00:02:24,300 --> 00:02:25,020
+factuur.
+
+60
+00:02:25,440 --> 00:02:28,060
+Met controle op de verplichte vermeldingen en
+
+61
+00:02:28,080 --> 00:02:29,240
+de betalingstermijn.
+
+62
+00:02:29,600 --> 00:02:31,860
+En de herinnering staat op de juiste dag klaar.
+
+63
+00:02:32,620 --> 00:02:35,120
+En belt de klant, dan ziet iedereen in uw team
+
+64
+00:02:35,140 --> 00:02:36,520
+het hele verhaal.
+
+65
+00:02:36,640 --> 00:02:40,360
+Mail, WhatsApp, werkbonnen en afspraken op één
+
+66
+00:02:40,380 --> 00:02:40,880
+plek.
+
+67
+00:02:40,660 --> 00:02:43,500
+Wij hebben al meerdere bedrijven kunnen helpen
+
+68
+00:02:43,520 --> 00:02:46,120
+aan uren per week te besparen aan al dat
+
+69
+00:02:46,140 --> 00:02:47,500
+administratieve werk.
+
+70
+00:02:47,860 --> 00:02:50,780
+Herken je dit allemaal en denk je,
+
+71
+00:02:50,820 --> 00:02:52,340
+wat kunnen ze voor mij doen?
+
+72
+00:02:52,420 --> 00:02:54,400
+Vul dan hieronder het formulier in,
+
+73
+00:02:54,420 --> 00:02:56,460
+dan bellen wij binnen één werkdag terug en dan
+
+74
+00:02:56,480 --> 00:02:58,380
+gaan wij kijken hoe wij jouw bedrijf kunnen
+
+75
+00:02:58,400 --> 00:02:59,940
+helpen naar het volgende niveau.
+
