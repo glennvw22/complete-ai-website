@@ -401,6 +401,7 @@ def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=T
 REFERENTIES = [
     {"id": "metaal", "naam": "Metaaltechniek Timmermans", "tag": "Metaalbedrijf · Vlaanderen",
      "logo": "logo-metaaltechniek-timmermans.webp", "logo_b": 335, "logo_h": 294, "logo_bg": "mono-donker",
+     "project": "een klantenapp met vijftien onderdelen",
      "intro": "Maatwerk in staal, rvs en aluminium: constructiewerk, leidingwerk, machinebouw en trapleuningen. Het bedrijf werkt van schets naar offerte, akkoord, materiaal en levering.",
      "kort": ["Een klantenapp met vijftien onderdelen, gekozen na een uitgebreide intake.",
               "Offerte, factuur en calculatie in de eigen, vaste opmaak.",
@@ -417,6 +418,7 @@ REFERENTIES = [
      "onder": "Eerste klant van Complete AI, sinds september 2026."},
     {"id": "installatie", "naam": "Uiterst Groen Energietechniek", "tag": "Installatiebedrijf · Nederland",
      "logo": "logo-uiterst-groen-energietechniek.webp", "logo_b": 752, "logo_h": 270, "logo_bg": "mono-licht",
+     "project": "een klantenapp met dertien onderdelen en een klantportaal",
      "intro": "Levert en plaatst zonnepanelen, thuisbatterijen, warmtepompen, airco en laadpalen bij particulieren. De klantenapp is ingericht met de eigen kleuren en het eigen logo.",
      "kort": ["Een klantenapp met dertien onderdelen, van klantenbestand tot facturatie.",
               "Offertes met vaste bijlagen en betaalschema, online te tekenen door de klant.",
@@ -459,10 +461,11 @@ def referentiekaart(r, volledig=True, link=False):
     return (f'<div class="n-kaart n-case">{logobox(r)}<span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
 
 
-def referentieband(kop="Al in gebruik bij"):
-    """Smalle band met de twee namen, op de startpagina onder de hero en voor de oproep op de hoofdpagina's."""
+def referentieband(kop="Enkele van onze klanten"):
+    """Smalle band met twee van onze klanten en hun grootste project, op de startpagina onder de hero en voor de oproep op de hoofdpagina's.
+    8-12-2026 (Glenn): het mag er niet uitzien alsof dit onze enige klanten zijn, daarom "Enkele van onze klanten" en een project erbij."""
     tegels = "".join(
-        f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span></a>'
+        f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span><span class="n-ref-project"><b>Project:</b> {r["project"]}</span></a>'
         for r in REFERENTIES)
     return f"""<section class="n-sec n-ref-sec" aria-label="Referenties"><div class="n-wrap">
   <p class="n-ref-kop">{kop}</p>
