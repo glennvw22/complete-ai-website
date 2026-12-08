@@ -931,7 +931,7 @@ def beoordelingspagina():
 # sitemap en noindex: de pagina is alleen bedoeld voor wie de link krijgt.
 # De video: zet in TUNNEL_VIDEO de bestandsnaam van Glenns opname (in deze map) zodra die er is; zolang die leeg is, speelt een rustige herhaling
 # van de demobeelden (tunnel-demo.mp4, gemaakt door ons, verzonnen gegevens).
-TUNNEL_VIDEO = None            # bijvoorbeeld "tunnel-video.mp4"; daarnaast "tunnel-video-poster.jpg"
+TUNNEL_VIDEO = "tunnel-video.mp4"   # Glenns opname, gemonteerd (8-12-2026); daarnaast "tunnel-video-poster.jpg"
 TUNNEL_DEMO = "tunnel-demo.mp4"
 TUNNEL_URL = "minder-kantoorwerk.html"
 TUNNEL_BEDANKT = "minder-kantoorwerk-bedankt.html"
@@ -968,7 +968,7 @@ def tunnelvideo():
         poster = TUNNEL_VIDEO.rsplit(".", 1)[0] + "-poster.jpg"
         v = (f'<video controls preload="metadata" playsinline poster="{poster}" aria-label="Video: zo neemt Complete AI kantoorwerk over">'
              f'<source src="{TUNNEL_VIDEO}" type="video/mp4"></video>')
-        noot = "Twee minuten, met geluid."
+        noot = "Drie minuten, met geluid en ondertitels."
     else:
         v = (f'<video controls autoplay muted loop playsinline preload="auto" poster="tunnel-demo-poster.jpg" '
              f'aria-label="Voorbeeld: een offerte, een bestellijst, een klantdossier en een factuur die klaarstaan">'
@@ -981,7 +981,7 @@ def tunnelpagina():
     hero = f"""<section class="n-thero"><div class="n-wrap">
   <span class="n-boven">Voor installatie-, bouw- en metaalbedrijven</span>
   <h1>Uw offertes en facturen staan klaar. U controleert alleen nog.</h1>
-  <p class="n-lead">Wij nemen het kantoorwerk over dat elke week terugkomt: offertes opstellen, materiaal bestellen, facturen en herinneringen. Kijk in twee minuten hoe dat bij een bedrijf als het uwe werkt.</p>
+  <p class="n-lead">Wij nemen het kantoorwerk over dat elke week terugkomt: offertes opstellen, materiaal bestellen, facturen en herinneringen. Kijk in drie minuten hoe dat bij een bedrijf als het uwe werkt.</p>
   {tunnelvideo()}
   <div class="n-acties"><a class="n-knop n-knop-vol" href="#aanvraag">Ja, plan mijn gratis kennismaking</a></div>
   <ul class="n-vink">
