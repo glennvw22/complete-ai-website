@@ -23,7 +23,7 @@ PAGINAS = [
     "index.html", "oplossingen.html", "werkwijze.html", "resultaten.html", "scan.html", "voorbeeld.html", "kantoorbarometer.html", "partners.html", "over-ons.html", "pakketten.html", "websites.html", "automatisering.html", "ai-telefonist.html", "whatsapp-automatisering.html",
     "bedrijfsprocessen-automatiseren-voorbeelden.html",
     "wat-is-workflow-automatisering.html", "ai-agent-voor-uw-bedrijf.html", "wat-kost-automatisering.html",
-    "gemiste-oproepen-berekenen.html", "gidsen.html",
+    "gemiste-oproepen-berekenen.html", "gidsen.html", "checklist-werkbon-factuur.html",
     "offertes-automatiseren.html", "facturen-automatisch-versturen.html", "whatsapp-business-automatisch-antwoorden.html",
     "ai-telefonist-installatiebedrijf.html", "software-voor-installatiebedrijven.html", "acht-vragen-ai-telefonist-kiezen.html",
     "ai-telefonist-elektricien.html", "ai-telefonist-loodgieter.html", "ai-telefonist-airco-installateur.html",

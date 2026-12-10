@@ -244,6 +244,7 @@ VOET = f"""<footer class="n-voet">
           <li><a href="over-ons.html">Over ons</a></li>
           <li><a href="kantoorbarometer.html">Kantoorbarometer</a></li>
           <li><a href="gidsen.html">Gidsen en tools</a></li>
+          <li><a href="checklist-werkbon-factuur.html">Checklist werkbon naar factuur</a></li>
           <li><a href="partners.html">Voor partners</a></li>
           <li><a href="index.html#vragen">Veelgestelde vragen</a></li>
         </ul>
@@ -537,6 +538,74 @@ def contactblok():
   </div>
   <div class="n-formkaart">{FORMULIER}</div>
 </div></div></section>"""
+
+
+# 10-12-2026: de checklist is de "gids om te downloaden" uit de trechter van ProLink (advertentie die Glenn stuurde), nagebouwd voor installatiebedrijven.
+# Wie hem wil, laat naam en e-mailadres achter. Toestemming voor mail is een apart, niet vooraf aangevinkt vakje (AVG en spamwet): zonder vinkje
+# mailen wij niets na. De 12 punten staan hier op één plek en gaan ook de pdf in (gereedschap/maak-checklist-pdf.py).
+CHECKLIST = [
+    ("Voordat de monteur vertrekt", [
+        "Klant, adres en contactpersoon staan al op de werkbon.",
+        "De afgesproken werkzaamheden en het bedrag of uurtarief uit de offerte staan erbij.",
+        "De monteur weet wie op locatie mag tekenen.",
+    ]),
+    ("Op de klus", [
+        "Uren, materialen en voorrijden worden ter plekke ingevuld, niet 's avonds uit het hoofd.",
+        "Meerwerk staat meteen op de bon en de klant tekent ervoor.",
+        "Er zijn foto's van het opgeleverde werk.",
+    ]),
+    ("Bij gereedmelding", [
+        "De klant tekent af, met naam en datum.",
+        "De bon komt dezelfde dag op kantoor aan, volledig en leesbaar.",
+        "De factuur wordt uit de bon gemaakt, zonder iets over te typen.",
+    ]),
+    ("Na het versturen", [
+        "Btw-tarief en eventuele verlegging zijn gecontroleerd voordat de factuur wegging.",
+        "Elke factuur heeft een vervaldatum en een herinnering die vanzelf klaarstaat.",
+        "Eén keer per week staat er een lijst klaar met gereed maar nog niet gefactureerd werk en facturen over de vervaldatum.",
+    ]),
+]
+
+
+def checklistpagina():
+    blokken = "".join(
+        f'<div class="n-kaart"><h3>{kop_}</h3><p>{punten[0]}</p><p class="n-klein">En nog {len(punten) - 1} punten in de checklist.</p></div>'
+        for kop_, punten in CHECKLIST)
+    formulier = """<form class="n-form" id="checklistformulier" data-verzend data-onderwerp="Checklist, alleen download" data-toestemming-onderwerp="Checklist met toestemming voor mail" data-succes="Dank u. Hier staat uw checklist: " data-download="checklist-werkbon-naar-factuur.pdf" novalidate>
+  <input type="text" name="_honey" class="n-honing" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="gevonden_via" value="">
+  <div class="n-rij">
+    <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
+    <label>Bedrijfsnaam<input type="text" name="bedrijf" autocomplete="organization" required></label>
+  </div>
+  <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+  <label class="n-vinkje"><input type="checkbox" name="toestemming" value="ja"> <span>Ja, Complete AI mag mij af en toe mailen over werk uit handen nemen bij installatiebedrijven. Afmelden kan altijd.</span></label>
+  <button class="n-knop n-knop-vol" type="submit">Download de checklist</button>
+  <p class="n-stand" role="status" hidden></p>
+  <p class="n-klein">Zonder vinkje sturen wij u niets na. Zie onze <a href="privacy.html">privacyverklaring</a>.</p>
+</form>"""
+    inhoud = (paginakop("Checklist voor installatiebedrijven", "Van werkbon naar betaalde factuur",
+                        "Twaalf punten die u op één avond naloopt. U ziet waar tussen de klus en de betaling iets blijft liggen.")
+              + f"""<section class="n-sec" id="checklist"><div class="n-wrap">
+{sectiekop("Inhoud", "Vier momenten, twaalf punten", "Zet een kruisje bij wat bij u al goed gaat. Wat openblijft, is een goede plek om te beginnen.")}
+<div class="n-raster n-twee">{blokken}</div>
+<p class="n-midden" style="margin-top:2rem">Meer weten over een onderdeel? Lees over <a href="software-voor-installatiebedrijven.html">software voor installatiebedrijven</a>, <a href="offertes-automatiseren.html">offertes automatiseren</a> en <a href="facturen-automatisch-versturen.html">facturen automatisch versturen</a>.</p>
+</div></section>
+<section class="n-sec" id="download"><div class="n-wrap"><div class="n-contact">
+  <div class="n-contact-tekst">
+    <span class="n-boven">Download</span>
+    <h2>Ontvang de checklist als pdf</h2>
+    <p>Print hem uit en hang hem op de zaak, of loop hem samen met uw monteurs na. Liever meteen even bellen? Dat kan ook.</p>
+    <div class="n-gegevens">
+      <a href="tel:{TEL_LINK}">{ic('tel')}{TEL}</a>
+      <a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a>
+    </div>
+  </div>
+  <div class="n-formkaart">{formulier}</div>
+</div></div></section>""")
+    pagina("checklist-werkbon-factuur.html", "Checklist werkbon naar factuur voor installateurs | Complete AI",
+           "Gratis checklist met twaalf punten om van werkbon naar betaalde factuur te komen zonder overtypen. Voor installatiebedrijven in Nederland en Vlaanderen.",
+           "", inhoud)
 
 
 # 7-12-2026: de eerste vijf vragen en antwoorden zijn opnieuw geschreven. De vorige stonden bijna woordelijk op de site van een concurrent.
@@ -1681,7 +1750,7 @@ def deelplaatje():
 
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
-    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina(); tunnelpagina(); tunnelbedankt()
+    startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); checklistpagina(); beoordelingspagina(); tunnelpagina(); tunnelbedankt()
     klantenapppagina()  # 7-12-2026: in de nieuwe opmaak, dus niet meer via schil_wisselen
     for j in JURIDISCH:
         juridisch(j)
