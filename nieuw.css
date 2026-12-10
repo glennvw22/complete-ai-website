@@ -495,6 +495,36 @@ a.n-kaart:hover{border-top-color:var(--accent)}
   .n-gegevens{gap:.2rem}
   .n-gegevens a{min-height:44px}
 }
+/* 10-12-2026: echte schermen van de app (Glenn: "meer afbeeldingen en meer van ons werk"). Zie scherm() en ons_werk() in bouw_nieuw.py. */
+.n-hero-midden .n-wrap{flex-direction:column;align-items:center;text-align:center;gap:clamp(40px,5vw,64px)}
+.n-hero-midden .n-hero-tekst{flex:none;width:100%;max-width:960px}
+.n-hero-midden .n-lead{margin-inline:auto}
+.n-hero-midden .n-acties{justify-content:center}
+.n-venster{width:100%;border:1px solid rgba(216,188,138,.35);border-radius:12px;overflow:hidden;background:#06080F;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.n-venster-kop{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid #1C2540}
+.n-venster-kop i{width:9px;height:9px;border-radius:50%;background:#33406A}
+.n-venster img,.n-toestel img{display:block;width:100%;height:auto}
+.n-toestel{width:100%;max-width:270px;border:7px solid #222D52;border-radius:34px;overflow:hidden;background:#06080F;box-shadow:0 40px 70px -35px rgba(0,0,0,.85)}
+.n-podium{position:relative;width:100%;margin:0}
+.n-podium>.n-venster{width:calc(100% - 92px)}
+.n-podium>.n-toestel{position:absolute;right:0;bottom:56px;width:23%;max-width:250px}
+.n-podium>figcaption{margin-top:20px;color:var(--inkt-dim);font-size:.875rem;text-align:center}
+.n-werk{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.n-werk figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.25}
+.n-werk figcaption span{display:block;margin-top:4px;color:var(--inkt-zacht);font-size:.95rem}
+.n-werk-rij{display:grid;gap:clamp(28px,4vw,44px);align-items:start;justify-items:center}
+.n-werk-twee{grid-template-columns:repeat(2,minmax(0,1fr))}
+.n-werk-drie{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(44px,6vw,76px)}
+#ons-werk .n-acties{margin-top:clamp(32px,4vw,48px)}
+@media (max-width:900px){.n-werk-twee{grid-template-columns:minmax(0,1fr)}.n-hero-midden .n-wrap{align-items:center}.n-hero-midden .n-hero-tekst{width:100%}}
+@media (max-width:700px){
+  .n-podium>.n-venster{display:none}
+  .n-podium>.n-toestel{position:static;width:68%;max-width:280px;margin-inline:auto}
+  .n-werk-drie{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .n-werk-drie .n-toestel{border-width:5px;border-radius:24px}
+  .n-werk-drie>.n-werk:last-child{grid-column:1/-1;width:calc(50% - 7px)}
+  .n-werk figcaption b{font-size:1.1rem}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ═════════════ afdrukken: de uitslag van de scan ═════════════ */

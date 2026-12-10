@@ -610,18 +610,49 @@ def tekstlink(href, tekst):
     return f'<p class="n-tekstlink"><a href="{href}">{tekst}{ic("pijl")}</a></p>'
 
 
-def startpagina():
-    # 7-12-2026: eigen voorbeeld in de hero. Het vorige (aanvraag uitgelezen, calculatie gemaakt, materiaal klaargezet, klaar ter controle)
-    # stond vrijwel gelijk op de site van een concurrent. Dit laat de breedte zien: offerte, telefoon en factuur.
-    hero_mock = mock("Klaar voor uw akkoord", "Voorbeeld van een dinsdagmiddag", "Wacht op u",
-        '<ul class="n-stap-rij">'
-        f'<li>{ic("doc")}Twee aanvragen uit de mail staan als concept klaar</li>'
-        f'<li>{ic("tel")}Een telefoontje tijdens de klus is beantwoord en genoteerd</li>'
-        f'<li>{ic("factuur")}Een herinnering voor een open factuur ligt klaar</li>'
-        f'<li class="n-nu">{ic("oog")}U leest het na en geeft akkoord</li></ul>',
-        "Voorbeeld met verzonnen gegevens.")
+# 10-12-2026 (Glenn: "meer afbeeldingen, meer van ons werk"): echte schermen uit de demostand van de klantenapp, met verzonnen
+# gegevens. De bestanden staan in werk/. Vervangt de nagemaakte schermpjes bovenaan.
+def scherm(naam, alt, eager=False):
+    """Eén laptopscherm in een venster (werk/app-<naam>-800/1600.webp)."""
+    laad = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="n-venster"><span class="n-venster-kop" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<img src="werk/app-{naam}-1600.webp" srcset="werk/app-{naam}-800.webp 800w, werk/app-{naam}-1600.webp 1600w" '
+            f'sizes="(max-width:700px) 92vw, (max-width:1200px) 90vw, 1080px" width="1600" height="1000" alt="{alt}" {laad}></div>')
 
-    hero = f"""<section class="n-hero"><div class="n-wrap">
+
+def telefoon(naam, alt, maat="(max-width:700px) 44vw, 270px"):
+    """Eén telefoonscherm in een toestel (werk/telefoon-<naam>-360/640.webp)."""
+    return (f'<div class="n-toestel"><img src="werk/telefoon-{naam}-640.webp" srcset="werk/telefoon-{naam}-360.webp 360w, werk/telefoon-{naam}-640.webp 640w" '
+            f'sizes="{maat}" width="640" height="1247" alt="{alt}" loading="lazy"></div>')
+
+
+def bij(beeld, titel, tekst, klasse=""):
+    return f'<figure class="n-werk {klasse}">{beeld}<figcaption><b>{titel}</b><span>{tekst}</span></figcaption></figure>'
+
+
+def ons_werk():
+    breed = "".join([
+        bij(scherm("agenda", "Agenda van de klantenapp met de afspraken van het hele team in één week"),
+            "De agenda van het hele team", "Wie waar is, per dag en per monteur.", "n-werk-breed"),
+        bij(scherm("calculatie", "Calculatiescherm van de klantenapp met materiaal, uren en adviesprijs per klus"),
+            "Calculatie met uw eigen prijzen", "Materiaal en uren worden een adviesprijs, met één druk een offerte.", "n-werk-breed")])
+    smal = "".join([
+        bij(telefoon("offertes", "Offerteoverzicht van de klantenapp op een telefoon"),
+            "Offertes", "Wat uitstaat en wat akkoord is."),
+        bij(telefoon("vandaag", "Startscherm van de klantenapp op een telefoon met wat er vandaag klaarstaat"),
+            "Vandaag", "Wat klaarstaat om te versturen."),
+        bij(telefoon("werkbon", "Werkbon op een telefoon met klant, adres, materiaal en totaalbedrag"),
+            "De werkbon", "Klant, werk en materiaal bij de hand.")])
+    return f"""<section class="n-sec" id="ons-werk"><div class="n-wrap">
+{sectiekop("Ons werk", "Dit is de app die wij bouwen", "Echte schermen uit de klantenapp. De namen en bedragen erin zijn verzonnen.")}
+<div class="n-werk-rij n-werk-twee">{breed}</div>
+<div class="n-werk-rij n-werk-drie">{smal}</div>
+<div class="n-acties n-midden"><a class="n-knop n-knop-lijn" href="voorbeeld.html">Bekijk de app op naam van uw bedrijf</a></div>
+</div></section>"""
+
+
+def startpagina():
+    hero = f"""<section class="n-hero n-hero-midden"><div class="n-wrap">
   <div class="n-hero-tekst">
     <span class="n-boven">Voor installatie-, bouw- en metaalbedrijven</span>
     <h1>Laat het terugkerende kantoorwerk <span class="n-glans">zichzelf doen</span></h1>
@@ -632,7 +663,11 @@ def startpagina():
     </div>
     {tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf")}
   </div>
-  <div class="n-hero-beeld">{hero_mock}</div>
+  <figure class="n-podium">
+    {scherm("vandaag", "Startscherm van de klantenapp op een laptop met de herinneringen en offerteopvolgingen van vandaag", eager=True)}
+    {telefoon("monteur", "Werkbonnen van de monteur op een telefoon", "(max-width:700px) 68vw, 250px")}
+    <figcaption>Onze klantenapp, hier met verzonnen gegevens.</figcaption>
+  </figure>
 </div></section>"""
 
     verlies = [
@@ -766,7 +801,7 @@ def startpagina():
 
     # 7-12-2026: één weg naar beneden. Referenties, de scan, de vragen en als laatste het contactblok. De losse slotoproep vervalt hier,
     # want het contactblok is het slot van de startpagina. Op de andere pagina's blijft de oproep staan.
-    inhoud = (hero + referentieband() + probleem + over + oplossingen + werkwijze + afspraken + cases + scan
+    inhoud = (hero + referentieband() + ons_werk() + probleem + over + oplossingen + werkwijze + afspraken + cases + scan
               + vragenblok("Antwoord op de vragen die u nu heeft") + contactblok())
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
@@ -909,7 +944,7 @@ def resultatenpagina():
 </div></div></section>"""
     inhoud = (paginakop("Referenties", "Wat wij voor vakbedrijven bouwden",
                         f"{REF_NAMEN} gaan u voor. Beide ondernemers zijn tevreden. Hieronder staat wat er voor hen is ingericht en wat dat in hun werk verandert. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
-              + referenties + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
+              + referenties + ons_werk() + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
     pagina("resultaten.html", "Resultaten en referenties voor vakbedrijven | Complete AI",
            f"{REF_NAMEN} werken met de klantenapp van Complete AI. Wat er voor hen is ingericht en wat dat in hun werk verandert: offertes, facturen, portaal en meer.",
            "resultaten.html", inhoud)
