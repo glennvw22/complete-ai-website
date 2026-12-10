@@ -1,6 +1,8 @@
 /* Meting op de advertentiepagina (minder-kantoorwerk.html en de bedankpagina), alleen met toestemming.
    Zonder akkoord gaat er niets naar Meta: het script van Meta wordt dan niet eens geladen.
-   Gemeten: PageView (pagina geopend) en Lead (aanvraag verstuurd). Nooit de inhoud van het formulier. */
+   Gemeten: PageView (pagina geopend), de video (gestart, half, uitgekeken), de knop naar het formulier,
+   bellen of mailen (Contact), de stappen van het formulier en Lead (aanvraag verstuurd).
+   Nooit de inhoud van het formulier. */
 (function () {
   'use strict';
   var PIXEL = '1481995586697060';
@@ -11,6 +13,34 @@
   function lees(soort, naam) { try { return window[soort].getItem(naam); } catch (e) { return null; } }
   function bewaar(soort, naam, waarde) { try { window[soort].setItem(naam, waarde); } catch (e) {} }
   function wis(soort, naam) { try { window[soort].removeItem(naam); } catch (e) {} }
+
+  /* Wat een bezoeker doet, elk hooguit één keer per bezoek. Zonder akkoord bestaat window.fbq niet en gaat er niets weg. */
+  var gemeld = {};
+  function meld(naam, soort) {
+    if (!window.fbq || gemeld[naam]) return;
+    gemeld[naam] = true;
+    window.fbq(soort || 'trackCustom', naam);
+  }
+  function deelGekeken(v) {   // echt afgespeeld, dus doorspoelen telt niet
+    var s = 0;
+    for (var i = 0; i < v.played.length; i++) s += v.played.end(i) - v.played.start(i);
+    return v.duration ? s / v.duration : 0;
+  }
+  document.addEventListener('play', function (e) { if (e.target.tagName === 'VIDEO') meld('VideoGestart'); }, true);
+  document.addEventListener('timeupdate', function (e) {
+    if (e.target.tagName !== 'VIDEO') return;
+    var d = deelGekeken(e.target);
+    if (d >= 0.5) meld('VideoHalf');
+    if (d >= 0.95) meld('VideoUitgekeken');
+  }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h === '#aanvraag') meld('KnopKennismaking');
+    else if (/^(tel|mailto):/.test(h)) meld('Contact', 'track');
+  });
+  document.addEventListener('cai:funnel', function (e) { meld(e.detail); });   // de stappen uit tunnel.js
 
   function laad() {
     if (window.fbq) return;
@@ -64,7 +94,7 @@
     vak.setAttribute('aria-labelledby', 'meting-kop');
     vak.innerHTML = '<div class="n-meting-in">' +
       '<p class="n-meting-kop" id="meting-kop">Mogen wij meten of deze pagina werkt?</p>' +
-      '<p>Alleen als u akkoord gaat, plaatst Meta (Facebook en Instagram) cookies. Daarmee zien wij of onze advertentie tot een aanvraag leidt en kan Meta u later advertenties van ons tonen. Weigert u, dan werkt alles gewoon. <a href="privacy.html#cookies">Meer uitleg</a></p>' +
+      '<p>Alleen als u akkoord gaat, plaatst Meta (Facebook en Instagram) cookies. Daarmee zien wij wat u hier doet (zoals de video starten of een aanvraag versturen), niet wat u invult, en kan Meta u later advertenties van ons tonen. Weigert u, dan werkt alles gewoon. <a href="privacy.html#cookies">Meer uitleg</a></p>' +
       '<div class="n-meting-knoppen">' +
       '<button type="button" class="n-knop n-knop-vol" data-keuze="nee">Weigeren</button>' +
       '<button type="button" class="n-knop n-knop-vol" data-keuze="ja">Akkoord</button>' +

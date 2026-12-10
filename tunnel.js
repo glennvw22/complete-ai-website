@@ -15,10 +15,27 @@
   var knoptekst = knop ? knop.textContent : '';
   var nu = 0;
 
+  /* Wat de bezoeker doet gaat als seintje naar meting.js, die alleen na akkoord iets doorgeeft. */
+  function seintje(naam) { document.dispatchEvent(new CustomEvent('cai:funnel', { detail: naam })); }
+
+  /* Via welke advertentie iemand kwam staat in het adres van de pagina. Dat gaat alleen mee met de aanvraag
+     die de bezoeker zelf verstuurt; er wordt niets op het apparaat bewaard. */
+  function herkomst() {
+    var q = new URLSearchParams(location.search);
+    var lees = function (k) { return (q.get(k) || '').replace(/[\u0000-\u001f<>"{}]/g, '').trim().slice(0, 60); };
+    var ad = lees('utm_content'), campagne = lees('utm_campaign'), bron = lees('utm_source'), plek = lees('utm_term');
+    if (!ad && !bron) return q.has('fbclid') ? { kort: 'Facebook of Instagram', lang: 'Facebook of Instagram' } : null;
+    var platform = { fb: 'Facebook', ig: 'Instagram', msg: 'Messenger', an: 'Audience Network' }[bron] || bron;
+    var kort = 'Advertentie' + (ad ? ' ' + ad : '');
+    var details = [campagne && 'campagne ' + campagne, platform, plek].filter(Boolean).join(', ');
+    return { kort: kort, lang: kort + (details ? ' (' + details + ')' : '') };
+  }
+
   function toon(n, focus) {
     nu = n;
     velden.forEach(function (v, k) { v.hidden = k !== n; });
     teller.textContent = 'Stap ' + (n + 1) + ' van ' + velden.length;
+    if (focus && n === 2) seintje('FormulierGegevens');
     balk.style.width = Math.round(((n + 1) / velden.length) * 100) + '%';
     if (focus) {
       var l = velden[n].querySelector('legend');
@@ -35,6 +52,7 @@
       Array.prototype.forEach.call(f.querySelectorAll('.n-opt[data-waarde]'), function (x) { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('sel'); b.setAttribute('aria-pressed', 'true');
       soort.value = b.getAttribute('data-waarde');
+      seintje('FormulierGestart');
       setTimeout(function () { toon(1, true); }, 180);
     });
   });
@@ -62,9 +80,12 @@
     var fd = new FormData(f);
     if ((fd.get('_honey') || '').toString() !== '') { location.href = 'minder-kantoorwerk-bedankt.html'; return; }
     var v = function (k) { return (fd.get(k) || '').toString().trim(); };
+    var h = herkomst();
+    if (h) fd.set('gevonden_via', h.kort);   // wordt bij de aanvraag bewaard; de Telegrammelding toont de regel Herkomst
     fd.set('bericht', ['Via de tunnelpagina minder-kantoorwerk.html',
+      h ? 'Herkomst: ' + h.lang : '',
       'Soort bedrijf: ' + (v('soort') || '-'),
-      'Hier gaat de meeste tijd naartoe: ' + (v('tijd') || '-')].join('\n'));
+      'Hier gaat de meeste tijd naartoe: ' + (v('tijd') || '-')].filter(Boolean).join('\n'));
     window.CAI.basisVelden(fd, 'Kennismaking aanvragen (tunnelpagina)');
     knop.disabled = true;
     knop.textContent = 'Bezig met versturen…';
@@ -75,6 +96,7 @@
         location.href = 'minder-kantoorwerk-bedankt.html';
         return;
       }
+      seintje('VersturenMislukt');
       knop.disabled = false;
       knop.textContent = knoptekst;
       stand.hidden = false;
