@@ -86,7 +86,7 @@ PAGINAS = [
  "levertijd": "Live in 1 tot 2 weken",
  "uitkomsten": [
      ("1", "persoon die u spreekt, van het eerste gesprek tot en met de oplevering"),
-     ("0", "cookiebanners: er staat geen tracking op die er een vereist"),
+     ("3", "onderdelen in één hand: ontwerp, teksten en bouw"),
      ("1–2 wk", "van akkoord tot live, inclusief teksten"),
  ],
  "slot_kop": "Wat kan uw website in uw situatie opleveren?",
@@ -113,7 +113,7 @@ PAGINAS = [
    ("Kan ik later zelf wijzigingen doorvoeren?",
     "Ja. Kleine wijzigingen, zoals een tekst, een prijs of openingstijden, vallen onder het maandbedrag: u stuurt één bericht en krijgt binnen één werkdag reactie. Wilt u het liever zelf doen, dan richten wij dat zo in dat het zonder technische kennis kan."),
    ("Heb ik een cookiebanner nodig?",
-    "Een cookiebanner is nodig zodra een site tracking-cookies plaatst, want daarvoor is toestemming vereist. Onze websites bevatten geen tracking die dat vraagt, dus deze site heeft geen banner. Komt er later tracking bij, bijvoorbeeld voor advertenties, dan bespreken wij vooraf wat dat betekent."),
+    "Een cookiebanner is nodig zodra een site tracking-cookies plaatst, want daarvoor is toestemming vereist. Op een website die wij bouwen staat standaard geen tracking die dat vraagt, en dan is er ook geen banner nodig. Komt er later tracking bij, bijvoorbeeld voor advertenties, dan bespreken wij vooraf wat dat betekent."),
  ],
  "inhoud": "\n\n  <hr class=\"streep\">\n\n".join([
    sectie("De situatie", "Representatief zijn en resultaat opleveren zijn twee verschillende zaken.",
@@ -1083,7 +1083,7 @@ PAGINAS = [
  "uitkomsten": [
      ("APK", "op tijd bericht naar uw klant, zonder dat iemand een lijst bijhoudt"),
      ("24/7", "bereikbaar, ook \u2019s avonds en in het weekend"),
-     ("0", "handmatige stappen tussen werkorder en factuur"),
+     ("Factuur", "volgt uit de werkorder, zonder overtypen"),
  ],
  "slot_kop": "Een half uur, aan de balie.",
  "slot_tekst": "Wij komen langs op een rustig moment en kijken mee met hoe het nu loopt: de telefoon, de planning, de APK-lijst en de facturatie. Daarna weet u waar de tijd verdwijnt. Kosteloos en vrijblijvend.",
