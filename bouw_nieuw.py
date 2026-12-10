@@ -121,6 +121,7 @@ schrijf_schil_css()
 CSS_V, JS_V, SCAN_V, SCHIL_V = stempel("nieuw.css"), stempel("nieuw.js"), stempel("scan.js"), stempel("nieuw-schil.css")
 BEO_V = stempel("beoordeling.js")
 TUN_V = stempel("tunnel.js")
+METING_V, METING_CSS_V = stempel("meting.js"), stempel("meting.css")
 
 ICON = {
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -310,6 +311,13 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
         js = f'<script src="beoordeling.js?v={BEO_V}" defer></script>\n'
     if extra_js == "tunnel":
         js = f'<script src="tunnel.js?v={TUN_V}" defer></script>\n'
+    if tunnel:
+        # alleen de advertentiepagina en de bedankpagina mogen (na akkoord, zie meting.js) met Meta praten
+        csp = (csp.replace("script-src 'self';", "script-src 'self' https://connect.facebook.net;")
+                  .replace("img-src 'self' data:;", "img-src 'self' data: https://www.facebook.com;")
+                  .replace("connect-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net"))
+        js += (f'<link rel="stylesheet" href="meting.css?v={METING_CSS_V}">\n'
+               f'<script src="meting.js?v={METING_V}" defer></script>\n')
     t = html.escape(titel, quote=True)
     o = html.escape(omschrijving, quote=True)
     ot = html.escape(og_titel or titel, quote=True)
@@ -961,6 +969,7 @@ TUNNELVOET = f"""<footer class="n-voet n-tvoet">
       <span>btw-id {BTW_ID}</span>
       <a href="privacy.html">Privacyverklaring</a>
       <a href="voorwaarden.html">Algemene voorwaarden</a>
+      <a id="meting" href="#meting" data-meting>Cookie-instellingen</a>
     </div>
   </div>
 </footer>"""

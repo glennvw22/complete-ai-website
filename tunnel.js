@@ -70,7 +70,11 @@
     knop.textContent = 'Bezig met versturen…';
     stand.hidden = true;
     window.CAI.verstuur(fd).then(function (ok) {
-      if (ok) { location.href = 'minder-kantoorwerk-bedankt.html'; return; }
+      if (ok) {
+        try { sessionStorage.setItem('cai_aanvraag', '1'); } catch (x) {}   // meting.js telt hiermee precies één aanvraag
+        location.href = 'minder-kantoorwerk-bedankt.html';
+        return;
+      }
       knop.disabled = false;
       knop.textContent = knoptekst;
       stand.hidden = false;

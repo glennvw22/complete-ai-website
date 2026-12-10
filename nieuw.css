@@ -596,6 +596,7 @@ a.n-kaart{text-decoration:none}
 @media (max-width:620px){.n-tkop-tel span{display:none}.n-tkop-tel{width:44px;justify-content:center}}
 .n-tkop .n-knop{white-space:nowrap}
 @media (max-width:620px){.n-tkop .n-wrap{gap:8px}.n-tkop-rechts{gap:6px}.n-tkop .n-knop-klein{padding:.65rem 1rem;font-size:.9rem}.n-thero .n-boven::before{display:none}}
+@media (max-width:370px){.n-tkop-tel{display:none}}   /* 10-12-2026: op 320 breed stak de knop 44 pixels buiten beeld; bellen kan onderaan het formulier */
 .n-thero{text-align:center;padding-block:clamp(36px,6vw,72px) clamp(44px,6vw,80px)}
 .n-thero h1{font-size:clamp(2rem,1.2rem + 3vw,3.4rem);max-width:24ch;margin:0 auto;letter-spacing:-.02em;line-height:1.1}
 .n-thero .n-lead{margin:1.2rem auto 0;max-width:58ch;color:var(--inkt-zacht);font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
