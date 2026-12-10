@@ -85,7 +85,7 @@ PAGINAS = [
  "lead": 'Bij Complete AI kunt u een website laten maken zonder losse partijen: wij ontwerpen, schrijven de teksten en bouwen de site. Ontwerp, teksten en bouw zijn eenmalig; hosting, back-ups, updates en kleine wijzigingen zitten in een vast maandbedrag. De site staat binnen één tot twee weken live en is snel op mobiel. U spreekt tot het einde dezelfde persoon.',
  "levertijd": "Live in 1 tot 2 weken",
  "uitkomsten": [
-     ("0,7 s", "laadtijd van deze pagina; dezelfde norm geldt voor uw site"),
+     ("1", "persoon die u spreekt, van het eerste gesprek tot en met de oplevering"),
      ("0", "cookiebanners: er staat geen tracking op die er een vereist"),
      ("1–2 wk", "van akkoord tot live, inclusief teksten"),
  ],
@@ -130,7 +130,7 @@ PAGINAS = [
           krijgtblok([
             ("Ontwerp op maat", "Geen sjabloon met een logo erin. Het ontwerp volgt uw bedrijf, uw klanten en uw doelstelling."),
             ("Mobiel eerst", "Wij ontwerpen op telefoonformaat en werken omhoog naar de laptop, niet andersom. Google gebruikt de mobiele versie van een pagina om die op te nemen en te beoordelen."),
-            ("Snelheid als uitgangspunt", "Geen zware paginabouwers of tientallen plug-ins. Deze pagina laadt in ongeveer 0,7 seconde; dat is de norm."),
+            ("Snelheid als uitgangspunt", "Geen zware paginabouwers of tientallen plug-ins, zodat de pagina snel laadt, ook op een telefoon."),
             ("Teksten die kloppen", "Geschreven op basis van één gesprek, in uw taal en gericht op de klant die u wilt bereiken."),
             ("Vindbaar vanaf dag één", "Correcte structuur, sitemap, structuurdata en een volledig ingericht Google-bedrijfsprofiel."),
             ("Formulier dat aankomt", "Een formulier dat werkt lijkt vanzelfsprekend. Toch verdwijnt een aanvraag zodra het onderweg misgaat, zonder dat iemand het merkt. Wij zorgen dat het formulier aankomt."),
@@ -160,7 +160,7 @@ PAGINAS = [
           <li><strong>Voorstel.</strong> Binnen één werkdag ligt er een voorstel op papier: wat wij bouwen, wanneer het staat en één vaste prijs zonder nacalculatie. Die prijs bestaat uit een eenmalig deel voor de bouw en een vast maandbedrag voor onderhoud en bijsturing.</li>
           <li><strong>Uw keuze.</strong> U beslist of u het voorstel accepteert. Blijkt dat uw bestaande site voldoet, dan hoort u dat in de intake.</li>
         </ol>
-        <div class="noot"><p>Wilt u vooraf een indruk? Vertel in de <a href="index.html#contact">intake</a> welke pagina’s en functies u in gedachten heeft. Binnen één werkdag weet u waar uw wensen uitkomen.</p></div>""", "kosten"),
+        <div class="noot"><p>Wilt u vooraf een indruk? Vertel in de <a href="/#contact">intake</a> welke pagina’s en functies u in gedachten heeft. Binnen één werkdag weet u waar uw wensen uitkomen.</p></div>""", "kosten"),
 
    proza("All-in", "Wat hoort er bij een all-in maandbedrag?", """        <p>All-in zegt niets over wat erin zit. Het is een woord van de aanbieder, en wat eronder valt staat in het voorstel. Vraag daarom altijd wat er precies onder valt.</p>
         <h3>Wat bij Complete AI in het maandbedrag zit</h3>
@@ -256,7 +256,7 @@ PAGINAS = [
         <p>Google sluit het niet uit. Volgens Google kan generatieve AI nuttig zijn om een onderwerp te onderzoeken en om structuur aan te brengen in eigen inhoud. Veel pagina’s maken zonder waarde voor bezoekers kan wel in strijd zijn met de spamregels. Daarom telt vooral of de inhoud juist is en bezoekers helpt.</p>
         <h3>Wanneer AI genoeg is en wanneer niet</h3>
         <p>Het is genoeg wanneer de site vooral iets toont, geen aanvragen hoeft op te leveren en u zelf tijd heeft voor de controles hierboven. Het is niet genoeg wanneer de site aanvragen moet opleveren en u iemand zoekt die verantwoordelijk is voor het geheel.</p>
-        <p>Bij Complete AI is dat één persoon: Glenn van Wijngaarden bouwt de site, zet hem live en blijft uw aanspreekpunt. Wij beginnen met een gesprek over uw bedrijf, omdat de teksten daaruit voortkomen. Blijkt in de <a href="index.html#contact">intake</a> dat een eenvoudigere oplossing volstaat, dan hoort u dat ook.</p>""", "ai"),
+        <p>Bij Complete AI is dat één persoon: Glenn van Wijngaarden bouwt de site, zet hem live en blijft uw aanspreekpunt. Wij beginnen met een gesprek over uw bedrijf, omdat de teksten daaruit voortkomen. Blijkt in de <a href="/#contact">intake</a> dat een eenvoudigere oplossing volstaat, dan hoort u dat ook.</p>""", "ai"),
 
    proza("Maatwerk of sjabloon", "Maatwerk of sjabloon: wat past bij uw bedrijf?", """        <p>Een sjabloon is een kant-en-klaar ontwerp dat u vult met eigen teksten en beeld. Maatwerk is een ontwerp dat uit uw bedrijf volgt. Beide zijn te verdedigen. De keuze hangt af van wat de site moet doen.</p>
         <div class="tabelwrap"><table>
@@ -279,7 +279,7 @@ PAGINAS = [
         <h3>Wat er op deze site staat</h3>
         <ul>
           <li><strong>Statische pagina’s.</strong> Geen database en geen inlogscherm.</li>
-          <li><strong>Laadtijd van ongeveer 0,7 seconde</strong>, ook op een telefoon.</li>
+          <li><strong>Lichte pagina’s</strong>, die ook op een telefoon snel laden.</li>
           <li><strong>Geen cookiebanner.</strong> De site plaatst geen tracking-cookies en gebruikt geen advertentienetwerken of analysediensten die gedrag volgen. Zie ook de <a href="privacy.html">privacyverklaring</a>.</li>
           <li><strong>Geen bestanden van derden bij het openen van een pagina.</strong> Lettertype, opmaak en script komen van dezelfde server.</li>
           <li><strong>Structuur per pagina.</strong> Elke dienstpagina heeft een eigen titel en beschrijving, één hoofdkop, een kruimelpad en structuurdata voor de pagina, het kruimelpad en de veelgestelde vragen. Alle pagina’s staan in de sitemap.</li>
@@ -707,7 +707,7 @@ PAGINAS = [
         <p>Een voorstel wordt bepaald door wat de telefonist voor uw bedrijf afhandelt: alleen opnemen en noteren, of ook bestellingen en afspraken. Daarnaast tellen de koppelingen die daarvoor nodig zijn, zoals de agenda, de talen waarin hij spreekt en de momenten waarop hij opneemt.</p>
 
         <h3>Hoe het voorstel tot stand komt</h3>
-        <p>In de intake van een half uur bepalen we wat hij moet afhandelen. Binnen één werkdag ligt er een voorstel met één vaste prijs: eenmalig voor de bouw en een vast maandbedrag, zonder nacalculatie. Het abonnement is maandelijks opzegbaar. Plan een <a href="index.html#contact">intake</a> om het voor uw situatie te laten doorrekenen.</p>
+        <p>In de intake van een half uur bepalen we wat hij moet afhandelen. Binnen één werkdag ligt er een voorstel met één vaste prijs: eenmalig voor de bouw en een vast maandbedrag, zonder nacalculatie. Het abonnement is maandelijks opzegbaar. Plan een <a href="/#contact">intake</a> om het voor uw situatie te laten doorrekenen.</p>
 
         <h3>Zo vergelijkt u aanbieders</h3>
         <p>Wilt u routes of aanbieders vergelijken, weet dan eerst hoeveel gesprekken er binnenkomen en op welke uren. Noteer daarom een week lang wanneer de telefoon gaat, wanneer niemand opneemt en waarover er wordt gebeld. Dat zijn ook de eerste vragen in onze intake.</p>""",
@@ -818,7 +818,7 @@ PAGINAS = [
  "levertijd": "Leestijd ongeveer 12 minuten",
  "uitkomsten": [
      ("4–6 uur", "administratie per week bij Aronza, sinds mei 2026 teruggebracht tot nul"),
-     ("14%", "van de bedrijven met 2 tot 10 werkzame personen gebruikte in 2025 AI (CBS, voorlopig)"),
+     ("14%", 'van de bedrijven met 2 tot 10 werkzame personen gebruikte in 2025 AI (<a href="https://www.cbs.nl/nl-nl/nieuws/2025/50/bedrijven-gebruiken-ai-vaakst-voor-marketing-of-verkoop" rel="noopener" target="_blank">CBS</a>, voorlopig)'),
      ("1", "taak tegelijk automatiseren: zo ziet u bij elke stap wat het oplevert"),
  ],
  "slot_kop": "Benieuwd wat er in uw situatie mogelijk is?",
@@ -974,7 +974,7 @@ PAGINAS = [
           <li>Wat merken klanten of leveranciers ervan?</li>
         </ul>
         <p>Hoe u een workflow op papier zet, leest u in <a href="wat-is-workflow-automatisering.html">Wat is workflow automatisering?</a>. Waar de kosten van afhangen, staat in <a href="wat-kost-automatisering.html">Wat kost automatisering?</a>. Wat gemiste telefoontjes u kosten, berekent u met de <a href="gemiste-oproepen-berekenen.html">rekentool voor gemiste oproepen</a>.</p>
-        <p>Wilt u dit niet alleen doen? Een <a href="index.html#contact">intake van een half uur</a> is kosteloos en vrijblijvend. Daarin bepalen we welke taak bij u het meeste oplevert.</p>
+        <p>Wilt u dit niet alleen doen? Een <a href="/#contact">intake van een half uur</a> is kosteloos en vrijblijvend. Daarin bepalen we welke taak bij u het meeste oplevert.</p>
       </div>""", "beginnen"),
 
    proza("De grens", "Waar u zelf blijft beslissen.",
@@ -1081,7 +1081,7 @@ PAGINAS = [
  "lead": 'In een werkplaats kunt u de telefoon niet altijd opnemen. Complete AI zorgt dat gesprekken worden aangenomen, dat APK-klanten vanzelf terugkomen en dat de administratie meeloopt met het werk.',
  "levertijd": "Herinneringen binnen enkele werkdagen \u00b7 telefoon binnen 2 weken",
  "uitkomsten": [
-     ("100%", "van de APK-klanten krijgt op tijd bericht, zonder dat iemand een lijst bijhoudt"),
+     ("APK", "op tijd bericht naar uw klant, zonder dat iemand een lijst bijhoudt"),
      ("24/7", "bereikbaar, ook \u2019s avonds en in het weekend"),
      ("0", "handmatige stappen tussen werkorder en factuur"),
  ],
@@ -1207,8 +1207,8 @@ PAGINAS = [
  "levertijd": "Administratie binnen enkele werkdagen \u00b7 telefoon binnen 2 weken",
  "uitkomsten": [
      ("24/7", "bereikbaar, ook wanneer u op een dak of in een kruipruimte zit"),
-     ("1 dag", "van aanvraag naar offerte, in plaats van een week"),
-     ("0", "avonden per week aan facturen en herinneringen"),
+     ("Offerte", "de aanvraag staat vast terwijl u werkt, zodat hij niet blijft liggen"),
+     ("Facturen", "en herinneringen gaan vanzelf de deur uit"),
  ],
  "slot_kop": "Een half uur, in de bus of aan de keukentafel.",
  "slot_tekst": "Wij komen langs of bellen op een moment dat het uitkomt. In een half uur brengen we in kaart hoeveel aanvragen u misloopt en hoeveel avonden per week aan administratie opgaan. Kosteloos en vrijblijvend.",
@@ -1609,14 +1609,14 @@ PAGINAS = [
  "soort": "gids",
  "dienst": "Processen automatiseren: voorbeelden",
  "titel": "Processen automatiseren: voorbeelden & aanpak | Complete AI",
- "beschrijving": "Welke processen u kunt automatiseren, per afdeling: wat er nu met de hand gebeurt, wat de automatisering overneemt en hoe u kiest waar u begint.",
- "omschrijving": "Overzicht van processen die zich lenen voor automatisering in een mkb-bedrijf, per afdeling, met per proces wat er nu met de hand gebeurt en wat de automatisering overneemt.",
+ "beschrijving": "Welke processen u kunt automatiseren, per onderdeel van uw bedrijf: wat de automatisering overneemt, welk proces eerst komt en hoe u begint.",
+ "omschrijving": "Overzicht van processen die zich lenen voor automatisering in een mkb-bedrijf, per onderdeel, met wat de automatisering overneemt.",
  "ogen": "Gids",
  "h1": 'Processen automatiseren: <span class="glans">welke processen lenen zich ervoor</span>?',
- "lead": """Processen automatiseren kan bij elk proces dat terugkomt, een vaste volgorde heeft en een uitkomst geeft die u kunt controleren, zoals een offerte opvolgen of een factuur versturen. In een mkb-bedrijf zijn dat de processen rond klanten, planning, geld, personeel, voorraad en cijfers, hieronder per afdeling uitgewerkt. Welke onderdelen Complete AI voor uw situatie inricht, volgt uit de intake: <a href="automatisering.html">zo werkt bedrijfsprocessen automatiseren bij ons</a>.""",
+ "lead": """Processen automatiseren kan bij elk proces dat terugkomt, een vaste volgorde heeft en een uitkomst geeft die u kunt controleren, zoals een offerte opvolgen of een factuur versturen. In een mkb-bedrijf zijn dat bijvoorbeeld de processen rond klanten, planning, bereikbaarheid, geld, boekhouding en marketing, hieronder per onderdeel uitgewerkt. Welke onderdelen Complete AI voor uw situatie inricht, volgt uit de intake: <a href="automatisering.html">zo werkt bedrijfsprocessen automatiseren bij ons</a>.""",
  "levertijd": "Leestijd ongeveer 17 minuten",
  "uitkomsten": [
-     ("8", "afdelingen, met per proces wat er nu met de hand gebeurt en wat de automatisering overneemt"),
+     ("6", "onderdelen van uw bedrijf, met wat de automatisering daar overneemt"),
      ("3", "kenmerken van een proces dat zich leent: herhaling, vaste volgorde, meetbare uitkomst"),
      ("1", "proces tegelijk: zo blijft zichtbaar wat elke stap oplevert"),
  ],
@@ -1638,7 +1638,7 @@ PAGINAS = [
    ("Hoeveel tijd kan automatisering besparen?",
     """Dat verschilt per bedrijf en per proces. Bij Aronza, het e-commercebedrijf van de oprichter van Complete AI, ging de administratie van vier tot zes uur per week naar nul. Wat u kunt verwachten, bepaalt u door vooraf een week op te nemen wat de taken kosten. Hoe dat is opgebouwd leest u in <a href="case-aronza.html">de klantcase</a>."""),
    ("Welk proces automatiseer ik als eerste?",
-    """Het proces dat wekelijks terugkomt, elke keer dezelfde stappen volgt en de meeste uren kost. Bij Aronza was dat de facturatie, samen met de kosten. Een factuur of bericht dat naar een klant gaat, krijgt eerst een goedkeuringsstap. Lukt het niet om te kiezen, dan doet de <a href="index.html#contact">intake</a> dat samen met u."""),
+    """Het proces dat wekelijks terugkomt, elke keer dezelfde stappen volgt en de meeste uren kost. Bij Aronza was dat de facturatie, samen met de kosten. Een factuur of bericht dat naar een klant gaat, krijgt eerst een goedkeuringsstap. Lukt het niet om te kiezen, dan doet de <a href="/#contact">intake</a> dat samen met u."""),
    ("Moet ik mijn huidige systemen vervangen?",
     """Nee. Automatisering sluit aan op wat u al gebruikt: de boekhouding, de agenda, de telefonie. Hoe dat in een traject verloopt, staat bij <a href="automatisering.html">bedrijfsprocessen automatiseren</a>."""),
  ],
@@ -1869,16 +1869,16 @@ PAGINAS = [
  "bestand": "wat-is-workflow-automatisering.html",
  "soort": "gids",
  "dienst": "Wat is workflow automatisering?",
- "titel": "Wat is workflow automatisering? Voorbeelden | Complete AI",
- "beschrijving": "Wat workflow automatisering is, uit welke onderdelen een workflow bestaat en hoe u er een op papier zet, met tien voorbeelden uit een klein bedrijf.",
- "omschrijving": "Uitleg over workflow automatisering voor het mkb: wat een workflow is, het verschil met een losse taak, RPA en AI, de bouwstenen, tien voorbeelden per afdeling en hoe u een workflow op papier zet.",
+ "titel": "Wat is workflow automatisering? Uitleg | Complete AI",
+ "beschrijving": "Wat workflow automatisering is, het verschil tussen taak, workflow en proces, wat het oplevert en hoe u er in vier stappen mee begint.",
+ "omschrijving": "Uitleg over workflow automatisering voor het mkb: wat een workflow is, het verschil met een taak en een proces, wat het oplevert en hoe u begint.",
  "ogen": "Gids",
- "h1": 'Wat is <span class="glans">workflow automatisering</span>? Uitleg met voorbeelden voor het mkb',
+ "h1": 'Wat is <span class="glans">workflow automatisering</span>? Uitleg en aanpak voor het mkb',
  "lead": "Workflow automatisering is het laten uitvoeren van een vaste reeks stappen door software, zodat werk vanzelf van de ene stap naar de volgende gaat. Een workflow is die reeks zelf: een aanleiding, stappen, voorwaarden en een uitkomst, zoals een order die voorraad, factuur en klantdossier bijwerkt. Complete AI richt dit in voor mkb-bedrijven in Nederland en België.",
  "levertijd": "Leestijd ongeveer 15 minuten",
  "uitkomsten": [
      ("5", "onderdelen: aanleiding, stappen, voorwaarden, goedkeuring en uitkomst"),
-     ("10", "voorbeelden uit een klein bedrijf, met aanleiding, route en wat bij u blijft"),
+     ("4", "stappen om te beginnen: kiezen, op papier zetten, automatiseren en meten"),
      ("1", "workflow tegelijk beginnen: zo blijft zichtbaar wat elke stap oplevert"),
  ],
  "slot_kop": "Welke workflow kost u de meeste tijd?",
@@ -2146,7 +2146,7 @@ PAGINAS = [
           ]) + """
       <div class="proza reveal">
         <h3>Waarom dit voor uw workflow telt</h3>
-        <p>Dat 17 automatiseringen vandaag al draaien en getest zijn, verklaart waarom een workflow bij een klant binnen enkele werkdagen kan staan. Wij beginnen niet bij nul: we kiezen de onderdelen, richten ze in met uw gegevens en koppelen ze aan de boekhouding, agenda of telefonie die u al gebruikt. Welke workflow bij u als eerste aan de beurt is, bepalen we in de <a href="index.html#contact">intake</a>. Wat u van de kosten kunt verwachten, staat in <a href="wat-kost-automatisering.html">wat kost automatisering</a>.</p>
+        <p>Dat 17 automatiseringen vandaag al draaien en getest zijn, verklaart waarom een workflow bij een klant binnen enkele werkdagen kan staan. Wij beginnen niet bij nul: we kiezen de onderdelen, richten ze in met uw gegevens en koppelen ze aan de boekhouding, agenda of telefonie die u al gebruikt. Welke workflow bij u als eerste aan de beurt is, bepalen we in de <a href="/#contact">intake</a>. Wat u van de kosten kunt verwachten, staat in <a href="wat-kost-automatisering.html">wat kost automatisering</a>.</p>
       </div>""", "eigen-praktijk"),
 
  ]),
@@ -2158,15 +2158,15 @@ PAGINAS = [
  "soort": "gids",
  "dienst": "AI-agent voor uw bedrijf",
  "titel": "Wat is een AI-agent? Uitleg voor uw bedrijf | Complete AI",
- "beschrijving": "Wat een AI-agent is, hoe hij verschilt van een chatbot en een vaste automatisering en welke taken hij in een mkb-bedrijf overneemt, met de wet erbij.",
- "omschrijving": "Uitleg voor het mkb: wat een AI-agent is, het verschil met een chatbot, een vaste automatisering en een AI-assistent, welke taken hij overneemt, waar u zelf beslist, wat er misgaat en welke wet geldt.",
+ "beschrijving": "Wat een AI-agent is, hoe hij verschilt van een chatbot, welke taken hij in een mkb-bedrijf overneemt, waar u zelf beslist en wat de wet vraagt.",
+ "omschrijving": "Uitleg voor het mkb: wat een AI-agent is, het verschil met een chatbot, welke taken hij overneemt, waar u zelf beslist en welke wet geldt.",
  "ogen": "Gids",
  "h1": 'Wat is een <span class="glans">AI-agent voor uw bedrijf</span>?',
  "lead": "Een AI-agent is software waarin een taalmodel zelf bepaalt welke stappen een taak vraagt en welke koppelingen het daarvoor gebruikt, zoals uw agenda of boekhouding. Voor een mkb-bedrijf betekent dat software die één afgebakende taak van u overneemt, zoals de telefoon opnemen en een afspraak inplannen, terwijl u bepaalt wat zonder uw akkoord de deur uitgaat. Complete AI richt dat in voor bedrijven in Nederland en België.",
  "levertijd": "Leestijd ongeveer 20 minuten",
  "uitkomsten": [
-     ("4", "soorten software naast elkaar gezet: vaste automatisering, AI-assistent, chatbot en AI-agent"),
-     ("3", "standen voor uw akkoord: voorbereiden, uitvoeren na akkoord, zelfstandig binnen grenzen"),
+     ("1", "afgebakende taak om mee te beginnen, die elke week terugkomt"),
+     ("4", "stappen om klein te beginnen: taak kiezen, grenzen stellen, meekijken, uitbreiden"),
      ("2 aug. 2026", "sinds die datum geldt artikel 50 van de AI-verordening voor AI die met mensen praat"),
  ],
  "slot_kop": "Welke taak zou een AI-agent bij u kunnen overnemen?",
@@ -2401,7 +2401,7 @@ PAGINAS = [
         <p>Na vier weken controleert u drie dingen: klopt wat er is verwerkt met wat u zelf had gedaan, hoeveel tijd kost de taak nu nog en welke uitzonderingen zijn er langsgekomen. De vragen voor die controle staan bij <a href="ai-voor-uw-bedrijf.html#beginnen">AI voor uw bedrijf</a>.</p>
 
         <h3>Wat kost een AI-agent?</h3>
-        <p>Een bedrag zonder gesprek zegt weinig, omdat de kosten afhangen van vijf dingen: het aantal taken dat de agent overneemt, het aantal koppelingen met uw systemen, het aantal uitzonderingen dat hij moet kennen, het aantal goedkeuringsstappen en het onderhoud daarna. Bij Complete AI ligt na de intake van een half uur binnen één werkdag een voorstel met één vaste prijs: eenmalig voor de bouw en een vast maandbedrag voor onderhoud, zonder nacalculatie. Hoe een voorstel tot stand komt, staat op <a href="wat-kost-automatisering.html">Wat kost automatisering?</a>. Wilt u eerst weten wat een taak nu kost, dan is <a href="index.html#contact">een intake van een half uur</a> kosteloos en vrijblijvend.</p>""",
+        <p>Een bedrag zonder gesprek zegt weinig, omdat de kosten afhangen van vijf dingen: het aantal taken dat de agent overneemt, het aantal koppelingen met uw systemen, het aantal uitzonderingen dat hij moet kennen, het aantal goedkeuringsstappen en het onderhoud daarna. Bij Complete AI ligt na de intake van een half uur binnen één werkdag een voorstel met één vaste prijs: eenmalig voor de bouw en een vast maandbedrag voor onderhoud, zonder nacalculatie. Hoe een voorstel tot stand komt, staat op <a href="wat-kost-automatisering.html">Wat kost automatisering?</a>. Wilt u eerst weten wat een taak nu kost, dan is <a href="/#contact">een intake van een half uur</a> kosteloos en vrijblijvend.</p>""",
          "beginnen",
          "Een agent bouwen is het kleinste deel van het werk. Het werk zit eromheen."),
 
@@ -2435,7 +2435,7 @@ PAGINAS = [
    ("Wat kost een AI-agent?",
     """Een AI-agent heeft dezelfde posten als andere automatisering, plus het gebruik van het AI-model, dat per hoeveelheid verwerkte tekst wordt berekend. Wat u betaalt, hangt dus mede af van het aantal gesprekken of berichten. Na de intake ligt er één vaste prijs op papier. Zie <a href="#ai-agent">wat kost een AI-agent</a>."""),
    ("Wat kost procesautomatisering?",
-    """Procesautomatisering kost wat het werk kost om een proces in te richten, te koppelen, te testen en bij te houden. Eén proces is minder werk dan een keten van processen die op elkaar aansluiten. Zonder gesprek noemen wij daarom geen bedrag. Binnen één werkdag na de <a href="index.html#contact">intake</a> ligt er een voorstel."""),
+    """Procesautomatisering kost wat het werk kost om een proces in te richten, te koppelen, te testen en bij te houden. Eén proces is minder werk dan een keten van processen die op elkaar aansluiten. Zonder gesprek noemen wij daarom geen bedrag. Binnen één werkdag na de <a href="/#contact">intake</a> ligt er een voorstel."""),
    ("Waarom noemt Complete AI geen bedrag?",
     """Omdat een bedrag zonder aannames weinig zegt. Twee bedrijven met hetzelfde proces krijgen een verschillend voorstel wanneer hun koppelingen, uitzonderingen en goedkeuringsstappen verschillen. Wij leggen liever na een intake één vaste prijs op tafel die klopt dan een bandbreedte die dat niet doet. Zie <a href="#voorbeeld">het voorbeeld met twee bedrijven</a>."""),
    ("Zijn er kosten bovenop het voorstel?",
@@ -2575,7 +2575,7 @@ PAGINAS = [
         <h3>Waarom een intake en geen prijslijst</h3>
         <p>De intake stelt de vragen waarvan het antwoord de prijs bepaalt. Een prijslijst slaat die vragen over, en daarmee de kern van het voorstel. Wilt u zich voorbereiden, dan is de nuttigste voorbereiding een week lang opnemen welke taken terugkomen. Het antwoord op de vierde vraag, wat nooit zonder uw akkoord de deur uit mag, bepaalt het aantal goedkeuringsstappen.</p>
         <h3>Wat vraagt het van u?</h3>
-        <p>Een half uur voor de intake, uw akkoord op het voorstel en, in de eerste weken, uw goedkeuring op wat naar klanten gaat. Het inrichten doen wij. Plan een <a href="index.html#contact">intake</a> om het voor uw situatie te laten doorrekenen.</p>
+        <p>Een half uur voor de intake, uw akkoord op het voorstel en, in de eerste weken, uw goedkeuring op wat naar klanten gaat. Het inrichten doen wij. Plan een <a href="/#contact">intake</a> om het voor uw situatie te laten doorrekenen.</p>
       </div>""", "voorstel"),
 
    proza("Onderhoud", "Wat zit er in het maandbedrag, en waarom bestaat het?",
@@ -2644,7 +2644,7 @@ PAGINAS = [
           ]) + """
       <div class="proza reveal">
         <h3>Wat dit betekent voor uw kosten</h3>
-        <p>Omdat de onderdelen bestaan, hoeft niet elke functie opnieuw te worden ontworpen. Het werk bij uw bedrijf zit in het kiezen van de onderdelen, het inrichten met uw gegevens en het koppelen aan de boekhouding, agenda of telefonie die u al gebruikt. Daarom staat een onderdeel binnen enkele werkdagen. Wat dat in uw situatie is, bepaalt de <a href="index.html#contact">intake</a>. Wat een workflow is en hoe u hem op papier zet, leest u in <a href="wat-is-workflow-automatisering.html">wat is workflow automatisering</a>.</p>
+        <p>Omdat de onderdelen bestaan, hoeft niet elke functie opnieuw te worden ontworpen. Het werk bij uw bedrijf zit in het kiezen van de onderdelen, het inrichten met uw gegevens en het koppelen aan de boekhouding, agenda of telefonie die u al gebruikt. Daarom staat een onderdeel binnen enkele werkdagen. Wat dat in uw situatie is, bepaalt de <a href="/#contact">intake</a>. Wat een workflow is en hoe u hem op papier zet, leest u in <a href="wat-is-workflow-automatisering.html">wat is workflow automatisering</a>.</p>
       </div>""", "eigen-praktijk"),
 
  ]),
@@ -2708,7 +2708,7 @@ PAGINAS = [
       +'<li><b>Daarvan een nieuwe klant of opdracht</b><br><span id="rk-2"></span></li>'
       +'<li><b>Omzet die is blijven liggen</b><br><span id="rk-3"></span></li></ul>'
       +'<p>Dit is een rekensom met uw eigen inschatting, geen meting en geen belofte. Klopt een getal niet, pas het dan aan en bereken opnieuw.</p>'
-      +'<div class="rekenacties"><a class="knop knop-vol" href="scan.html">Doe de gratis tijdverlies-scan</a><a class="knop knop-lijn" href="index.html#contact">Plan een intake</a></div>';
+      +'<div class="rekenacties"><a class="knop knop-vol" href="scan.html">Doe de gratis tijdverlies-scan</a><a class="knop knop-lijn" href="/#contact">Plan een intake</a></div>';
     document.getElementById('rk-omzet').textContent=eur.format(omzet);
     document.getElementById('rk-1').textContent=nl.format(a)+' per dag \\u00d7 '+nl.format(d)+' werkdagen \\u00d7 '+nl.format(b)+'% = '+nl.format(gemist);
     document.getElementById('rk-2').textContent=nl.format(gemist)+' \\u00d7 '+nl.format(c)+'% = '+nl.format(nieuw);
@@ -2768,16 +2768,16 @@ PAGINAS = [
  "bestand": "gidsen.html",
  "dienst": "Gidsen en tools",
  "titel": "Gidsen over AI en automatisering voor het mkb | Complete AI",
- "beschrijving": "Gidsen en een rekentool voor mkb-ondernemers: AI, automatisering en gemiste oproepen. Met bronnen en zonder bedragen.",
+ "beschrijving": "Gidsen en een rekentool voor mkb-ondernemers over AI, automatisering en gemiste oproepen. Praktische uitleg, zonder bedragen.",
  "omschrijving": "Overzicht van de gidsen en de rekentool van Complete AI over AI en automatisering voor het mkb.",
  "ogen": "Gidsen",
  "h1": 'Gidsen over <span class="glans">AI en automatisering</span> voor het mkb.',
- "lead": "Hier staan de gidsen en de rekentool van Complete AI: uitleg over AI en automatisering voor mkb-ondernemers in Nederland en België. Elke gids noemt zijn bronnen en geeft geen bedragen.",
+ "lead": "Hier staan de gidsen en de rekentool van Complete AI: uitleg over AI en automatisering voor mkb-ondernemers in Nederland en België. Bij elke gids staat wie hem schreef en wanneer hij is bijgewerkt. Bedragen staan er niet in.",
  "levertijd": "Gratis te lezen, zonder aanmelding",
  "uitkomsten": [
      ("5", "gidsen over AI en automatisering"),
      ("1", "rekentool voor gemiste oproepen"),
-     ("Bronnen", "onder elke gids, van officiële en neutrale bronnen"),
+     ("0", "bedragen: wat iets kost, volgt uit de intake"),
  ],
  "slot_kop": "Welke vraag is voor uw bedrijf het belangrijkst?",
  "slot_tekst": "In een half uur bespreken wij welke uitleg voor uw situatie het meest oplevert. U ontvangt een onderbouwd advies, ook wanneer de conclusie is dat u nog niets hoeft te doen.",
@@ -2823,8 +2823,8 @@ PAGINAS = [
           ]), "tool"),
 
    proza("Hoe wij schrijven", "Zo zijn de gidsen gemaakt.",
-"""        <p>Elke gids is geschreven door Glenn van Wijngaarden, oprichter van Complete AI, en noemt zijn auteur en datum. Feiten over de wereld komen uit bronnen die we hebben gelezen en die onderaan de gids staan: wetteksten, officiële documentatie, overheidsinstellingen en onderzoek met een beschreven methode. Feiten over Complete AI komen uit wat wij zelf bouwen en gebruiken, en zijn te controleren in <a href=\\"case-aronza.html\\">de klantcase</a>.</p>
-        <p>In de gidsen staan geen bedragen. Wat iets kost hangt af van uw situatie en staat in het voorstel na de <a href=\\"index.html#contact\\">intake</a>.</p>""",
+"""        <p>Elke gids is geschreven door Glenn van Wijngaarden, oprichter van Complete AI, en noemt zijn auteur en datum. Waar een gids een feit over de wereld uit een bron haalt, zoals een wettekst, officiële documentatie, een overheidsinstelling of onderzoek, staat de link erbij. Feiten over Complete AI komen uit wat wij zelf bouwen en gebruiken, en zijn te controleren in <a href="case-aronza.html">de klantcase</a>.</p>
+        <p>In de gidsen staan geen bedragen. Wat iets kost hangt af van uw situatie en staat in het voorstel na de <a href="/#contact">intake</a>.</p>""",
           "werkwijze"),
  ]),
 },

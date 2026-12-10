@@ -163,7 +163,7 @@ NAV = [("oplossingen.html", "Oplossingen"),
        ("resultaten.html", "Resultaten"),
        ("scan.html", "Tijdverlies-scan"),
        ("over-ons.html", "Over ons"),
-       ("index.html#contact", "Contact")]
+       ("/#contact", "Contact")]
 
 LADE = [("oplossingen.html", "Oplossingen", "Wat wij automatiseren"),
         ("werkwijze.html", "Werkwijze", "Van kennismaking tot live"),
@@ -184,15 +184,15 @@ def kop(actief=""):
     return f"""<a class="n-skip" href="#inhoud">Naar de inhoud</a>
 <header class="n-balk" id="balk">
   <div class="n-wrap">
-    <a class="n-merk" href="index.html" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
+    <a class="n-merk" href="/" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
     <nav class="n-menu" aria-label="Hoofdmenu">{links}
     </nav>
-    <a class="n-knop n-knop-vol n-knop-klein" href="index.html#contact">Plan een kennismaking</a>
+    <a class="n-knop n-knop-vol n-knop-klein" href="/#contact">Plan een kennismaking</a>
     <button type="button" class="n-menuknop" id="menuknop" aria-expanded="false" aria-controls="mobielmenu" aria-label="Menu openen"><span></span><span></span><span></span></button>
   </div>
   <div class="n-waas" id="mobielwaas"></div>
   <div class="n-mobiel" id="mobielmenu">
-    <a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a>
+    <a class="n-knop n-knop-vol" href="/#contact">Plan een kennismaking</a>
     <ul>{lade}</ul>
     <p class="n-klein">{MAIL} · {TEL}</p>
   </div>
@@ -212,13 +212,13 @@ VOET = f"""<footer class="n-voet">
   <div class="n-wrap">
     <div class="n-voetboven">
       <div class="n-voetmerk">
-        <a class="n-merk" href="index.html" aria-label="Complete AI">{MERK_SVG}<b>Complete<span> AI</span></b></a>
+        <a class="n-merk" href="/" aria-label="Complete AI">{MERK_SVG}<b>Complete<span> AI</span></b></a>
         <p class="n-over-ons">Automatisering van administratie en klantcontact, een AI-telefonist en websites voor bedrijven in Nederland en Vlaanderen. Eén vast aanspreekpunt.</p>
       </div>
       <ul class="n-voetcontact">
         <li><a href="mailto:{MAIL}">{MAIL}</a></li>
         <li><a href="tel:{TEL_LINK}">{TEL}</a></li>
-        <li><a href="index.html#contact">Plan een kennismaking</a></li>
+        <li><a href="/#contact">Plan een kennismaking</a></li>
         <li><a href="klantenapp.html">Inloggen klantenapp</a></li>
       </ul>
     </div>
@@ -246,7 +246,7 @@ VOET = f"""<footer class="n-voet">
           <li><a href="gidsen.html">Gidsen en tools</a></li>
           <li><a href="checklist-werkbon-factuur.html">Checklist werkbon naar factuur</a></li>
           <li><a href="partners.html">Voor partners</a></li>
-          <li><a href="index.html#vragen">Veelgestelde vragen</a></li>
+          <li><a href="/#vragen">Veelgestelde vragen</a></li>
         </ul>
       </div>
       <div>
@@ -398,7 +398,7 @@ def oproep(titel="Eerst een gesprek, dan pas een plan", tekst=None, extra_knop=T
   <div class="n-streep"></div>
   <h2>{titel}</h2>
   <p>{tekst}</p>
-  <div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a>{knop2}</div>
+  <div class="n-acties"><a class="n-knop n-knop-vol" href="/#contact">Plan een kennismaking</a>{knop2}</div>
 </div></div></section>"""
 
 
@@ -782,7 +782,7 @@ def startpagina():
     meer = [
         ("tel", "AI-telefonist", "Neemt op wanneer u dat niet kunt, legt de aanvraag vast en plant een afspraak in.", "ai-telefonist.html", "Over de AI-telefonist"),
         ("chat", "WhatsApp-assistent", "Beantwoordt de vragen die steeds terugkomen, houdt berichten bij en zet door naar u.", "whatsapp-automatisering.html", "Over WhatsApp"),
-        ("factuur", "Facturen en herinneringen", "Van werkbon naar factuur met controle op de wettelijke regels. Herinneringen staan op de juiste dag klaar.", "oplossingen.html#administratie", "Over facturatie"),
+        ("factuur", "Facturen en herinneringen", "Van werkbon naar factuur met controle op de wettelijke regels. Herinneringen staan op de juiste dag klaar.", "facturen-automatisch-versturen.html", "Over facturatie"),
         ("portaal", "Klantportaal", "Uw klanten loggen in en zien hun eigen offerte, afspraak en dossier.", "oplossingen.html#overzicht", "Over het klantportaal"),
         ("agenda", "Agenda en afspraken", "Na het tekenen kiest de klant zelf een vrij moment uit uw agenda, in Outlook of Google.", "oplossingen.html#planning", "Over planning"),
         ("web", "Website op maat", "Een website die past bij uw bedrijf, live binnen één tot twee weken.", "websites.html", "Over websites"),
@@ -793,6 +793,7 @@ def startpagina():
 <div class="n-tussen"></div>
 {sectiekop("Meer oplossingen", "Wat wij nog meer voor u regelen")}
 <div class="n-raster n-drie n-rijen">{"".join(kaart(i, t, x, l, lt) for i, t, x, l, lt in meer)}</div>
+<p class="n-linkzin">Werkt u in de installatietechniek? Lees over <a href="software-voor-installatiebedrijven.html">software voor installatiebedrijven</a>, de <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installateurs</a>, <a href="offertes-automatiseren.html">offertes automatiseren</a> en <a href="automatisering.html">automatisering</a>.</p>
 <div class="n-acties n-midden"><a class="n-knop n-knop-lijn" href="oplossingen.html">Bekijk alle oplossingen</a></div>
 {tekstlink("voorbeeld.html", "Bekijk de app op naam van uw bedrijf")}
 </div></section>"""
@@ -866,7 +867,8 @@ def oplossingenpagina():
             ("portaal", "Klantportaal", "Uw klanten loggen in en zien hun eigen offerte, afspraak en dossier. Minder telefoontjes met de vraag hoe het ervoor staat."),
             ("web", "Website op maat", "Een website die past bij uw bedrijf en uw klanten, live binnen één tot twee weken.")]),
     ]
-    links = {"AI-telefonist": "ai-telefonist.html", "WhatsApp-assistent": "whatsapp-automatisering.html", "Website op maat": "websites.html"}
+    links = {"AI-telefonist": "ai-telefonist.html", "WhatsApp-assistent": "whatsapp-automatisering.html", "Website op maat": "websites.html",
+             "Facturen die de wet aankunnen": "facturen-automatisch-versturen.html", "Offertes die zichzelf opvolgen": "offertes-automatiseren.html"}
     blokken = ""
     for nr, (sid, titel, intro, items) in enumerate(groepen):
         k = "".join(kaart(i, t, x, links.get(t), "Meer lezen") for i, t, x in items)
@@ -886,7 +888,7 @@ def oplossingenpagina():
 
     inhoud = (paginakop("Oplossingen", "Oplossingen voor het werk dat elke week terugkomt",
                         "Kies één onderdeel of laat ons het geheel overzien. Uw huidige software blijft in gebruik en u houdt de controle.",
-                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>'
+                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="/#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>'
                         + tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf"))
               + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
               "Wij zoeken samen het onderdeel dat u de meeste uren kost en beginnen daar. Ook als u uiteindelijk maar één onderdeel afneemt."))
@@ -972,7 +974,7 @@ def resultatenpagina():
                         f"{REF_NAMEN} gaan u voor. Beide ondernemers zijn tevreden. Hieronder staat wat er voor hen is ingericht en wat dat in hun werk verandert. Hoe wij te werk gaan, leest u bij onze <a href=\"werkwijze.html\">werkwijze</a>.")
               + referenties + beoordelingen + eerlijk + barometerverwijzing + oproep("Wat bouwen wij voor u?"))
     pagina("resultaten.html", "Resultaten en referenties voor vakbedrijven | Complete AI",
-           f"{REF_NAMEN} werken met de klantenapp van Complete AI. Wat er voor hen is ingericht en wat dat in hun werk verandert: offertes, facturen, portaal en meer.",
+           f"{REF_NAMEN} werken met de klantenapp van Complete AI. Lees wat er is ingericht: offertes, facturen en portaal.",
            "resultaten.html", inhoud)
 
 
@@ -1019,7 +1021,7 @@ TUNNEL_BEDANKT = "minder-kantoorwerk-bedankt.html"
 TUNNELKOP = f"""<a class="n-skip" href="#inhoud">Naar de inhoud</a>
 <header class="n-tkop" id="balk">
   <div class="n-wrap">
-    <a class="n-merk" href="index.html" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
+    <a class="n-merk" href="/" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
     <div class="n-tkop-rechts">
       <a class="n-tkop-tel" href="tel:{TEL_LINK}" aria-label="Bel {TEL}">{ic('tel')}<span>{TEL}</span></a>
       <a class="n-knop n-knop-vol n-knop-klein" href="#aanvraag">Plan een gesprek</a>
@@ -1557,10 +1559,10 @@ def partnerspagina():
 
     inhoud = (paginakop("Voor partners", "Samenwerken met Complete AI",
                         "Bent u bureau, boekhouder of coach en staat u vakbedrijven bij? Dan ziet u waar hun tijd blijft liggen. Hieronder leest u wat wij voor die bedrijven doen.",
-                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="index.html#contact">Plan een kennismaking</a></div>')
+                        '<div class="n-acties"><a class="n-knop n-knop-vol" href="/#contact">Plan een kennismaking</a></div>')
               + wat_sec + klant + zo
               + oproep("Zullen we kennismaken?",
-                       f'Plan een kwartier via het <a href="index.html#contact">formulier</a>, bel <a href="tel:{TEL_LINK}">{TEL}</a> of mail <a href="mailto:{MAIL}">{MAIL}</a>.',
+                       f'Plan een kwartier via het <a href="/#contact">formulier</a>, bel <a href="tel:{TEL_LINK}">{TEL}</a> of mail <a href="mailto:{MAIL}">{MAIL}</a>.',
                        extra_knop=False))
     pagina("partners.html", "Samenwerken met Complete AI | Voor partners",
            "Staat u vakbedrijven bij als bureau, boekhouder of coach? Zo neemt Complete AI het werk na de aanvraag over: offerte, planning, werkbon, factuur en telefoon.",

@@ -55,11 +55,14 @@ JE_VORM = r"\b(je|jij|jouw|jou)\b"
 
 
 PRIVE = prive_patronen()
+# Zonder deze twee bestanden zou de controle stilletjes minder doen. Dan liever niet publiceren (10-12-2026).
+if PRIVE is None:
+    sys.exit(f"FOUT: de lijst met verboden namen ontbreekt ({PRIVE_LIJST}). Niets gecontroleerd.")
+import json
 try:
-    import json
     ZOEK = json.load(open(os.path.join(HIER, "zoektermen.json"), encoding="utf-8"))
-except Exception:
-    ZOEK = {}
+except (OSError, ValueError) as e:
+    sys.exit(f"FOUT: zoektermen.json is niet te lezen ({e}). Niets gecontroleerd.")
 
 
 class P(HTMLParser):
@@ -107,11 +110,9 @@ def controleer(pad, in_sitemap):
     p = P(); p.feed(h)
     fouten, waarsch = [], []
     tekst = " ".join(p.text)
-    if PRIVE is None:
-        waarsch.append("privélijst met verboden namen niet gevonden, die controle is overgeslagen")
     # verboden woorden en bedragen in de zichtbare tekst en in title/description
     zichtbaar = tekst + " " + p.title + " " + p.meta.get("description", "")
-    for rx, wat in VERBODEN + (PRIVE or []):
+    for rx, wat in VERBODEN + PRIVE:
         if rx == r"Bergen op Zoom" and naam in JURIDISCH: continue
         for m in re.finditer(rx, zichtbaar, re.I):
             i = max(0, m.start() - 40)
@@ -171,6 +172,9 @@ def controleer_links():
     for pad in sorted(glob.glob(os.path.join(HIER, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(pad, HIER)
         html = open(pad, encoding="utf-8").read()
+        # In de structuurdata (JSON) is \" juist; daarbuiten maakt het de link stuk (gidsen.html, 10-12-2026).
+        if re.search(r'\b(?:href|src)=\\"', re.sub(r"<script\b.*?</script>", "", html, flags=re.S)):
+            fouten.append(f"{rel}: een link of afbeelding heeft een \\ voor het aanhalingsteken en is daardoor kapot")
         for h in sorted(set(re.findall(r'<a\b[^>]*?\shref="([^"]*)"', html))):
             if re.match(r"(https?:|//|mailto:|tel:|data:|javascript:)", h) or not h:
                 continue

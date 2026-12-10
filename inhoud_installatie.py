@@ -203,7 +203,8 @@ SOFTWARE = {
             ["Factuur", "Van werkbon naar factuur, met controle op btw, verplichte teksten en de regels van Nederland en Vlaanderen", "Een factuur met de hand samenstellen"],
             ["Herinneringen", "Open facturen krijgen op de juiste dag een herinnering klaargezet", "Zelf bijhouden wie nog niet betaald heeft"],
             ["Klantportaal", "Uw klanten zien hun eigen offerte, afspraak en dossier", "Navragen van klanten hoe het ervoor staat"],
-        ], "Onderdelen van software voor een installatiebedrijf")) +
+        ], "Onderdelen van software voor een installatiebedrijf") +
+        '<p>Zoekt u een werkbon-app? De werkbon zit in dezelfde app als uw offertes, planning en facturen, zodat u niets overtikt.</p>') +
   proza("zes-stappen", "Van aanvraag tot betaalde factuur", "Zes stappen",
         '<ol><li><strong>Aanvraag.</strong> Een aanvraag per mail of formulier staat direct als lead in de app, met alle gegevens.</li>'
         '<li><strong>Offerte of calculatie.</strong> De app rekent materiaal en uren door met uw eigen prijzen. U kijkt na en past aan.</li>'
@@ -216,7 +217,7 @@ SOFTWARE = {
   proza("facturen", "Facturen", "Facturen met het juiste btw-tarief, voor Nederland en Vlaanderen",
         '<p>De factuur volgt op de werkbon. De app controleert btw, verplichte teksten en de regels van Nederland en Vlaanderen voordat een factuur wordt vastgelegd. Een vastgelegde factuur kan daarna niemand meer verwijderen.</p>'
         '<p>Voor een installateur zijn er regels per soort werk. Zo is het btw-tarief voor de levering en installatie van zonnepanelen op of bij een woning nul procent, volgens de Belastingdienst. Daarvoor vraagt de app om het adres van de woning en zet hij dat op het document. Bij een warmtepomp met ISDE kunnen meldcode, merk en typenummer op de factuur staan. Waar een tarief niet vaststaat, toont de app de waarschuwing &ldquo;Controleer dit tarief&rdquo;. Hij kiest dan niet stil. U of uw boekhouder bepaalt, en legt vast waarom.</p>'
-        '<p>De regels zijn gebouwd naar de bronnen van de overheid. Laat uw boekhouder de tarieven die voor uw werk gelden altijd controleren. Lees meer over <a href="facturen-automatisch-versturen.html">facturen automatisch versturen</a>.</p>') +
+        '<p>De regels zijn gebouwd naar de bronnen van de overheid. Laat uw boekhouder de tarieven die voor uw werk gelden altijd controleren. Lees meer over <a href="facturen-automatisch-versturen.html">facturen automatisch versturen</a> of loop de <a href="checklist-werkbon-factuur.html">checklist van werkbon naar factuur</a> na.</p>') +
   proza("koppelingen", "Koppelingen", "Wij vervangen uw systemen niet",
         '<p>Waar uw boekhouding of agenda het toelaat, koppelen wij direct. De planning werkt met Google Agenda of Outlook. Voor de boekhouding bekijken wij in de intake welke koppeling mogelijk is. Waar dat niet kan, automatiseren wij de stappen eromheen. U hoort in de intake wat wel en niet kan.</p>') +
   proza("klantportaal", "Wat uw klanten zien", "Een eigen inlog voor uw klant",
@@ -382,7 +383,7 @@ KEUZEHULP = {
             ["7. Snelheid", "Een AI-telefonist staat binnen twee weken op uw nummer. De eerste weken kijken wij mee en sturen wij bij."],
             ["8. Proberen", "De intake van een half uur is gratis. Het abonnement is maandelijks opzegbaar."],
         ], "Onze antwoorden op de acht vragen") +
-        '<p>Meer over wat onze telefonist doet voor installatiebedrijven staat op <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a>. Wilt u een gesprek, dan <a href="index.html#contact">plant u een kennismaking</a>.</p>') +
+        '<p>Meer over wat onze telefonist doet voor installatiebedrijven staat op <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a>. Wilt u een gesprek, dan <a href="/#contact">plant u een kennismaking</a>.</p>') +
   over_blok("Complete AI levert zelf een AI-telefonist. Deze pagina noemt daarom geen andere aanbieders.") +
   bronnen_blok([
    ("Transparency obligations under Article 50 of the AI Act, Europese Commissie", "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",

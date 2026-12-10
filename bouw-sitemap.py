@@ -40,6 +40,9 @@ def afdruk(html):
     # van een pagina elke keer dat zijn eigen datum verandert.
     inhoud = re.sub(r"<time\b[^>]*>.*?</time>", "", inhoud, flags=re.S)
     inhoud = re.sub(r"\s+", " ", inhoud)
+    # "/" en "index.html" zijn dezelfde pagina (sinds 10-12-2026 linken we naar "/"). Dat is geen inhoudelijke wijziging, dus beide
+    # vormen geven dezelfde afdruk en de pagina krijgt er geen nieuwe datum van.
+    inhoud = re.sub(r'href="/(#[^"]*)?"', lambda m: f'href="index.html{m.group(1) or ""}"', inhoud)
     return hashlib.sha1(inhoud.encode("utf-8")).hexdigest()[:12]
 
 

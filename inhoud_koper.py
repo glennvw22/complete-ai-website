@@ -141,7 +141,7 @@ FACTUREN = {
    ("Inrichten", "De eerste automatisering draait binnen enkele werkdagen."),
    ("Uitbreiden", "Pas als het werkt, voegen we een volgend onderdeel toe.")]) +
   proza("eigen-praktijk", "Uit eigen praktijk", "Facturatie bij Aronza.",
-        '<p>Bij Aronza, het e-commercebedrijf van de oprichter, loopt de facturatie sinds begin mei 2026 automatisch, samen met kostenregistratie, orderverwerking, voorraadbeheer en klantcontact. De administratie ging van vier tot zes uur per week naar nul, en er is geen storing geweest sinds de ingebruikname. Lees de <a href="case-aronza.html">klantcase</a>. Wilt u eerst weten welk werk bij u terugkomt, lees dan over <a href="bedrijfsprocessen-automatiseren-voorbeelden.html">processen automatiseren</a> of over <a href="offertes-automatiseren.html">offertes automatiseren</a>.</p>') +
+        '<p>Bij Aronza, het e-commercebedrijf van de oprichter, loopt de facturatie sinds begin mei 2026 automatisch, samen met kostenregistratie, orderverwerking, voorraadbeheer en klantcontact. De administratie ging van vier tot zes uur per week naar nul, en er is geen storing geweest sinds de ingebruikname. Lees de <a href="case-aronza.html">klantcase</a>. Wilt u eerst weten welk werk bij u terugkomt, lees dan over <a href="bedrijfsprocessen-automatiseren-voorbeelden.html">processen automatiseren</a> of over <a href="offertes-automatiseren.html">offertes automatiseren</a>. Zelf eerst nalopen kan met de <a href="checklist-werkbon-factuur.html">checklist van werkbon naar factuur</a>.</p>') +
   bronnen_blok([
    ("Een factuur maken in 4 stappen, KVK", "https://www.kvk.nl/factuur",
     "Verplichte gegevens op een factuur.")])),
