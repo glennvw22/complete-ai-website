@@ -61,13 +61,22 @@
 
   window.CAI = window.CAI || {};
   window.CAI.verstuur = function(fd){
-    return Promise.all([
+    /* keepalive: het mailtje loopt door nadat de bezoeker al op de bedankpagina staat */
+    var routes = [
       fetch('https://complete-ai-production.up.railway.app/api/koppeling/website-formulier',
-            {method:'POST', body: fd}).then(gelukt).catch(nee),
+            {method:'POST', body: fd, keepalive: true}).then(gelukt).catch(nee),
       fetch('https://formsubmit.co/ajax/glenn@complete-ai.nl',
-            {method:'POST', headers:{'Accept':'application/json'}, body: fd})
+            {method:'POST', headers:{'Accept':'application/json'}, body: fd, keepalive: true})
             .then(gelukt).catch(nee)
-    ]).then(function(u){ return u.indexOf(true) > -1; });
+    ];
+    /* 10-12-2026: niet op allebei wachten. De maildienst deed er 40 seconden over en gaf een fout,
+       en al die tijd stond de bezoeker op "Bezig met versturen". De eerste die aankomt is genoeg. */
+    return new Promise(function(klaar){
+      var over = routes.length;
+      routes.forEach(function(r){
+        r.then(function(ok){ if (ok) klaar(true); else if (--over === 0) klaar(false); });
+      });
+    });
   };
 
   function basisVelden(fd, onderwerp){
