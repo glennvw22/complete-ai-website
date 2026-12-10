@@ -1664,6 +1664,21 @@ def anker_inhoud():
         print("  doel voor 'Naar de inhoud':", naam)
 
 
+def deelplaatje():
+    """Meta, WhatsApp en LinkedIn onthouden een deelplaatje op zijn adres. Met een stempel in het adres
+    halen ze na een wijziging het nieuwe op (10-12-2026: het oude plaatje noemde nog SEO en SEA)."""
+    kaal = f"{DOMEIN}/og-complete-ai.jpg"
+    adres = f"{kaal}?v={stempel('og-complete-ai.jpg')}"
+    for naam in sorted(os.listdir(HIER)):
+        if not naam.endswith(".html"):
+            continue
+        pad = os.path.join(HIER, naam)
+        t = open(pad, encoding="utf-8").read()
+        u = re.sub(re.escape(kaal) + r"(\?v=[0-9a-f]+)?", lambda m: adres, t)
+        if u != t:
+            open(pad, "w", encoding="utf-8").write(u)
+
+
 if __name__ == "__main__":
     print("Bouw de nieuwe pagina's:")
     startpagina(); oplossingenpagina(); werkwijzepagina(); resultatenpagina(); overonspagina(); scanpagina(); voorbeeldpagina(); barometerpagina(); partnerspagina(); beoordelingspagina(); tunnelpagina(); tunnelbedankt()
@@ -1673,4 +1688,5 @@ if __name__ == "__main__":
     for h in ("pakketten.html",):
         schil_wisselen(h)
     anker_inhoud()
+    deelplaatje()
     print("klaar. stempels:", CSS_V, JS_V, SCAN_V, SCHIL_V)
