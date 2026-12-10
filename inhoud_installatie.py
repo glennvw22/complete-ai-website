@@ -76,7 +76,7 @@ TELEFONIST = {
    "Op deze site staan geen bedragen. Na de intake volgt binnen één werkdag een voorstel met één vaste prijs. Het abonnement is maandelijks opzegbaar."),
  ],
  "inhoud": (
-  proza("het-antwoord", "Het antwoord in het kort", "Wat doet een AI-telefonist voor een installatiebedrijf?",
+  proza("het-antwoord", "Het antwoord in het kort", "Wat doet een AI-telefonist voor installateurs en installatiebedrijven?",
         '<p>Een AI-telefonist neemt de telefoon van uw installatiebedrijf op wanneer u dat niet kunt, bijvoorbeeld omdat u op een dak staat of onder een ketel ligt. Hij spreekt Nederlands met de beller en vraagt uit wat er aan de hand is. Naam, adres, aard van het werk en gewenste termijn komen als tekst bij u binnen.</p>'
         '<p>Hij herkent spoed volgens de regels die u vooraf instelt. Spoed schakelt hij direct naar u door. Een gewone aanvraag komt compleet bij u terug en een afspraak kan rechtstreeks in uw agenda. Van elk gesprek is een transcript terug te lezen. Andere namen voor hetzelfde zijn AI-receptionist, virtuele receptionist en AI-telefoniste. Een algemene uitleg staat op de pagina <a href="ai-telefonist.html">AI-telefonist</a>.</p>') +
   proza("spoed", "Spoed", "Wat gebeurt er bij spoed?",
