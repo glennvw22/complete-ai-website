@@ -26,11 +26,11 @@ import bouw_nieuw as nieuw   # nieuwe kop, voet en schil-css (12-11-2026)
 
 
 MERK_SVG = """<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2.34" y="2.34" width="27.32" height="27.32" rx="8.8" fill="none" stroke="#2E7BFF" stroke-width="1.68"/>
-        <path d="M10.57 16L21.43 10.06M10.57 16L21.43 21.94M21.43 10.06V21.94" stroke="#2E7BFF" stroke-width="1.34" stroke-linecap="round" fill="none"/>
-        <circle cx="10.57" cy="16" r="2.58" fill="#6FA2FF"/>
-        <circle cx="21.43" cy="10.06" r="2.58" fill="#6FA2FF"/>
-        <circle cx="21.43" cy="21.94" r="2.58" fill="#6FA2FF"/>
+        <rect x="2.34" y="2.34" width="27.32" height="27.32" rx="8.8" fill="none" stroke="#D8BC8A" stroke-width="1.5"/>
+        <path d="M10.57 16L21.43 10.06M10.57 16L21.43 21.94M21.43 10.06V21.94" stroke="#D8BC8A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <circle cx="10.57" cy="16" r="2.58" fill="#F4F1EA"/>
+        <circle cx="21.43" cy="10.06" r="2.58" fill="#F4F1EA"/>
+        <circle cx="21.43" cy="21.94" r="2.58" fill="#F4F1EA"/>
       </svg>"""
 
 NAV = [("ai-telefonist.html", "AI-telefonist"),
@@ -270,7 +270,7 @@ VERDER = [
      "Offertes, facturen en planning zonder overtypen."),
     ("websites.html", "Dienst", "Websites",
      "Een snelle site die klanten naar uw telefoon en agenda leidt."),
-    ("case-aronza.html", "Klantcase", "Aronza",
+    ("case-aronza.html", "Eigen bedrijf", "Aronza",
      "Vier tot zes uur administratie per week teruggebracht tot nul."),
     ("software-voor-installatiebedrijven.html", "Gids", "Software voor installatiebedrijven",
      "Aanvraag, offerte, planning, werkbon en factuur in één app."),

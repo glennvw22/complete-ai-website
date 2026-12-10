@@ -937,3 +937,85 @@ main .nr,main .verdiep-label{font-size:12px!important}
 /* glans-rand (3-12-2026): de laatste letter van een gekleurd kopwoord werd afgeknipt door de negatieve letterafstand (bijvoorbeeld de r in "door").
    Een kleine ruimte rechts houdt de letter binnen de gekleurde vlak. */
 .paginakop h1 .glans,.hero h1 .glans,.glans{padding-right:.08em;margin-right:-.08em}
+
+/* ══════════ EXCLUSIEF 10-12-2026 ══════════
+   Zelfde richting als nieuw.css: één blauw, champagne als enige accent, ivoren tekst, koppen in een
+   schreefletter van het toestel zelf, dunne lijnen in plaats van gekleurde vakjes. Dit blok staat
+   onderaan en wint van alles erboven. Weghalen = terug naar de vorige vormgeving. */
+:root{
+  --vlak:#0F1D41;--vlak-hoog:#0F1D41;--glas:rgba(15,29,65,.7);
+  --lijn:#25355F;--lijn-op:#3B4C7A;
+  --inkt:#F4F1EA;--inkt-zacht:#C3C7D6;--inkt-dim:#949DBD;
+  --accent:#D8BC8A;--accent-rand:rgba(216,188,138,.48);
+  --blauw:#D8BC8A;--blauw-hel:#D8BC8A;--aqua:#D8BC8A;--gloed:transparent;
+  --verloop:linear-gradient(90deg,#D8BC8A,#D8BC8A);--verloop-tekst:linear-gradient(90deg,#D8BC8A,#D8BC8A);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
+  --f-kop:var(--serif);
+  --f-mono:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --r:20px;--r-m:16px;--r-s:12px;
+}
+::selection{background:var(--accent);color:var(--void)}
+
+/* koppen: schreef, niet vet */
+h1,h2,h3,h4,.hero h1,.paginakop h1,.sectiekop h2,.over-tekst h2,.contact-tekst h2,.slotblok h2,.dienst h3,.pak h3,.krijgt h3,
+.fase b,.over-punten b,.verder b,.kunde b,.voorbeeld b,.uitkomsten b,.antwoord p,.antwoord p b,.pijn p,.gegeven a,.gegeven .vast,
+.staplabel,.mm-lijst a,.handtekening b,.over-tekst .groot,.proza h3,.verdiep > summary h2,.rekenuitkomst .groot,.levertijden b,
+details > summary{font-family:var(--serif);font-weight:400;letter-spacing:-.006em}
+.hero h1,.paginakop h1{font-size:clamp(2.35rem,1.2rem + 3.4vw,4rem);line-height:1.08}
+.sectiekop h2{font-size:clamp(2rem,1.25rem + 2.2vw,3rem)}
+.glans,.hero h1 .glans,.paginakop h1 .glans{font-style:italic;color:var(--accent);background:none;-webkit-text-fill-color:currentColor}
+
+/* boventitel: schreef cursief, zonder stipje */
+.label,.verdiep .verdiep-label,.verder em,.pakrol,.bladlabel,.voetkop,.mm-kop{font-family:var(--serif);font-style:italic;
+  font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--accent);font-weight:400}
+main .verdiep-label{font-size:1rem!important}
+.label i,.stip{display:none}
+.kruimels,.byline,.paneel-voet,.regel .tijd,.pakrol{letter-spacing:0}
+
+/* knoppen: ivoor vol, dunne champagne lijn, geen glans of gloed */
+.knop-vol{background:var(--inkt);color:var(--void);box-shadow:none}
+.knop-vol::after{display:none}
+.knop-vol:hover{background:var(--accent);transform:none;box-shadow:none}
+.knop-lijn{border-color:var(--accent-rand);background:transparent}
+.knop-lijn:hover{border-color:var(--accent);transform:none;box-shadow:none}
+.tab[aria-selected="true"],.pak.actief .pakknop{background:var(--inkt);color:var(--void)}
+.pak.top{border-color:var(--accent);box-shadow:none}
+.pak.actief{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.vlag{background:var(--accent);color:var(--void)}
+.dienst-pijl{background:transparent;border:1px solid var(--accent-rand);color:var(--accent)}
+.paneel{box-shadow:none}
+.contact-kaart{background:var(--vlak);border-color:var(--lijn)}
+
+/* kaarten: een lijn erboven in plaats van een gevuld vak */
+.dienst,.pijn article,.krijgt article,.kunde div,.verder a,.voorbeeld,.fase,.over-punten li{
+  background:transparent;border:0;border-top:1px solid var(--lijn-op);border-radius:0;box-shadow:none}
+.dienst:hover,.pijn article:hover,.krijgt article:hover,.kunde div:hover,.verder a:hover,.pak:hover{transform:none}
+.dienst:hover,.krijgt article:hover,.verder a:hover{border-top-color:var(--accent)}
+.dienst::before{display:none}
+.dienst,.pijn article,.krijgt article,.fase{padding:1.4rem .15rem .9rem}
+.kunde div,.verder a,.voorbeeld{padding:1.1rem .15rem .8rem}
+.over-punten li{padding:1rem 0}
+.krijgt h3{font-size:1.35rem}
+.dienst h3,.verder b{font-size:1.35rem}
+.fase b{font-size:1.4rem}
+.fase i{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;letter-spacing:0;text-transform:none;
+  background:none;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.ico{width:30px;height:30px;background:none;border:0;border-radius:0;place-items:center start}
+.ico svg{width:28px;height:28px;stroke:var(--accent);stroke-width:1.1}
+.antwoord::before{width:1px;background:var(--accent)}
+
+/* vragen en uitklappers: regels met een lijn */
+details,details[open],details:hover{background:transparent;border:0;border-bottom:1px solid var(--lijn);border-radius:0}
+details[open]{border-bottom-color:var(--accent-rand)}
+details > summary{font-size:1.22rem;padding:1.35rem 2.6rem 1.35rem .2rem}
+details p{padding-left:.2rem}
+summary::after{right:.4rem}
+.verdiep,.verdiep:hover,.verdiep[open]{border:0;border-bottom:1px solid var(--lijn);border-radius:0;background:transparent}
+.verdiep[open]{border-bottom-color:var(--accent-rand)}
+.verdiep > summary{padding:1.4rem 2.6rem 1.4rem .2rem}
+.verdiep > summary::after{right:.4rem}
+.verdiep > :not(summary){padding-left:.2rem;padding-right:.2rem}
+.verdiepsectie{padding:0}
+
+/* gestapelde cijfers op de telefoon: lijn tussen de vakken, geen streepje aan de zijkant */
+@media(max-width:480px){.uitkomsten div{border-right:0;border-top:1px solid var(--lijn)}.uitkomsten div:first-child{border-top:0}}

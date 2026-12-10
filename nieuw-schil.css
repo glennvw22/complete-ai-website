@@ -4,27 +4,26 @@
   /* 7-12-2026, Glenn: de overgangen tussen licht en donker waren te heftig, "gewoon alles één kleur achtergrond, die blauw".
      De hele site heeft één nachtblauwe achtergrond (--void). Geen lichte vlakken en geen aparte kop of voet in een andere kleur. */
   --void:#0A1633;
-  --vlak:#102046;
-  --vlak-2:#16295A;
-  --lijn:#223664;
-  --lijn-op:#33498A;
-  --inkt:#F3F6FF;
-  --inkt-zacht:#B6C2E2;
-  --inkt-dim:#8E9CC4;
-  --blauw:#3B66F0;
-  --blauw-hel:#7BA3FF;
-  --aqua:#2FE6D1;
+  --vlak:#0F1D41;
+  --vlak-2:#16264F;
+  --lijn:#25355F;
+  --lijn-op:#3B4C7A;
+  --inkt:#F4F1EA;
+  --inkt-zacht:#C3C7D6;
+  --inkt-dim:#949DBD;
+  /* 10-12-2026: één rustig champagne-accent in plaats van het blauw-aqua verloop (dat oogde als elke AI-site). */
+  --accent:#D8BC8A;
   --goed:#2BD9A0;
   --fout:#FF6B6B;
-  --aqua-rand:rgba(47,230,209,.4);
-  --blauw-rand:rgba(123,163,255,.55);
+  --accent-rand:rgba(216,188,138,.48);
   --goed-rand:rgba(43,217,160,.5);
   --fout-rand:rgba(255,107,107,.5);
-  --verloop:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
-  --verloop-tekst:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
+  --verloop:linear-gradient(90deg,#D8BC8A,#D8BC8A);
+  /* Koppen in een schreefletter die al op het toestel staat: niets extra te laden. */
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
   --f:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --r:24px;--r-m:18px;--r-s:14px;
+  --mono:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --r:20px;--r-m:16px;--r-s:12px;
   --breed:1180px;
   --rand:clamp(16px,4vw,32px);
   --sec:clamp(56px,7.5vw,100px);
@@ -39,7 +38,7 @@
 .n-balk svg,.n-voet svg{display:block;max-width:100%}
 .n-balk button{font:inherit;color:inherit}
 .n-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.n-skip{position:absolute;left:12px;top:-60px;background:var(--blauw);color:#fff;padding:.6rem 1rem;border-radius:999px;z-index:200;text-decoration:none}
+.n-skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--void);padding:.6rem 1rem;border-radius:999px;z-index:200;text-decoration:none}
 .n-skip:focus{top:12px}
 
 .n-wrap{width:100%;max-width:calc(var(--breed) + 2*var(--rand));margin-inline:auto;padding-inline:var(--rand)}
@@ -49,13 +48,13 @@
 .n-balk .n-wrap{display:flex;align-items:center;gap:28px;height:72px}
 .n-merk{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:1.12rem;letter-spacing:-.03em;flex:0 0 auto}
 .n-merk svg{width:32px;height:32px}
-.n-merk b{font-weight:700}
-.n-merk b span{color:var(--aqua)}
+.n-merk b{font-family:var(--serif);font-weight:400;font-size:1.34rem;letter-spacing:0}
+.n-merk b span{color:var(--accent)}
 /* 7-12-2026: op de telefoon is elk tikvlak minstens 44 px hoog (ook het logo, in de kop en in de voet). */
 @media (max-width:760px){.n-merk{min-height:44px}}
 .n-menu{display:flex;align-items:center;gap:4px;margin-left:auto}
 .n-menu a{text-decoration:none;color:var(--inkt-zacht);font-size:.95rem;font-weight:500;padding:.55rem .95rem;border-radius:999px;transition:color .15s,background .15s}
-.n-menu a:hover,.n-menu a[aria-current="page"]{color:var(--inkt);background:var(--vlak)}
+.n-menu a:hover,.n-menu a[aria-current="page"]{color:var(--inkt);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:9px}
 .n-balk .n-knop{flex:0 0 auto}
 .n-menuknop{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--lijn-op);background:var(--vlak);border-radius:var(--r-s);cursor:pointer;
   align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
@@ -67,15 +66,15 @@
 .n-knop{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;font-weight:600;font-size:1rem;line-height:1.2;
   padding:.95rem 1.6rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-align:center}
 .n-knop svg{width:16px;height:16px;flex:0 0 auto}
-.n-knop-vol{background:var(--blauw);color:#fff}
-.n-knop-vol:hover{background:var(--blauw-hel)}
-.n-knop-lijn{border-color:var(--lijn-op);color:var(--inkt);background:transparent}
-.n-knop-lijn:hover{border-color:var(--blauw-hel);background:var(--vlak)}
+.n-knop-vol{background:var(--inkt);color:var(--void)}
+.n-knop-vol:hover{background:var(--accent)}
+.n-knop-lijn{border-color:var(--accent-rand);color:var(--inkt);background:transparent}
+.n-knop-lijn:hover{border-color:var(--accent);background:var(--vlak)}
 .n-knop-klein{padding:.7rem 1.25rem;font-size:.95rem}
 .n-knop[disabled]{opacity:.55;cursor:default}
 
-/* 7-12-2026: de knop in de kop is altijd wit op blauw (anders erft hij de tekstkleur van de kop, 4,0 tegen 1) */
-.n-balk .n-knop-vol,.n-mobiel .n-knop-vol,.n-tkop .n-knop-vol{color:#fff}
+/* De knop in de kop houdt donkere letters op ivoor (anders erft hij de lichte tekstkleur van de kop). */
+.n-balk .n-knop-vol,.n-mobiel .n-knop-vol,.n-tkop .n-knop-vol{color:var(--void)}
 
 /* ── voet ── */
 .n-voet{background:var(--void);border-top:1px solid var(--lijn);padding-block:56px 36px;margin-top:0}
@@ -88,7 +87,7 @@
 .n-voetcontact a:hover{color:var(--inkt)}
 .n-voetraster{display:flex;flex-wrap:wrap;gap:36px 40px;justify-content:space-between}
 .n-voetraster>div{flex:1 1 150px;min-width:0}
-.n-voetkop{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--inkt-zacht);margin-bottom:1rem}
+.n-voetkop{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--accent);margin-bottom:.9rem}
 .n-voetraster li{margin-bottom:.55rem}
 .n-voetraster li a{text-decoration:none;color:var(--inkt-zacht);font-size:.97rem}
 .n-voetraster li a:hover{color:var(--inkt)}
@@ -100,7 +99,7 @@
 @media (max-width:760px){
   .n-voetkennis li:nth-child(n+6):not(.n-alleen-mobiel){display:none}
   .n-voetkennis .n-alleen-mobiel{display:list-item}
-  .n-voetkennis .n-alleen-mobiel a{color:var(--blauw-hel)}
+  .n-voetkennis .n-alleen-mobiel a{color:var(--accent)}
   /* 7-12-2026: elke link in de voet en de voetregel heeft een tikvlak van minstens 44 px hoog. */
   .n-voetraster li{margin-bottom:0}
   .n-voetvak{display:none}
