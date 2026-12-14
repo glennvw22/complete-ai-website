@@ -939,22 +939,18 @@ main .nr,main .verdiep-label{font-size:12px!important}
 .paginakop h1 .glans,.hero h1 .glans,.glans{padding-right:.08em;margin-right:-.08em}
 
 /* ══════════ EXCLUSIEF 10-12-2026 ══════════
-   Zelfde richting als nieuw.css: één blauw, champagne als enige accent, ivoren tekst, koppen in een
+   Zelfde richting als nieuw.css: onze eigen kleuren, koppen in een
    schreefletter van het toestel zelf, dunne lijnen in plaats van gekleurde vakjes. Dit blok staat
    onderaan en wint van alles erboven. Weghalen = terug naar de vorige vormgeving. */
 :root{
-  --vlak:#0F1D41;--vlak-hoog:#0F1D41;--glas:rgba(15,29,65,.7);
-  --lijn:#25355F;--lijn-op:#3B4C7A;
-  --inkt:#F4F1EA;--inkt-zacht:#C3C7D6;--inkt-dim:#949DBD;
-  --accent:#D8BC8A;--accent-rand:rgba(216,188,138,.48);
-  --blauw:#D8BC8A;--blauw-hel:#D8BC8A;--aqua:#D8BC8A;--gloed:transparent;
-  --verloop:linear-gradient(90deg,#D8BC8A,#D8BC8A);--verloop-tekst:linear-gradient(90deg,#D8BC8A,#D8BC8A);
+  /* 14-12-2026: de kleuren komen weer uit de basis bovenaan (blauw en aqua). Hier alleen letters, hoeken en accent. */
+  --accent:#2FE6D1;--accent-rand:rgba(123,163,255,.5);--gloed:transparent;
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
   --f-kop:var(--serif);
   --f-mono:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --r:20px;--r-m:16px;--r-s:12px;
 }
-::selection{background:var(--accent);color:var(--void)}
+::selection{background:var(--blauw);color:#fff}
 
 /* koppen: schreef, niet vet */
 h1,h2,h3,h4,.hero h1,.paginakop h1,.sectiekop h2,.over-tekst h2,.contact-tekst h2,.slotblok h2,.dienst h3,.pak h3,.krijgt h3,
@@ -963,7 +959,7 @@ h1,h2,h3,h4,.hero h1,.paginakop h1,.sectiekop h2,.over-tekst h2,.contact-tekst h
 details > summary{font-family:var(--serif);font-weight:400;letter-spacing:-.006em}
 .hero h1,.paginakop h1{font-size:clamp(2.35rem,1.2rem + 3.4vw,4rem);line-height:1.08}
 .sectiekop h2{font-size:clamp(2rem,1.25rem + 2.2vw,3rem)}
-.glans,.hero h1 .glans,.paginakop h1 .glans{font-style:italic;color:var(--accent);background:none;-webkit-text-fill-color:currentColor}
+.glans,.hero h1 .glans,.paginakop h1 .glans{font-style:italic;background:var(--verloop-tekst);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.14em;margin-right:-.14em}
 
 /* boventitel: schreef cursief, zonder stipje */
 .label,.verdiep .verdiep-label,.verder em,.pakrol,.bladlabel,.voetkop,.mm-kop{font-family:var(--serif);font-style:italic;
@@ -972,16 +968,16 @@ main .verdiep-label{font-size:1rem!important}
 .label i,.stip{display:none}
 .kruimels,.byline,.paneel-voet,.regel .tijd,.pakrol{letter-spacing:0}
 
-/* knoppen: ivoor vol, dunne champagne lijn, geen glans of gloed */
-.knop-vol{background:var(--inkt);color:var(--void);box-shadow:none}
+/* knoppen: vol blauw, dunne blauwe lijn, geen glans of gloed */
+.knop-vol{background:var(--blauw);color:#fff;box-shadow:none}
 .knop-vol::after{display:none}
-.knop-vol:hover{background:var(--accent);transform:none;box-shadow:none}
+.knop-vol:hover{background:#2F55D4;transform:none;box-shadow:none}
 .knop-lijn{border-color:var(--accent-rand);background:transparent}
 .knop-lijn:hover{border-color:var(--accent);transform:none;box-shadow:none}
-.tab[aria-selected="true"],.pak.actief .pakknop{background:var(--inkt);color:var(--void)}
+.tab[aria-selected="true"],.pak.actief .pakknop{background:var(--blauw);color:#fff}
 .pak.top{border-color:var(--accent);box-shadow:none}
 .pak.actief{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.vlag{background:var(--accent);color:var(--void)}
+.vlag{background:var(--blauw);color:#fff}
 .dienst-pijl{background:transparent;border:1px solid var(--accent-rand);color:var(--accent)}
 .paneel{box-shadow:none}
 .contact-kaart{background:var(--vlak);border-color:var(--lijn)}

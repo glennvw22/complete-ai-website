@@ -42,7 +42,7 @@ KORT["websites.html"] = dict(
   krijgt("wat-u-krijgt", "Wat u krijgt", "Alles in één keer geregeld.", "Eén aanspreekpunt, en aan het eind staat er iets dat af is.", [
    ("Ontwerp op maat", "Geen sjabloon met een logo erin, maar een ontwerp dat uw bedrijf en klanten volgt."),
    ("Mobiel eerst", "Ontworpen op telefoonformaat. Google beoordeelt de mobiele versie."),
-   ("Snel", "Geen zware paginabouwers. Deze pagina laadt in ongeveer 0,7 seconde; dat is de norm."),
+   ("Snel", "Geen zware paginabouwers of plug-ins, zodat uw site snel laadt, ook op een telefoon."),
    ("Teksten die kloppen", "Geschreven na één gesprek, in uw taal en voor uw klant."),
    ("Gekoppeld aan uw werk", 'Contactformulier, agenda en berichten komen rechtstreeks bij u binnen, ook via <a href="whatsapp-automatisering.html">WhatsApp</a>.'),
    ("Hosting en onderhoud", "Hosting, back-ups, updates en kleine wijzigingen zitten in het maandbedrag. Maandelijks opzegbaar.")]) +
@@ -98,7 +98,7 @@ KORT["automatisering.html"] = dict(
 # ───────────────────────── ai-telefonist ─────────────────────────
 KORT["ai-telefonist.html"] = dict(
  inhoud=(
-  proza("wat-is-het", "Uitleg", "Een gesprek in plaats van een voicemail.", '<p>Een AI-telefonist voert het telefoongesprek zelf. Hij verstaat wat de beller vraagt en antwoordt in gesproken Nederlands. Aan het eind staat vast wat is afgesproken: een bestelling in de orderlijst, een terugbelnotitie met de vraag erin, of een gesprek dat naar u is doorgeschakeld. Bij een voicemail blijft de beller met zijn vraag zitten. Andere namen voor hetzelfde zijn AI-receptionist, virtuele receptionist en AI-telefoniste. Werkt u in de installatie, lees dan <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a>.</p>') +
+  proza("wat-is-het", "Uitleg", "Een gesprek in plaats van een voicemail.", '<p>Een AI-telefonist voert het telefoongesprek zelf. Hij verstaat wat de beller vraagt en antwoordt in gesproken Nederlands. Aan het eind staat vast wat is afgesproken: een bestelling in de orderlijst, een terugbelnotitie met de vraag erin, of een gesprek dat naar u is doorgeschakeld. Bij een voicemail blijft de beller met zijn vraag zitten. Andere namen voor hetzelfde zijn AI-receptionist, virtuele receptionist, digitale telefoonassistent en AI-telefoniste. Werkt u in de installatie, lees dan <a href="ai-telefonist-installatiebedrijf.html">AI-telefonist voor installatiebedrijven</a>.</p>') +
   pijn("herkenbaar", "De situatie", "Elk gemist gesprek is een klant die de volgende belt.", "", [
    ("Buiten openingstijden", "De telefoon gaat op het moment dat u niet kunt opnemen."),
    ("Tijdens drukte", "Wie aan het werk is, kan niet bellen."),

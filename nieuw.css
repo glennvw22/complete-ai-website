@@ -11,21 +11,25 @@
   /* 7-12-2026, Glenn: de overgangen tussen licht en donker waren te heftig, "gewoon alles één kleur achtergrond, die blauw".
      De hele site heeft één nachtblauwe achtergrond (--void). Geen lichte vlakken en geen aparte kop of voet in een andere kleur. */
   --void:#0A1633;
-  --vlak:#0F1D41;
-  --vlak-2:#16264F;
-  --lijn:#25355F;
-  --lijn-op:#3B4C7A;
-  --inkt:#F4F1EA;
-  --inkt-zacht:#C3C7D6;
-  --inkt-dim:#949DBD;
-  /* 10-12-2026: één rustig champagne-accent in plaats van het blauw-aqua verloop (dat oogde als elke AI-site). */
-  --accent:#D8BC8A;
+  --vlak:#102046;
+  --vlak-2:#16295A;
+  --lijn:#223664;
+  --lijn-op:#33498A;
+  --inkt:#F3F6FF;
+  --inkt-zacht:#B6C2E2;
+  --inkt-dim:#8E9CC4;
+  /* 14-12-2026, Glenn: de eigen kleuren weer terug (blauw en aqua). De nieuwe letters en de rustige opbouw blijven. */
+  --blauw:#3B66F0;
+  --blauw-hel:#7BA3FF;
+  --aqua:#2FE6D1;
+  --accent:#2FE6D1;
   --goed:#2BD9A0;
   --fout:#FF6B6B;
-  --accent-rand:rgba(216,188,138,.48);
+  --accent-rand:rgba(123,163,255,.5);
   --goed-rand:rgba(43,217,160,.5);
   --fout-rand:rgba(255,107,107,.5);
-  --verloop:linear-gradient(90deg,#D8BC8A,#D8BC8A);
+  --verloop:linear-gradient(115deg,#3D6DFF 0%,#5B8CFF 42%,#25D8C4 100%);
+  --verloop-tekst:linear-gradient(115deg,#5B8CFF 0%,#6FA2FF 42%,#2FE6D1 100%);
   /* Koppen in een schreefletter die al op het toestel staat: niets extra te laden. */
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
   --f:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -55,11 +59,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .n-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.n-skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--void);padding:.6rem 1rem;border-radius:999px;z-index:200;text-decoration:none}
+.n-skip{position:absolute;left:12px;top:-60px;background:var(--blauw);color:#fff;padding:.6rem 1rem;border-radius:999px;z-index:200;text-decoration:none}
 .n-skip:focus{top:12px}
 
 .n-wrap{width:100%;max-width:calc(var(--breed) + 2*var(--rand));margin-inline:auto;padding-inline:var(--rand)}
-.n-glans{font-style:italic;color:var(--accent)}
+.n-glans{font-style:italic;background:var(--verloop-tekst);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.14em;margin-right:-.14em}
 
 /* ── kopbalk ── */
 .n-balk{position:sticky;top:0;z-index:100;background:var(--void);border-bottom:1px solid transparent}
@@ -85,15 +89,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .n-knop{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;font-weight:600;font-size:1rem;line-height:1.2;
   padding:.95rem 1.6rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-align:center}
 .n-knop svg{width:16px;height:16px;flex:0 0 auto}
-.n-knop-vol{background:var(--inkt);color:var(--void)}
-.n-knop-vol:hover{background:var(--accent)}
+.n-knop-vol{background:var(--blauw);color:#fff}
+.n-knop-vol:hover{background:#2F55D4}
 .n-knop-lijn{border-color:var(--accent-rand);color:var(--inkt);background:transparent}
-.n-knop-lijn:hover{border-color:var(--accent);background:var(--vlak)}
+.n-knop-lijn:hover{border-color:var(--blauw-hel);background:var(--vlak)}
 .n-knop-klein{padding:.7rem 1.25rem;font-size:.95rem}
 .n-knop[disabled]{opacity:.55;cursor:default}
 
-/* De knop in de kop houdt donkere letters op ivoor (anders erft hij de lichte tekstkleur van de kop). */
-.n-balk .n-knop-vol,.n-mobiel .n-knop-vol,.n-tkop .n-knop-vol{color:var(--void)}
+/* De knop in de kop is altijd wit op blauw (anders erft hij de tekstkleur van de kop). */
+.n-balk .n-knop-vol,.n-mobiel .n-knop-vol,.n-tkop .n-knop-vol{color:#fff}
 
 /* ── secties en koppen ── */
 .n-sec{padding-block:var(--sec)}
@@ -115,6 +119,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .n-acties.n-midden{justify-content:center;margin-top:clamp(28px,4vw,40px)}
 
 /* ── kleine link met pijl onder een rij knoppen (7-12-2026) ── */
+.n-linkzin{margin:22px auto 0;max-width:62ch;text-align:center;color:var(--inkt-zacht)}
+.n-linkzin a{color:var(--blauw-hel);font-weight:600}
 .n-tekstlink{margin-top:16px;font-size:.97rem}
 .n-tekstlink a{display:inline-flex;align-items:center;gap:.45rem;color:var(--accent);font-weight:600;text-decoration:none}
 .n-tekstlink a:hover{text-decoration:underline}
@@ -139,9 +145,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ── voorbeeldkaarten (mock-ups) ── */
 /* 10-12-2026: een voorbeeld is een echt document op ivoorkleurig papier, niet een schermpje. Eigen kleuren binnen het vel. */
-.n-mock{--inkt:#0A1633;--inkt-zacht:#46506F;--inkt-dim:#5C6685;--lijn:#DCD3C0;--accent:#77592A;
-  position:relative;background:#F4F1EA;color:var(--inkt);border-radius:6px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;width:100%}
-.n-mock::before{content:"";position:absolute;inset:12px -10px -10px 10px;border:1px solid rgba(216,188,138,.4);border-radius:6px;z-index:-1}
+.n-mock{--inkt:#0A1633;--inkt-zacht:#46506F;--inkt-dim:#5C6685;--lijn:#D3DAEE;--accent:#2448C8;
+  position:relative;background:#F3F6FF;color:var(--inkt);border-radius:6px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;width:100%}
+.n-mock::before{content:"";position:absolute;inset:12px -10px -10px 10px;border:1px solid rgba(123,163,255,.45);border-radius:6px;z-index:-1}
 .n-mock-kop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--inkt)}
 .n-mock-kop b{display:block;font-family:var(--serif);font-size:1.32rem;font-weight:400}
 .n-mock-kop small{display:block;color:var(--inkt-zacht);font-size:.875rem;margin-top:2px}
@@ -270,7 +276,9 @@ a.n-kaart:hover{border-top-color:var(--accent)}
 .n-form input,.n-form select,.n-form textarea{width:100%;background:var(--void);border:1px solid var(--lijn-op);border-radius:var(--r-s);padding:.85rem 1rem;font-size:1rem;color:var(--inkt)}
 .n-form textarea{min-height:110px;resize:vertical}
 .n-form input::placeholder,.n-form textarea::placeholder{color:var(--inkt-dim)}
-.n-form input:focus,.n-form select:focus,.n-form textarea:focus{outline:none;border-color:var(--accent)}
+.n-form label.n-vinkje{flex-direction:row;align-items:flex-start;gap:12px;line-height:1.5}
+.n-form label.n-vinkje input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;padding:0;accent-color:var(--blauw)}
+.n-form input:focus,.n-form select:focus,.n-form textarea:focus{outline:none;border-color:var(--blauw-hel)}
 .n-rij{display:flex;gap:16px;flex-wrap:wrap}
 .n-rij>label{flex:1 1 200px;min-width:0}
 .n-honing{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -500,7 +508,7 @@ a.n-kaart:hover{border-top-color:var(--accent)}
 .n-hero-midden .n-hero-tekst{flex:none;width:100%;max-width:960px}
 .n-hero-midden .n-lead{margin-inline:auto}
 .n-hero-midden .n-acties{justify-content:center}
-.n-venster{width:100%;border:1px solid rgba(216,188,138,.35);border-radius:12px;overflow:hidden;background:#06080F;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.n-venster{width:100%;border:1px solid rgba(123,163,255,.4);border-radius:12px;overflow:hidden;background:#06080F;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
 .n-venster-kop{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid #1C2540}
 .n-venster-kop i{width:9px;height:9px;border-radius:50%;background:#33406A}
 .n-venster img,.n-toestel img{display:block;width:100%;height:auto}
@@ -525,6 +533,14 @@ a.n-kaart:hover{border-top-color:var(--accent)}
   .n-werk-drie>.n-werk:last-child{grid-column:1/-1;width:calc(50% - 7px)}
   .n-werk figcaption b{font-size:1.1rem}
 }
+/* 14-12-2026: drie foto's van het vak, als bijvoeging naast de schermen van de app. */
+.n-vakken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,32px);align-items:start}
+.n-vak{margin:0;min-width:0;text-align:center}
+.n-vak img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m);border:1px solid var(--lijn-op)}
+.n-vak figcaption{margin-top:16px}
+.n-vak figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.25}
+.n-vak figcaption span{display:block;margin:4px auto 0;max-width:32ch;color:var(--inkt-zacht);font-size:.97rem}
+@media (max-width:760px){.n-vakken{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto;gap:30px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ═════════════ afdrukken: de uitslag van de scan ═════════════ */

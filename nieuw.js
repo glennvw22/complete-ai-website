@@ -107,6 +107,16 @@
 
       var fd = basisVelden(new FormData(f), f.getAttribute('data-onderwerp'));
       var v = function(k){ return (fd.get(k) || '').toString().trim(); };
+      /* 10-12-2026: een formulier met een toestemmingsvakje (de checklist) legt vast wat de bezoeker koos, en welke link hem bracht. */
+      var vinkje = f.querySelector('input[name="toestemming"]');
+      if (vinkje) {
+        if (vinkje.checked) fd.set('onderwerp', f.getAttribute('data-toestemming-onderwerp') || v('onderwerp'));
+        fd.set('bericht', 'Toestemming voor mail: ' + (vinkje.checked ? 'ja' : 'nee') + (v('bericht') ? '\n' + v('bericht') : ''));
+        fd['delete']('toestemming');
+      }
+      var bron = /[?&]bron=([a-z0-9-]{1,30})(&|$)/.exec(location.search);
+      if (bron && !v('gevonden_via')) fd.set('gevonden_via', bron[1]);
+
       var extra = f.getAttribute('data-bericht-hook');
       if (extra && window.CAI.berichtHooks && window.CAI.berichtHooks[extra]) {
         fd.set('bericht', window.CAI.berichtHooks[extra](v('bericht')));
@@ -119,7 +129,24 @@
         if (ok) {
           f.reset();
           stand.className = 'n-stand goed';
-          stand.textContent = 'Dank u. Wij hebben uw aanvraag ontvangen en bellen u binnen één werkdag terug.';
+          stand.textContent = f.getAttribute('data-succes') || 'Dank u. Wij hebben uw aanvraag ontvangen en bellen u binnen één werkdag terug.';
+          var bestand = f.getAttribute('data-download');
+          if (bestand) {
+            var dl = document.createElement('a');
+            dl.href = bestand;
+            dl.setAttribute('download', '');
+            dl.textContent = 'download de pdf';
+            stand.appendChild(dl);
+          }
+        } else if (f.getAttribute('data-download')) {
+          /* De checklist hoort niet achter een storing te blijven: bij een mislukte verzending toch de link. */
+          stand.className = 'n-stand mis';
+          stand.textContent = 'Het versturen lukte niet. U kunt de checklist toch downloaden: ';
+          var dl2 = document.createElement('a');
+          dl2.href = f.getAttribute('data-download');
+          dl2.setAttribute('download', '');
+          dl2.textContent = 'download de pdf';
+          stand.appendChild(dl2);
         } else {
           var body = ['Naam: ' + v('naam'), 'Bedrijf: ' + (v('bedrijf') || '-'),
                       'Telefoon: ' + (v('telefoon') || '-'), 'E-mail: ' + (v('email') || '-'), '',

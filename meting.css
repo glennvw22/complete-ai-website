@@ -5,4 +5,4 @@
 .n-meting .n-meting-kop{font-weight:700;font-size:1.02rem}
 .n-meting a{color:var(--inkt);text-decoration:underline;text-underline-offset:3px}
 .n-meting-knoppen{display:flex;gap:10px;margin-top:4px}
-.n-meting-knoppen .n-knop{flex:1 1 0;min-width:0;min-height:46px;padding:.7rem 1rem;color:var(--void)}
+.n-meting-knoppen .n-knop{flex:1 1 0;min-width:0;min-height:46px;padding:.7rem 1rem;color:#fff}

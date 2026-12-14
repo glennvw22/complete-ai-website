@@ -26,11 +26,11 @@ import bouw_nieuw as nieuw   # nieuwe kop, voet en schil-css (12-11-2026)
 
 
 MERK_SVG = """<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2.34" y="2.34" width="27.32" height="27.32" rx="8.8" fill="none" stroke="#D8BC8A" stroke-width="1.5"/>
-        <path d="M10.57 16L21.43 10.06M10.57 16L21.43 21.94M21.43 10.06V21.94" stroke="#D8BC8A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-        <circle cx="10.57" cy="16" r="2.58" fill="#F4F1EA"/>
-        <circle cx="21.43" cy="10.06" r="2.58" fill="#F4F1EA"/>
-        <circle cx="21.43" cy="21.94" r="2.58" fill="#F4F1EA"/>
+        <rect x="2.34" y="2.34" width="27.32" height="27.32" rx="8.8" fill="none" stroke="#2E7BFF" stroke-width="1.68"/>
+        <path d="M10.57 16L21.43 10.06M10.57 16L21.43 21.94M21.43 10.06V21.94" stroke="#2E7BFF" stroke-width="1.34" stroke-linecap="round" fill="none"/>
+        <circle cx="10.57" cy="16" r="2.58" fill="#6FA2FF"/>
+        <circle cx="21.43" cy="10.06" r="2.58" fill="#6FA2FF"/>
+        <circle cx="21.43" cy="21.94" r="2.58" fill="#6FA2FF"/>
       </svg>"""
 
 NAV = [("ai-telefonist.html", "AI-telefonist"),
@@ -38,7 +38,7 @@ NAV = [("ai-telefonist.html", "AI-telefonist"),
        ("automatisering.html", "Automatisering"),
        ("websites.html", "Websites"),
        ("pakketten.html", "Pakketten"),
-       ("index.html#over", "Over Glenn")]
+       ("/#over", "Over Glenn")]
 
 KLOK = ('<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" '
         'stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/>'
@@ -59,17 +59,17 @@ def kop_html(actief):
     <button type="button" class="menuknop" id="menuknop" aria-expanded="false" aria-controls="mobielmenu" aria-label="Menu openen">
       <span></span><span></span><span></span>
     </button>
-    <a class="merk" href="index.html" aria-label="Complete AI, naar de homepage">
+    <a class="merk" href="/" aria-label="Complete AI, naar de homepage">
       {MERK_SVG}
       <b>Complete<span> AI</span></b>
     </a>
     <nav class="menu">{links}
     </nav>
-    <a class="knop knop-vol" href="index.html#contact">Plan een intake</a>
+    <a class="knop knop-vol" href="/#contact">Plan een intake</a>
   </div>
   <div class="mobiel-waas" id="mobielwaas"></div>
   <div class="mobiel" id="mobielmenu">
-    <a class="knop knop-vol mm-actie" href="index.html#contact">Plan een gratis intake</a>
+    <a class="knop knop-vol mm-actie" href="/#contact">Plan een gratis intake</a>
     <p class="mm-kop">Diensten</p>
     <ul class="mm-lijst">
       <li><a href="ai-telefonist.html">AI-telefonist<span>Operationeel binnen 2 weken</span></a></li>
@@ -80,7 +80,7 @@ def kop_html(actief):
     <p class="mm-kop">Meer</p>
     <ul class="mm-lijst">
       <li><a href="pakketten.html">Pakketten<span>Stel zelf een pakket samen</span></a></li>
-      <li><a href="index.html#over">Over Glenn<span>Wie u aan de lijn krijgt</span></a></li>
+      <li><a href="/#over">Over Glenn<span>Wie u aan de lijn krijgt</span></a></li>
     </ul>
     <p class="mm-voet">glenn@complete-ai.nl · Nederland &amp; België</p>
   </div>
@@ -91,7 +91,7 @@ VOET = f"""<footer>
   <div class="wrap">
     <div class="voet">
       <div>
-        <a class="merk" href="index.html" aria-label="Complete AI">
+        <a class="merk" href="/" aria-label="Complete AI">
           {MERK_SVG}
           <b>Complete<span> AI</span></b>
         </a>
@@ -127,9 +127,9 @@ VOET = f"""<footer>
         <ul>
           <li><a href="mailto:glenn@complete-ai.nl">glenn@complete-ai.nl</a></li>
           <li><a href="tel:+31624569686">+31 6 24 56 96 86</a></li>
-          <li><a href="index.html#contact">Plan een intake</a></li>
+          <li><a href="/#contact">Plan een intake</a></li>
           <li><a href="klantenapp.html">Inloggen klantenapp</a></li>
-          <li><a href="index.html#vragen">Veelgestelde vragen</a></li>
+          <li><a href="/#vragen">Veelgestelde vragen</a></li>
           <li><a href="privacy.html">Privacyverklaring</a></li>
           <li><a href="voorwaarden.html">Algemene voorwaarden</a></li>
           <li><a href="gegevens-verwijderen.html">Gegevens verwijderen</a></li>
@@ -401,14 +401,14 @@ def _render(p):
   <div class="paginakop">
     <div class="wrap">
       <nav class="kruimels" aria-label="Kruimelpad">
-        <a href="index.html">Complete AI</a><span>→</span><span>{p['dienst']}</span>
+        <a href="/">Complete AI</a><span>→</span><span>{p['dienst']}</span>
       </nav>
       <p class="label" style="margin-top:1.6rem"><i></i>{p['ogen']}</p>
       <h1>{p['h1']}</h1>
       <p class="lead">{p['lead']}</p>
       {byline_html(p)}
       <div class="kop-acties">
-        <a class="knop knop-vol" href="index.html#contact">Plan een gratis intake {PIJL}</a>
+        <a class="knop knop-vol" href="/#contact">Plan een gratis intake {PIJL}</a>
         <span class="kop-tijd">{KLOK}{p['levertijd']}</span>
       </div>
       <div class="uitkomsten reveal">
@@ -429,7 +429,7 @@ def _render(p):
       <div class="slotblok reveal">
         <h2>{p['slot_kop']}</h2>
         <p>{p['slot_tekst']}</p>
-        <a class="knop knop-vol" href="index.html#contact">Plan een gratis intake {PIJL}</a>
+        <a class="knop knop-vol" href="/#contact">Plan een gratis intake {PIJL}</a>
       </div>
     </div>
   </section>
