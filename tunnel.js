@@ -92,6 +92,7 @@
     stand.hidden = true;
     window.CAI.verstuur(fd).then(function (ok) {
       if (ok) {
+        document.dispatchEvent(new CustomEvent('cai:verzonden'));   // funnelteller.js telt hiermee precies één verstuurde aanvraag
         try { sessionStorage.setItem('cai_aanvraag', '1'); } catch (x) {}   // meting.js telt hiermee precies één aanvraag
         location.href = 'minder-kantoorwerk-bedankt.html';
         return;

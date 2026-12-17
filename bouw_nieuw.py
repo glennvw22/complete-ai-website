@@ -121,6 +121,7 @@ schrijf_schil_css()
 CSS_V, JS_V, SCAN_V, SCHIL_V = stempel("nieuw.css"), stempel("nieuw.js"), stempel("scan.js"), stempel("nieuw-schil.css")
 BEO_V = stempel("beoordeling.js")
 TUN_V = stempel("tunnel.js")
+FT_V = stempel("funnelteller.js")
 METING_V, METING_CSS_V = stempel("meting.js"), stempel("meting.css")
 
 ICON = {
@@ -312,6 +313,7 @@ def pagina(bestand, titel, omschrijving, actief, inhoud, extra_js="", schema=Non
         js = f'<script src="beoordeling.js?v={BEO_V}" defer></script>\n'
     if extra_js == "tunnel":
         js = f'<script src="tunnel.js?v={TUN_V}" defer></script>\n'
+        js += f'<script src="funnelteller.js?v={FT_V}" defer></script>\n'
     if tunnel:
         # alleen de advertentiepagina en de bedankpagina mogen (na akkoord, zie meting.js) met Meta praten
         csp = (csp.replace("script-src 'self';", "script-src 'self' https://connect.facebook.net;")
