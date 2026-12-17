@@ -680,5 +680,6 @@ a.n-keuze:hover{border-color:var(--accent)}
 .n-tacties{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
 .n-tterug{background:none;border:0;color:var(--inkt-zacht);cursor:pointer;min-height:44px;padding:0 .6rem;text-decoration:underline;font-size:.97rem}
 #tunnelformulier:not(.js) .n-tacties .n-tterug,#tunnelformulier:not(.js) .n-tvolg,#tunnelformulier:not(.js) .n-tvoortgang,#tunnelformulier:not(.js) .n-tteller{display:none}
+.n-ref-vast:hover{border-top-color:var(--lijn-op)}   /* 17-12-2026: referentiekaart zonder link op de tunnelpagina; geen hover die op klikken lijkt */
 .n-tvoet .n-slot{margin-top:0;border-top:0;padding-top:0;justify-content:center}
 .n-tvoet{padding-block:36px}

@@ -94,7 +94,7 @@
     vak.setAttribute('aria-labelledby', 'meting-kop');
     vak.innerHTML = '<div class="n-meting-in">' +
       '<p class="n-meting-kop" id="meting-kop">Mogen wij meten of deze pagina werkt?</p>' +
-      '<p>Alleen als u akkoord gaat, plaatst Meta (Facebook en Instagram) cookies. Daarmee zien wij wat u hier doet (zoals de video starten of een aanvraag versturen), niet wat u invult, en kan Meta u later advertenties van ons tonen. Weigert u, dan werkt alles gewoon. <a href="privacy.html#cookies">Meer uitleg</a></p>' +
+      '<p>Alleen als u akkoord gaat, plaatst Meta (Facebook en Instagram) cookies. Daarmee zien wij wat u hier doet (zoals de video starten of een aanvraag versturen), niet wat u invult, en kan Meta u later advertenties van ons tonen. Weigert u, dan werkt alles gewoon. <a href="privacy.html#cookies" target="_blank" rel="noopener">Meer uitleg</a></p>' +
       '<div class="n-meting-knoppen">' +
       '<button type="button" class="n-knop n-knop-vol" data-keuze="nee">Weigeren</button>' +
       '<button type="button" class="n-knop n-knop-vol" data-keuze="ja">Akkoord</button>' +

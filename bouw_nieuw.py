@@ -470,16 +470,25 @@ def referentiekaart(r, volledig=True, link=False):
     return (f'<div class="n-kaart n-case">{logobox(r)}<span class="n-tag">{r["tag"]}</span><h3>{r["naam"]}</h3>{lijstje(r["kort"])}{meer}</div>')
 
 
-def referentieband(kop="Enkele van onze klanten"):
+def referentieband(kop="Enkele van onze klanten", klikbaar=True):
     """Smalle band met twee van onze klanten en hun grootste project, op de startpagina onder de hero en voor de oproep op de hoofdpagina's.
-    8-12-2026 (Glenn): het mag er niet uitzien alsof dit onze enige klanten zijn, daarom "Enkele van onze klanten" en een project erbij."""
-    tegels = "".join(
-        f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span><span class="n-ref-project"><b>Project:</b> {r["project"]}</span></a>'
-        for r in REFERENTIES)
+    8-12-2026 (Glenn): het mag er niet uitzien alsof dit onze enige klanten zijn, daarom "Enkele van onze klanten" en een project erbij.
+    klikbaar=False (17-12-2026, alleen de tunnelpagina): dezelfde kaarten zonder link, en zonder de tekstlink eronder, zodat
+    de bezoeker van een advertentie de pagina niet kan verlaten. Op alle andere pagina's blijft de band klikbaar."""
+    if klikbaar:
+        tegels = "".join(
+            f'<a class="n-ref" href="resultaten.html#{r["id"]}">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span><span class="n-ref-project"><b>Project:</b> {r["project"]}</span></a>'
+            for r in REFERENTIES)
+        meer = f"""
+  <p class="n-ref-link"><a href="resultaten.html#referenties">Lees wat er voor hen is ingericht{ic('pijl')}</a></p>"""
+    else:
+        tegels = "".join(
+            f'<div class="n-ref n-ref-vast">{logobox(r, alt=False)}<span class="n-ref-naam">{r["naam"]}</span><span class="n-ref-soort">{r["tag"]}</span><span class="n-ref-project"><b>Project:</b> {r["project"]}</span></div>'
+            for r in REFERENTIES)
+        meer = ""
     return f"""<section class="n-sec n-ref-sec" aria-label="Referenties"><div class="n-wrap">
   <p class="n-ref-kop">{kop}</p>
-  <div class="n-ref-rij">{tegels}</div>
-  <p class="n-ref-link"><a href="resultaten.html#referenties">Lees wat er voor hen is ingericht{ic('pijl')}</a></p>
+  <div class="n-ref-rij">{tegels}</div>{meer}
 </div></section>"""
 
 
@@ -1085,10 +1094,14 @@ TUNNEL_DEMO = "tunnel-demo.mp4"
 TUNNEL_URL = "minder-kantoorwerk.html"
 TUNNEL_BEDANKT = "minder-kantoorwerk-bedankt.html"
 
+# 17-12-2026: wie via de advertentie komt, mag de pagina niet kunnen verlaten. Daarom is het logo hier een gewoon beeld (geen link
+# naar de startpagina). Alleen tel:, mailto:, ankers op dezelfde pagina en de privacyverklaring en voorwaarden in een nieuw tabblad
+# blijven over. Bewaakt door de blok "Geen uitgangen" in tunnel-test.mjs (staat in Projects/Complete-AI/gereedschap, buiten deze repo:
+# draai hem vóór elke push van deze twee pagina's).
 TUNNELKOP = f"""<a class="n-skip" href="#inhoud">Naar de inhoud</a>
 <header class="n-tkop" id="balk">
   <div class="n-wrap">
-    <a class="n-merk" href="/" aria-label="Complete AI, naar de startpagina">{MERK_SVG}<b>Complete<span> AI</span></b></a>
+    <span class="n-merk">{MERK_SVG}<b>Complete<span> AI</span></b></span>
     <div class="n-tkop-rechts">
       <a class="n-tkop-tel" href="tel:{TEL_LINK}" aria-label="Bel {TEL}">{ic('tel')}<span>{TEL}</span></a>
       <a class="n-knop n-knop-vol n-knop-klein" href="#aanvraag">Plan een gesprek</a>
@@ -1105,8 +1118,8 @@ TUNNELVOET = f"""<footer class="n-voet n-tvoet">
       <span>{ADRES_REGEL}</span>
       <span>KvK {KVK}</span>
       <span>btw-id {BTW_ID}</span>
-      <a href="privacy.html">Privacyverklaring</a>
-      <a href="voorwaarden.html">Algemene voorwaarden</a>
+      <a href="privacy.html" target="_blank" rel="noopener">Privacyverklaring</a>
+      <a href="voorwaarden.html" target="_blank" rel="noopener">Algemene voorwaarden</a>
       <a id="meting" href="#meting" data-meting>Cookie-instellingen</a>
     </div>
   </div>
@@ -1232,7 +1245,7 @@ def tunnelpagina():
 </div>
 </div></div></section>"""
 
-    inhoud = hero + overnemen + stappen + referentieband() + past + veelgesteld + aanvraag
+    inhoud = hero + overnemen + stappen + referentieband(klikbaar=False) + past + veelgesteld + aanvraag
     pagina(TUNNEL_URL, "Minder kantoorwerk voor uw vakbedrijf | Complete AI",
            "Offertes, bestellijsten en facturen die klaarstaan voordat u erom vraagt. Bekijk de video en plan een gratis kennismaking van een half uur.",
            "", inhoud, extra_js="tunnel", robots="noindex, nofollow", tunnel=True)
@@ -1244,13 +1257,9 @@ def tunnelbedankt():
 <div class="n-kaart"><span class="n-tnr">01</span><h3>Wij bellen u terug</h3><p>Binnen één werkdag, op het nummer dat u opgaf. Wij kiezen samen een moment dat u past.</p></div>
 <div class="n-kaart"><span class="n-tnr">02</span><h3>Een half uur kennismaking</h3><p>Online of bij u op de zaak. U vertelt hoe uw week eruitziet, wij laten zien wat wij kunnen overnemen.</p></div>
 <div class="n-kaart"><span class="n-tnr">03</span><h3>Daarna beslist u</h3><p>Past het, dan ontvangt u een offerte met vaste bedragen. Past het niet, dan zeggen wij dat eerlijk.</p></div>
-</div></div></section>
-<section class="n-sec n-sec-kort"><div class="n-wrap">
-{sectiekop("Alvast", "Wilt u alvast iets doen?")}
-<div class="n-raster n-twee">
-{kaart('agenda', 'De tijdverlies-scan', 'Acht korte vragen. U ziet direct waar de tijd blijft en wat u er het eerst aan doet.', 'scan.html', 'Doe de scan')}
-{kaart('portaal', 'De app op naam van uw bedrijf', 'Bekijk hoe de app eruitziet met de naam en de kleuren van uw bedrijf.', 'voorbeeld.html', 'Bekijk het voorbeeld')}
 </div></div></section>"""
+    # 17-12-2026: het blok "Wilt u alvast iets doen?" is weg. Het bestond alleen uit twee kaarten die naar scan.html en voorbeeld.html
+    # leidden, en de bedankpagina van de advertentie mag niet naar de rest van de site doorverwijzen.
     inhoud = paginakop("Aanvraag ontvangen", "Dank u. Wij bellen u binnen één werkdag.",
                        "Wij hebben uw gegevens ontvangen. Hieronder leest u wat er nu gebeurt.") + stappen
     pagina(TUNNEL_BEDANKT, "Dank u voor uw aanvraag | Complete AI",
