@@ -906,7 +906,8 @@ def startpagina():
 
     # 7-12-2026: één weg naar beneden. Referenties, de scan, de vragen en als laatste het contactblok. De losse slotoproep vervalt hier,
     # want het contactblok is het slot van de startpagina. Op de andere pagina's blijft de oproep staan.
-    inhoud = (hero + referentieband() + vakfotos() + ons_werk() + probleem + over + oplossingen + werkwijze + afspraken + cases + scan
+    # 19-12-2026 (Glenn): eerst beelden van de app zelf, pas daaronder de foto's van het vak.
+    inhoud = (hero + ons_werk() + referentieband() + vakfotos() + probleem + over + oplossingen + werkwijze + afspraken + cases + scan
               + vragenblok("Antwoord op de vragen die u nu heeft") + contactblok())
     schema = {"@context": "https://schema.org", "@graph": [
         ORGANISATIE,
@@ -968,7 +969,7 @@ def oplossingenpagina():
                         "Kies één onderdeel of laat ons het geheel overzien. Uw huidige software blijft in gebruik en u houdt de controle.",
                         '<div class="n-acties"><a class="n-knop n-knop-vol" href="/#contact">Plan een kennismaking</a><a class="n-knop n-knop-lijn" href="scan.html">Doe de gratis tijdverlies-scan</a></div>'
                         + tekstlink("voorbeeld.html", "Of bekijk eerst de app op naam van uw bedrijf"))
-              + vakfotos() + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
+              + ons_werk() + vakfotos() + blokken + bijzonder + referentieband() + oproep("Waar begint u het liefst?",
               "Wij zoeken samen het onderdeel dat u de meeste uren kost en beginnen daar. Ook als u uiteindelijk maar één onderdeel afneemt."))
     pagina("oplossingen.html", "Oplossingen voor vakbedrijven | Complete AI",
            "Alle oplossingen van Complete AI: offertes, planning, klantcontact, administratie en een AI-telefonist. Uw huidige software blijft in gebruik.",
